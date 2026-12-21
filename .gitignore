@@ -1,7 +1,11 @@
+# dependencies
+/node_modules
+/.next
+/out
+/build
 .DS_Store
 *.pem
 .env*
-node_modules/
-dist/
-npm-debug.log*
-server.log
+!.env.example
+*.tsbuildinfo
+next-env.d.ts

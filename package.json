@@ -1,18 +1,37 @@
 {
   "name": "senthilbalaji-palanisamy",
-  "version": "2.1.0",
-  "description": "Official Founder & CEO Executive Portfolio of Senthilbalaji P. (Senthilbalaji Palanisamy) — Static HTML5 Edition",
+  "version": "3.0.0",
+  "description": "Official Founder & CEO Executive Portfolio of Senthilbalaji P. — Next.js App Router Edition",
   "type": "module",
-  "main": "server.mjs",
   "scripts": {
-    "build": "node build.mjs",
-    "start": "node server.mjs",
-    "dev": "node server.mjs"
+    "dev": "next dev -p 3220",
+    "build": "next build",
+    "start": "next start -p 3220",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/scavexdomains-lang/SenthilBalaji-Palanisamy.git"
   },
   "author": "Senthilbalaji P.",
-  "license": "ISC"
+  "license": "ISC",
+  "dependencies": {
+    "@oddbird/popover-polyfill": "^0.7.3",
+    "framer-motion": "^15.0.3",
+    "lucide-react": "^1.94.0",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.3",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3"
+  }
 }
