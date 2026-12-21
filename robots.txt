@@ -25,5 +25,5 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://senthilbalajip.in/sitemap.xml
-# LLM Context: https://senthilbalajip.in/llms.txt
+Sitemap: https://www.senthilbalajip.com/sitemap.xml
+# LLM Context: https://www.senthilbalajip.com/llms.txt

@@ -1,6 +1,6 @@
 {
   "@context": "https://schema.org",
-  "@id": "https://senthilbalajip.in/#person",
+  "@id": "https://www.senthilbalajip.com/#person",
   "@type": "Person",
   "name": "Senthilbalaji P.",
   "alternateName": [
