@@ -1,8 +1,19 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUp, ArrowUpRight, Globe, Mail, Phone } from "lucide-react";
 import { NAV_GROUPS, SITE_CONFIG } from "@/content/site-config";
+
+const SINGLE_PAGE_SECTIONS = [
+  { label: "Overview", href: "/#cover" },
+  { label: "Executive Profile", href: "/#about" },
+  { label: "Career Milestones", href: "/#milestones" },
+  { label: "Scavex Ventures", href: "/#scavex" },
+  { label: "Leadership & Principles", href: "/#leadership" },
+  { label: "Photo Gallery", href: "/#gallery" },
+  { label: "Media & Contact", href: "/#contact" },
+];
 
 export function SiteFooter() {
   const scrollToTop = () => {
@@ -11,10 +22,20 @@ export function SiteFooter() {
 
   return (
     <footer className="mt-16 px-4 pb-6 sm:px-6">
-      <div className="mx-auto max-w-[1200px] rounded-2xl border border-[#CBD5E1] bg-gradient-to-b from-[#F3F4F6] to-[#E5E7EB]/70 p-7 text-[#0F172A] sm:p-12">
+      <div className="mx-auto max-w-[1200px] rounded-2xl border border-[#CBD5E1] bg-gradient-to-b from-[#F3F4F6] to-[#E5E7EB]/75 p-7 text-[#0F172A] sm:p-12">
+        {/* Top Executive Brand & Desk Card */}
         <div className="grid gap-8 border-b border-[#CBD5E1] pb-10 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <span className="badge-pill">Official Executive Portfolio</span>
+            <div className="inline-flex items-center gap-2.5">
+              <Image
+                src="/images/scavex-icon.png"
+                alt="Scavex Icon"
+                width={28}
+                height={28}
+                className="h-7 w-7 rounded-md bg-white p-0.5 object-contain shadow-xs"
+              />
+              <span className="badge-pill">Official Executive Portfolio</span>
+            </div>
             <h2 className="font-editorial mt-3 text-3xl font-extrabold tracking-tight text-[#0F172A] sm:text-4xl">
               {SITE_CONFIG.brandName}
             </h2>
@@ -77,7 +98,28 @@ export function SiteFooter() {
           </div>
         </div>
 
-        {/* 5-Column Directory */}
+        {/* Section Quick-Jump Navigation (Single-Page Navigation) */}
+        <nav
+          aria-label="Single-Page Section Navigation"
+          className="border-b border-[#CBD5E1] py-6"
+        >
+          <p className="font-mono-tabular mb-3 text-[0.68rem] font-bold tracking-[0.12em] uppercase text-[#8A6D3B]">
+            On This Page · Quick Section Navigation
+          </p>
+          <div className="flex flex-wrap gap-2">
+            {SINGLE_PAGE_SECTIONS.map((sec) => (
+              <Link
+                key={sec.href}
+                href={sec.href}
+                className="inline-flex items-center rounded-full border border-[#CBD5E1] bg-white px-4 py-1.5 text-xs font-bold text-[#0F172A] transition-colors hover:border-[#8A6D3B] hover:bg-[#FAF7F2] hover:text-[#8A6D3B]"
+              >
+                {sec.label}
+              </Link>
+            ))}
+          </div>
+        </nav>
+
+        {/* Full Standalone Dossiers Directory (Footer-Only Navigation) */}
         <nav aria-label="Footer Directory" className="grid gap-8 py-10 sm:grid-cols-2 lg:grid-cols-5">
           {NAV_GROUPS.map((group) => (
             <div key={group.id}>

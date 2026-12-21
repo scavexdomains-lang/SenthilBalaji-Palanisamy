@@ -37,7 +37,7 @@
 
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: calc(var(--header-height) + 28px);
+    scroll-padding-top: 24px;
     background-color: var(--bg-light-base);
     color: var(--text-dark);
     font-family: "Satoshi", var(--font-satoshi), var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -124,7 +124,7 @@
 }
 
 [id] {
-  scroll-margin-top: calc(var(--header-height) + 28px);
+  scroll-margin-top: 24px;
 }
 
 /* =====================================================================

@@ -8,7 +8,6 @@ import {
 } from "next/font/google";
 import "./globals.css";
 import { SITE_CONFIG, SITE_URL } from "@/content/site-config";
-import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import {
   ExecutiveMotionProvider,
@@ -59,6 +58,14 @@ export const metadata: Metadata = {
   },
   description: SITE_CONFIG.supportingStatement,
   applicationName: `${SITE_CONFIG.brandName} Official Executive Portfolio`,
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/favicon-32x32.png", type: "image/png", sizes: "32x32" },
+      { url: "/images/scavex-icon.png", type: "image/png", sizes: "192x192" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+  },
   verification: gscVerification ? { google: gscVerification } : undefined,
 };
 
@@ -98,7 +105,6 @@ export default function RootLayout({
 
         <ExecutiveMotionProvider>
           <ExecutiveScrollRail />
-          <SiteHeader />
           <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
             {children}
           </main>
