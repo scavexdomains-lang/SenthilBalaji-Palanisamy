@@ -1,10 +1,11 @@
 {
   "name": "senthilbalaji-palanisamy",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Official Founder & CEO Executive Portfolio of Senthilbalaji P. (Senthilbalaji Palanisamy) — Static HTML5 Edition",
   "type": "module",
   "main": "server.mjs",
   "scripts": {
+    "build": "node build.mjs",
     "start": "node server.mjs",
     "dev": "node server.mjs"
   },
