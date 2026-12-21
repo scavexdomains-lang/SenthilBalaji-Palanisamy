@@ -1,5 +1,5 @@
 /* ==========================================================================
-   SENTHILBALAJI P. — ACCESSIBLE PROGRESSIVE ENHANCEMENTS & INTERACTIVE INDEX
+   SENTHILBALAJI P. — SOVEREIGN CEO INTERACTIONS & ACCESSIBLE MOTION
    ========================================================================== */
 
 document.documentElement.classList.add("js-enabled");
@@ -11,33 +11,35 @@ if (!Object.hasOwn(HTMLElement.prototype, "popover")) {
   );
 }
 
-// 2. Scroll progress bar fallback
-if (!CSS.supports("animation-timeline: scroll()")) {
-  const bar = document.querySelector(".scroll-progress");
-  if (bar) {
-    const updateBar = () => {
-      const maxScroll =
-        document.documentElement.scrollHeight - window.innerHeight;
-      const ratio =
-        maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
-      bar.style.setProperty("--scroll-progress", String(ratio));
-    };
-    window.addEventListener("scroll", updateBar, { passive: true });
-    updateBar();
-  }
-}
+// 2. Shrinking Sticky Header Elevation + Scroll Progress Fallback
+const siteHeader = document.querySelector(".site-header");
+const progressBar = document.querySelector(".scroll-progress");
+const supportsScrollTimeline = CSS.supports("animation-timeline: scroll()");
 
-// 3. Mega-menu popover aria-expanded sync
+const onScrollUpdate = () => {
+  const y = window.scrollY || 0;
+  if (siteHeader) {
+    siteHeader.classList.toggle("is-scrolled", y > 24);
+  }
+  if (progressBar && !supportsScrollTimeline) {
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, y / maxScroll)) : 0;
+    progressBar.style.setProperty("--scroll-progress", String(ratio));
+  }
+};
+window.addEventListener("scroll", onScrollUpdate, { passive: true });
+onScrollUpdate();
+
+// 3. Mega-Menu Popover aria-expanded Synchronization
 const megaPopover = document.getElementById("executive-directory");
 const megaTrigger = document.querySelector('[popovertarget="executive-directory"]');
 if (megaPopover && megaTrigger) {
   megaPopover.addEventListener("toggle", (event) => {
-    const isOpen = event.newState === "open";
-    megaTrigger.setAttribute("aria-expanded", String(isOpen));
+    megaTrigger.setAttribute("aria-expanded", String(event.newState === "open"));
   });
 }
 
-// 4. Mobile Navigation Drawer (Modern Web Guidance scroll-snap + top-layer pattern)
+// 4. Mobile Navigation Drawer (scroll-snap + top-layer dialog)
 const drawer = document.getElementById("mobile-drawer");
 const openDrawerBtn = document.getElementById("drawer-open");
 const closeDrawerBtn = document.getElementById("drawer-close");
@@ -79,15 +81,12 @@ if (drawer && openDrawerBtn && closeDrawerBtn) {
     );
     drawerObserver.observe(sheet);
 
-    if (!CSS.supports("animation-timeline: scroll()")) {
+    if (!supportsScrollTimeline) {
       scroller.addEventListener(
         "scroll",
         () => {
           if (sheet.offsetWidth > 0) {
-            const ratio = Math.min(
-              1,
-              Math.max(0, scroller.scrollLeft / sheet.offsetWidth)
-            );
+            const ratio = Math.min(1, Math.max(0, scroller.scrollLeft / sheet.offsetWidth));
             drawer.style.setProperty("--drawer-backdrop", String(ratio));
           }
         },
@@ -99,9 +98,7 @@ if (drawer && openDrawerBtn && closeDrawerBtn) {
     closeDrawerBtn.addEventListener("click", closeDrawer);
 
     drawer.addEventListener("click", (event) => {
-      if (!sheet.contains(event.target)) {
-        closeDrawer();
-      }
+      if (!sheet.contains(event.target)) closeDrawer();
     });
 
     drawer.addEventListener("cancel", (event) => {
@@ -117,26 +114,73 @@ if (drawer && openDrawerBtn && closeDrawerBtn) {
   }
 }
 
-// 5. Scroll Reveal Observer
+// 5. Staggered Scroll Choreography Observer
 const revealNodes = document.querySelectorAll("[data-reveal]");
 if (revealNodes.length > 0 && "IntersectionObserver" in window) {
   const revealObserver = new IntersectionObserver(
     (entries, observer) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
+          const delay = entry.target.getAttribute("data-delay");
+          if (delay) entry.target.style.transitionDelay = `${delay}ms`;
           entry.target.classList.add("is-visible");
           observer.unobserve(entry.target);
         }
       });
     },
-    { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
+    { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
   );
   revealNodes.forEach((node) => revealObserver.observe(node));
 } else {
   revealNodes.forEach((node) => node.classList.add("is-visible"));
 }
 
-// 6. Back-to-top & Print Dossier Buttons
+// 6. Accessible Executive Tabs (selection-follows-focus + ArrowLeft/ArrowRight/Home/End)
+document.querySelectorAll("[data-exec-tabs]").forEach((tabsRoot) => {
+  const tabs = Array.from(tabsRoot.querySelectorAll('[role="tab"]'));
+  const panels = Array.from(tabsRoot.querySelectorAll('[role="tabpanel"]'));
+  if (!tabs.length || !panels.length) return;
+
+  const activateTab = (nextTab, focusIt = false) => {
+    const targetId = nextTab.id;
+    tabs.forEach((tab) => {
+      const selected = tab === nextTab;
+      tab.setAttribute("aria-selected", String(selected));
+      tab.setAttribute("tabindex", selected ? "0" : "-1");
+    });
+    panels.forEach((panel) => {
+      const match = panel.getAttribute("aria-labelledby") === targetId;
+      if (match) {
+        panel.hidden = false;
+        panel.setAttribute("tabindex", "0");
+      } else {
+        panel.hidden = true;
+        panel.removeAttribute("tabindex");
+      }
+    });
+    if (focusIt) {
+      nextTab.focus();
+      nextTab.scrollIntoView({ block: "nearest", inline: "nearest" });
+    }
+  };
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => activateTab(tab, false));
+    tab.addEventListener("keydown", (event) => {
+      let nextIdx = null;
+      if (event.key === "ArrowRight") nextIdx = (index + 1) % tabs.length;
+      else if (event.key === "ArrowLeft") nextIdx = (index - 1 + tabs.length) % tabs.length;
+      else if (event.key === "Home") nextIdx = 0;
+      else if (event.key === "End") nextIdx = tabs.length - 1;
+      if (nextIdx !== null) {
+        event.preventDefault();
+        activateTab(tabs[nextIdx], true);
+      }
+    });
+  });
+});
+
+// 7. Back-to-top & Print Dossier
 const backToTopBtn = document.getElementById("back-to-top");
 if (backToTopBtn) {
   backToTopBtn.addEventListener("click", () => {
@@ -148,7 +192,7 @@ document.querySelectorAll("[data-print-dossier]").forEach((btn) => {
   btn.addEventListener("click", () => window.print());
 });
 
-// 7. Interactive Knowledge / Credentials Filter (Index & Career pages)
+// 8. Interactive Knowledge / Credentials Filter
 const filterRoot = document.querySelector("[data-filter-root]");
 if (filterRoot) {
   const buttons = filterRoot.querySelectorAll("[data-filter-btn]");
@@ -185,7 +229,7 @@ if (filterRoot) {
   }
 }
 
-// 8. Press Kit Copy-to-Clipboard
+// 9. Press Kit Copy-to-Clipboard
 const copyButtons = document.querySelectorAll("[data-copy-target]");
 const copyLive = document.getElementById("copy-status-live");
 copyButtons.forEach((btn) => {
@@ -207,7 +251,7 @@ copyButtons.forEach((btn) => {
   });
 });
 
-// 9. Accessible Enquiry Form Validation
+// 10. Accessible Enquiry Form Validation
 const contactForm = document.getElementById("executive-contact-form");
 if (contactForm) {
   const nameInput = document.getElementById("contact-name");
@@ -306,7 +350,7 @@ if (contactForm) {
       actions.style.marginTop = "0.75rem";
       const mailLink = document.createElement("a");
       mailLink.href = mailtoUrl;
-      mailLink.className = "btn btn-primary";
+      mailLink.className = "btn btn-navy";
       mailLink.textContent = "Open in Mail Client";
       actions.appendChild(mailLink);
       box.appendChild(title);
