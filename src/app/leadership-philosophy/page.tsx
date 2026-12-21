@@ -40,22 +40,26 @@ export default function LeadershipPhilosophyPage() {
 
       {/* Centered Magazine Essay Masthead */}
       <article className="bg-white">
-        <header className="border-b border-[#E7E3DB] bg-[#F8F7F3] pt-10 pb-16">
-          <div className="mx-auto max-w-[1280px] px-4 sm:px-6">
+        <header className="hero-light-modern pt-10 pb-16">
+          <div className="hero-light-bg">
+          <div className="hero-light-glow" />
+          <div className="hero-light-grid" />
+        </div>
+        <div className="relative z-10 mx-auto max-w-[1200px] px-4 sm:px-6">
             <Breadcrumbs slug="/leadership-philosophy" />
             <div className="mx-auto max-w-[780px] text-center">
               <HeroStagger>
-                <span className="font-mono-tabular text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-[#7D6435]">
+                <span className="font-mono-tabular text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-[#0066FF]">
                   09 · Executive Thought Leadership
                 </span>
-                <h1 className="font-editorial mt-4 text-4xl font-medium tracking-tight text-[#172B45] sm:text-6xl">
+                <h1 className="font-editorial mt-4 text-4xl font-black tracking-[-0.03em] text-[#0F172A] sm:text-6xl">
                   Leadership Philosophy
                 </h1>
-                <p className="mt-4 font-mono-tabular text-xs uppercase tracking-[0.16em] text-[#666A70]">
+                <p className="mt-4 font-mono-tabular text-xs uppercase tracking-[0.16em] text-[#475569]">
                   By Senthilbalaji P. · Founder &amp; CEO of Scavex
                 </p>
                 <RuleReveal className="mx-auto mt-6 w-28" />
-                <p className="font-editorial mt-6 text-xl leading-relaxed text-[#202329] sm:text-2xl">
+                <p className="font-editorial mt-6 text-xl leading-relaxed text-[#0F172A] sm:text-2xl">
                   &ldquo;Building Organisations. Creating Opportunities. Shaping the Future.&rdquo;
                 </p>
               </HeroStagger>
@@ -67,7 +71,7 @@ export default function LeadershipPhilosophyPage() {
         <section className="py-20">
           <div className="mx-auto max-w-[760px] px-4 sm:px-6">
             <EditorialReveal>
-              <p className="editorial-dropcap text-[1.0625rem] leading-[1.85] text-[#202329]">
+              <p className="editorial-dropcap text-[1.0625rem] leading-[1.85] text-[#0F172A]">
                 Effective executive leadership rarely announces itself through slogans; it becomes
                 visible in how complex institutions make difficult decisions when no one is
                 watching. Across engineering supervision, client advisory, and corporate stewardship
@@ -79,21 +83,21 @@ export default function LeadershipPhilosophyPage() {
             <div className="mt-14 space-y-14">
               {ESSAY_SECTIONS.map((sec, idx) => (
                 <EditorialReveal key={sec.numeral} delay={idx * 0.04}>
-                  <div className="border-t border-[#E7E3DB] pt-10">
-                    <span className="font-mono-tabular text-xs font-semibold uppercase tracking-[0.18em] text-[#7D6435]">
+                  <div className="border-t border-[#E2E8F0] pt-10">
+                    <span className="font-mono-tabular text-xs font-semibold uppercase tracking-[0.18em] text-[#0066FF]">
                       Essay {sec.numeral}
                     </span>
-                    <h2 className="font-editorial mt-2 text-3xl font-medium text-[#172B45]">
+                    <h2 className="font-editorial mt-2 text-3xl font-extrabold text-[#0F172A]">
                       {sec.title}
                     </h2>
-                    <p className="mt-4 text-[1.02rem] leading-[1.85] text-[#202329]">{sec.body}</p>
+                    <p className="mt-4 text-[1.02rem] leading-[1.85] text-[#0F172A]">{sec.body}</p>
                   </div>
                 </EditorialReveal>
               ))}
             </div>
 
-            <div className="mt-16 border border-[#E7E3DB] bg-[#F8F7F3] p-8 sm:p-10">
-              <span className="font-mono-tabular text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-[#7D6435]">
+            <div className="mt-16 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-8 sm:p-10">
+              <span className="badge-pill !text-[0.65rem]">
                 Related Executive Chapters
               </span>
               <div className="mt-4 flex flex-wrap gap-6">
@@ -110,7 +114,7 @@ export default function LeadershipPhilosophyPage() {
           </div>
         </section>
 
-        <section className="mx-auto max-w-[1280px] px-4 pb-16 sm:px-6">
+        <section className="mx-auto max-w-[1200px] px-4 pb-16 sm:px-6">
           <PageTailCrossLinks slug="/leadership-philosophy" />
         </section>
       </article>

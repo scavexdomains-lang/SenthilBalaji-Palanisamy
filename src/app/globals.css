@@ -2,18 +2,28 @@
 
 :root {
   color-scheme: light;
-  --bg-ivory: #f8f7f3;
-  --bg-white: #ffffff;
-  --bg-stone: #f0eee8;
-  --ink-primary: #202329;
-  --ink-secondary: #666a70;
-  --accent-navy: #172b45;
-  --accent-navy-hover: #0f1f34;
-  --accent-gold: #b69a65;
-  --accent-gold-ink: #7d6435;
-  --border-ivory: #e7e3db;
-  --border-strong: #d4cec2;
-  --header-height: 76px;
+  --bg-light-base: #f8fafc;
+  --bg-light-surface: #ffffff;
+  --bg-light-elevated: #f1f5f9;
+  --bg-light-card: #ffffff;
+  --color-primary: #0066ff;
+  --color-primary-bright: #0055fe;
+  --color-primary-hover: #005ce6;
+  --color-cyan: #0088cc;
+  --color-cyan-sky: #38bdf8;
+  --color-teal: #0d9488;
+  --color-orange: #ea580c;
+  --text-dark: #0f172a;
+  --text-muted: #475569;
+  --text-dim: #64748b;
+  --border-light: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --border-glass: rgba(0, 0, 0, 0.08);
+  --border-glass-hover: rgba(0, 102, 255, 0.25);
+  --shadow-subtle: 0 4px 20px rgba(0, 0, 0, 0.06);
+  --shadow-card: 0 10px 30px -10px rgba(15, 23, 42, 0.08);
+  --shadow-glow-blue: 0 0 35px -5px rgba(0, 102, 255, 0.16);
+  --header-height: 70px;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -32,11 +42,12 @@
   html {
     scroll-behavior: smooth;
     scroll-padding-top: calc(var(--header-height) + 28px);
-    background-color: var(--bg-ivory);
-    color: var(--ink-primary);
-    font-family: var(--font-inter), var(--font-manrope), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background-color: var(--bg-light-base);
+    color: var(--text-dark);
+    font-family: "Satoshi", var(--font-satoshi), var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     overflow-x: clip;
   }
 
@@ -48,9 +59,10 @@
 
   body {
     min-height: 100dvh;
-    background-color: var(--bg-ivory);
-    color: var(--ink-primary);
-    line-height: 1.72;
+    background: radial-gradient(at 50% -10%, #ebf3ff 0%, #f8fafc 70%);
+    color: var(--text-dark);
+    font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.65;
     overflow-x: clip;
   }
 
@@ -58,31 +70,29 @@
   h2,
   h3,
   h4 {
-    color: var(--ink-primary);
+    color: var(--text-dark);
+    font-family: "Satoshi", var(--font-satoshi), var(--font-inter), sans-serif;
     text-wrap: balance;
   }
 
   :where(a:any-link, button, input, select, textarea, summary, [tabindex]):focus-visible {
-    outline: 2.5px solid var(--accent-navy);
+    outline: 2.5px solid var(--color-primary);
     outline-offset: 3px;
-    border-radius: 2px;
+    border-radius: 6px;
   }
 }
 
 .font-editorial {
-  font-family: var(--font-cormorant), var(--font-playfair), Georgia, "Times New Roman", serif;
-}
-
-.font-display-serif {
-  font-family: var(--font-playfair), var(--font-cormorant), Georgia, serif;
+  font-family: "Satoshi", var(--font-satoshi), var(--font-inter), sans-serif;
+  letter-spacing: -0.025em;
 }
 
 .font-corporate {
-  font-family: var(--font-manrope), var(--font-inter), sans-serif;
+  font-family: var(--font-inter), "Satoshi", var(--font-satoshi), sans-serif;
 }
 
 .font-mono-tabular {
-  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+  font-family: var(--font-space), var(--font-jetbrains-mono), ui-monospace, monospace;
   font-variant-numeric: tabular-nums lining-nums;
 }
 
@@ -103,13 +113,13 @@
   top: -120px;
   left: 1.25rem;
   z-index: 9999;
-  background: var(--accent-navy);
+  background: var(--color-primary);
   color: #ffffff;
-  border: 1.5px solid var(--accent-gold);
+  border-radius: 10px;
   padding: 0.75rem 1.25rem;
   font-size: 0.85rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
+  font-weight: 700;
+  box-shadow: 0 6px 20px -4px rgba(0, 102, 255, 0.45);
 }
 
 .skip-link:focus {
@@ -120,34 +130,239 @@
   scroll-margin-top: calc(var(--header-height) + 28px);
 }
 
-/* Subtle architectural paper grid */
-.bg-ivory-grid {
-  background-image:
-    linear-gradient(to right, rgba(23, 43, 69, 0.032) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(23, 43, 69, 0.032) 1px, transparent 1px);
-  background-size: 64px 64px;
+/* =====================================================================
+   CORALGENZ.NET SIGNATURE DESIGN COMPONENTS
+   ===================================================================== */
+
+@keyframes floatLightGlow {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    transform: translate(-36px, 24px) scale(1.06);
+  }
 }
 
-/* Magazine dropcap */
+@keyframes pulseCobalt {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(0, 102, 255, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(0, 102, 255, 0);
+  }
+}
+
+.hero-light-modern {
+  position: relative;
+  overflow: hidden;
+  background-color: #ffffff;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.hero-light-bg {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero-light-glow {
+  position: absolute;
+  top: -20%;
+  right: -10%;
+  width: 680px;
+  height: 680px;
+  border-radius: 9999px;
+  filter: blur(60px);
+  background: radial-gradient(circle, rgba(0, 102, 255, 0.09) 0%, rgba(56, 189, 248, 0.05) 45%, transparent 72%);
+  animation: 15s ease-in-out infinite alternate floatLightGlow;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-light-glow {
+    animation: none;
+  }
+}
+
+.hero-light-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(90deg, rgba(15, 23, 42, 0.03) 1px, transparent 1px),
+    linear-gradient(rgba(15, 23, 42, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  -webkit-mask-image: linear-gradient(#000 0%, transparent 100%);
+  mask-image: linear-gradient(#000 0%, transparent 100%);
+}
+
+.hero-light-gradient {
+  background: linear-gradient(135deg, #0066ff 0%, #38bdf8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  border-radius: 9999px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #0055fe;
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.badge-pill.badge-live {
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+  color: #16a34a;
+}
+
+.badge-pill.badge-orange {
+  background: #fff7ed;
+  border-color: #ffedd5;
+  color: #ea580c;
+}
+
+.badge-dot-pulse {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background-color: #0066ff;
+  animation: pulseCobalt 2.2s infinite;
+}
+
+.btn-light-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 12px;
+  background: #0066ff;
+  color: #ffffff;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 13px 26px;
+  min-height: 46px;
+  box-shadow: 0 6px 20px -4px rgba(0, 102, 255, 0.42), inset 0 1px rgba(255, 255, 255, 0.22);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s, box-shadow 0.25s;
+}
+
+.btn-light-primary:hover {
+  background: #005ce6;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px -4px rgba(0, 102, 255, 0.5), inset 0 1px rgba(255, 255, 255, 0.3);
+}
+
+.btn-light-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #0f172a;
+  border: 1.5px solid #cbd5e1;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 13px 24px;
+  min-height: 46px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s, border-color 0.25s, box-shadow 0.25s;
+}
+
+.btn-light-secondary:hover {
+  background: #f8fafc;
+  border-color: #94a3b8;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.07);
+}
+
+/* Signature Section Pill Header & Cobalt Gradient Pill */
+.section-pill-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 18px;
+}
+
+.section-pill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 9999px;
+  color: #ffffff;
+  background: linear-gradient(135deg, #0066ff 0%, #38bdf8 100%);
+  padding: 8px 18px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  box-shadow: 0 4px 12px rgba(0, 102, 255, 0.28);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s;
+}
+
+.section-pill-badge:hover {
+  transform: translateY(-1px) scale(1.02);
+  box-shadow: 0 6px 16px rgba(0, 102, 255, 0.36);
+}
+
+/* Coralgenz Surface Card & Bento Meta Bar */
+.coral-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.06);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s, box-shadow 0.28s;
+}
+
+.coral-card:hover {
+  border-color: rgba(0, 102, 255, 0.3);
+  box-shadow: 0 16px 36px -12px rgba(0, 102, 255, 0.12);
+}
+
+.bento-meta-bar {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 12px 18px;
+}
+
 .editorial-dropcap::first-letter {
   float: left;
-  font-family: var(--font-cormorant), var(--font-playfair), serif;
-  font-size: 4.1rem;
-  font-weight: 600;
-  line-height: 0.78;
-  padding-inline-end: 0.7rem;
-  padding-top: 0.25rem;
-  color: var(--accent-navy);
+  font-family: "Satoshi", var(--font-satoshi), sans-serif;
+  font-size: 3.4rem;
+  font-weight: 900;
+  line-height: 0.85;
+  padding-inline-end: 0.65rem;
+  padding-top: 0.15rem;
+  color: #0066ff;
 }
 
-/* Hairline animated link underline */
 .editorial-link {
   position: relative;
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  font-weight: 600;
-  color: var(--accent-navy);
+  font-weight: 700;
+  color: #0066ff;
+  transition: color 0.2s, transform 0.2s;
+}
+
+.editorial-link:hover {
+  color: #0055fe;
 }
 
 .editorial-link::after {
@@ -156,18 +371,18 @@
   left: 0;
   right: 0;
   bottom: -2px;
-  height: 1px;
-  background: var(--accent-gold);
+  height: 1.5px;
+  background: linear-gradient(90deg, #0066ff, #38bdf8);
+  transform: scaleX(0.45);
   transform-origin: left center;
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .editorial-link:hover::after {
-  transform: scaleX(1.04);
-  background: var(--accent-navy);
+  transform: scaleX(1);
 }
 
-/* Mobile Scroll-Snap Navigation Drawer (Modern Web Guidance) */
+/* Mobile Scroll-Snap Navigation Drawer */
 .exec-drawer {
   --drawer-width: min(24rem, 86dvw, calc(100dvw - 24px));
   --drawer-backdrop: 0;
@@ -184,8 +399,8 @@
 }
 
 .exec-drawer::backdrop {
-  background: #172b45;
-  opacity: calc(var(--drawer-backdrop) * 0.4);
+  background: #0f172a;
+  opacity: calc(var(--drawer-backdrop) * 0.45);
 }
 
 .exec-drawer-scroller {
@@ -198,87 +413,28 @@
   scroll-snap-type: x mandatory;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .exec-drawer-scroller {
-    scroll-behavior: smooth;
-  }
-}
-
-.exec-drawer-scroller::before {
-  content: "";
-  scroll-snap-align: start;
-  scroll-initial-target: nearest;
+.exec-drawer-scroller::-webkit-scrollbar {
+  display: none;
 }
 
 .exec-drawer-sheet {
-  display: grid;
-  grid-template-rows: auto 1fr auto;
-  height: 100svh;
+  grid-column: 2;
+  position: sticky;
+  left: 0;
+  width: var(--drawer-width);
+  min-height: 100dvh;
   background: #ffffff;
-  color: #202329;
-  border-inline-start: 1px solid #e7e3db;
-  overflow-y: auto;
+  color: #0f172a;
+  border-left: 1px solid #e2e8f0;
   scroll-snap-align: end;
-  scrollbar-width: none;
-}
-
-@supports (animation-timeline: scroll()) {
-  .exec-drawer {
-    timeline-scope: --exec-drawer-fade;
-    animation: exec-drawer-backdrop linear both;
-    animation-timeline: --exec-drawer-fade;
-  }
-  .exec-drawer-scroller {
-    scroll-timeline: --exec-drawer-fade x;
-  }
-  @property --drawer-backdrop {
-    syntax: "<number>";
-    inherits: true;
-    initial-value: 0;
-  }
-  @keyframes exec-drawer-backdrop {
-    0% { --drawer-backdrop: 0; }
-    100% { --drawer-backdrop: 1; }
-  }
-}
-
-/* Native Popover Mega-Menu */
-.exec-popover[popover] {
-  transition:
-    opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1),
-    translate 0.24s cubic-bezier(0.22, 1, 0.36, 1),
-    display 0.24s,
-    overlay 0.24s;
-  transition-behavior: allow-discrete;
-}
-
-@starting-style {
-  .exec-popover[popover]:is(:popover-open, .\:popover-open) {
-    opacity: 0;
-    translate: 0 -8px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .exec-popover[popover] {
-    transition: none;
-  }
-}
-
-@supports not selector(:popover-open) {
-  [popover]:not(.\:popover-open) {
-    display: none;
-  }
-}
-
-.exec-field:user-invalid {
-  border-color: #991b1b;
+  scroll-snap-stop: always;
 }
 
 @media print {
+  .no-print,
   header,
   footer,
-  .no-print {
+  nav {
     display: none !important;
   }
   body {

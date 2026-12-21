@@ -23,20 +23,24 @@ export default function MediaProfilePage() {
       <StructuredData slug="/media-profile" />
 
       {/* Press Kit Masthead */}
-      <section className="border-b border-[#E7E3DB] bg-[#F8F7F3] pt-10 pb-16">
-        <div className="mx-auto max-w-[1280px] px-4 sm:px-6">
+      <section className="hero-light-modern pt-10 pb-16">
+        <div className="hero-light-bg">
+          <div className="hero-light-glow" />
+          <div className="hero-light-grid" />
+        </div>
+        <div className="relative z-10 mx-auto max-w-[1200px] px-4 sm:px-6">
           <Breadcrumbs slug="/media-profile" />
           <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-8">
               <HeroStagger>
-                <span className="font-mono-tabular text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-[#7D6435]">
+                <span className="badge-pill">
                   18 · Official Executive Press Kit
                 </span>
-                <h1 className="font-editorial mt-3 text-4xl font-medium tracking-tight text-[#172B45] sm:text-6xl">
+                <h1 className="font-editorial mt-3 text-4xl font-black tracking-[-0.03em] text-[#0F172A] sm:text-6xl">
                   Media &amp; Public Profile
                 </h1>
                 <RuleReveal className="mt-6 w-28" />
-                <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[#202329]">
+                <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[#0F172A]">
                   Verified executive biographical copy, approved photography, naming attribution
                   guidance, and direct editorial press enquiry channels for{" "}
                   <strong>Senthilbalaji P.</strong>, Founder &amp; Chief Executive Officer of{" "}
@@ -45,22 +49,22 @@ export default function MediaProfilePage() {
               </HeroStagger>
             </div>
             <div className="lg:col-span-4">
-              <div className="border border-[#E7E3DB] bg-white p-6">
-                <p className="font-mono-tabular text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-[#7D6435]">
+              <div className="coral-card p-6">
+                <p className="badge-pill !text-[0.65rem]">
                   Official Media &amp; Press Desk
                 </p>
-                <div className="mt-3 space-y-2 text-sm text-[#172B45]">
+                <div className="mt-3 space-y-2 text-sm text-[#0066FF]">
                   <p className="flex items-center gap-2">
-                    <Mail className="h-4 w-4 text-[#7D6435]" aria-hidden="true" />
+                    <Mail className="h-4 w-4 text-[#0066FF]" aria-hidden="true" />
                     <a
                       href={`mailto:${SITE_CONFIG.verifiedContact.primaryEmail}?subject=Media%20Enquiry%20-%20Senthilbalaji%20P.`}
-                      className="underline decoration-[#B69A65] underline-offset-4"
+                      className="underline decoration-[#38BDF8] underline-offset-4"
                     >
                       {SITE_CONFIG.verifiedContact.primaryEmail}
                     </a>
                   </p>
                   <p className="flex items-center gap-2">
-                    <Phone className="h-4 w-4 text-[#7D6435]" aria-hidden="true" />
+                    <Phone className="h-4 w-4 text-[#0066FF]" aria-hidden="true" />
                     <a href={SITE_CONFIG.verifiedContact.phoneHref}>
                       {SITE_CONFIG.verifiedContact.phoneDisplay}
                     </a>
@@ -74,7 +78,7 @@ export default function MediaProfilePage() {
 
       {/* Approved Visual Gallery & Press Bio Kit */}
       <section className="bg-white py-20">
-        <div className="mx-auto max-w-[1280px] px-4 sm:px-6">
+        <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
           <ExecutiveSectionHeader
             index="Executive Visual Repository"
             title="Verified Portrait &amp; Documentary Imagery"
@@ -96,7 +100,7 @@ export default function MediaProfilePage() {
             </div>
           </div>
 
-          <div className="mt-12 border border-[#E7E3DB] bg-[#F8F7F3] p-6 text-sm text-[#666A70]">
+          <div className="mt-12 border border-[#E2E8F0] bg-[#F8FAFC] p-6 text-sm text-[#475569]">
             Editorial Integrity Notice: Only confirmed biography statements and official references
             are published here. Third-party press mentions or interviews are listed only after
             public verification.

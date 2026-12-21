@@ -19,20 +19,24 @@ export default function ScavexBusinessActivitiesPage() {
     <>
       <StructuredData slug="/scavex-business-activities" />
 
-      <section className="border-b border-[#E7E3DB] bg-[#F8F7F3] pt-10 pb-16">
-        <div className="mx-auto max-w-[1280px] px-4 sm:px-6">
+      <section className="hero-light-modern pt-10 pb-16">
+        <div className="hero-light-bg">
+          <div className="hero-light-glow" />
+          <div className="hero-light-grid" />
+        </div>
+        <div className="relative z-10 mx-auto max-w-[1200px] px-4 sm:px-6">
           <Breadcrumbs slug="/scavex-business-activities" />
           <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-8">
               <HeroStagger>
-                <span className="font-mono-tabular text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-[#7D6435]">
+                <span className="badge-pill">
                   13 · Commercial Operations Directory
                 </span>
-                <h1 className="font-editorial mt-3 text-4xl font-medium tracking-tight text-[#172B45] sm:text-6xl">
+                <h1 className="font-editorial mt-3 text-4xl font-black tracking-[-0.03em] text-[#0F172A] sm:text-6xl">
                   Scavex Business Activities
                 </h1>
                 <RuleReveal className="mt-6 w-28" />
-                <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[#202329]">
+                <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[#0F172A]">
                   An executive overview of all{" "}
                   <strong>{SCAVEX_SUMMARY.divisionsCount} commercial divisions</strong> (spanning{" "}
                   {SCAVEX_SUMMARY.subcategoriesCount} subcategories and{" "}
@@ -46,10 +50,10 @@ export default function ScavexBusinessActivitiesPage() {
                 href={SITE_CONFIG.officialExternalLinks.scavexServices}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[46px] items-center gap-2 border border-[#172B45] bg-[#172B45] px-6 py-2.5 text-xs font-semibold uppercase tracking-wider text-white"
+                className="inline-flex min-h-[46px] items-center gap-2 btn-light-primary"
               >
                 <span>Official Scavex.in Service Catalog</span>
-                <ArrowUpRight className="h-3.5 w-3.5 text-[#B69A65]" aria-hidden="true" />
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </a>
             </div>
           </div>
@@ -58,7 +62,7 @@ export default function ScavexBusinessActivitiesPage() {
 
       {/* Interactive 26 Divisions Filter Directory */}
       <section className="bg-white py-20">
-        <div className="mx-auto max-w-[1280px] px-4 sm:px-6">
+        <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
           <ExecutiveSectionHeader
             index="Divisions 01 – 26"
             title="Verified Sector Capabilities by Cluster"
@@ -69,7 +73,7 @@ export default function ScavexBusinessActivitiesPage() {
             <InteractiveDivisionsDirectory />
           </div>
 
-          <div className="mt-12 border-t border-[#E7E3DB] pt-8 flex flex-wrap gap-6">
+          <div className="mt-12 border-t border-[#E2E8F0] pt-8 flex flex-wrap gap-6">
             <Link href="/about-scavex" className="editorial-link text-sm">
               <span>About Scavex Ventures</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />

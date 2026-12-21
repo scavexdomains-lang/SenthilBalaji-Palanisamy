@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Award, Building2, Compass, ShieldCheck } from "lucide-react";
 import { buildPageMetadata } from "@/lib/seo";
 import { StructuredData } from "@/components/StructuredData";
 import { SITE_CONFIG } from "@/content/site-config";
@@ -14,7 +14,6 @@ import {
   EditorialReveal,
   HeroStagger,
   ParallaxPortraitFrame,
-  RuleReveal,
 } from "@/components/ExecutiveMotion";
 import { MeridianEmblem } from "@/components/ArchitecturalGraphics";
 import { HomePerspectivesExplorer } from "@/components/InteractiveExperiences";
@@ -26,106 +25,119 @@ export default function HomePage() {
     <>
       <StructuredData slug="/" />
 
-      {/* 01 · ASYMMETRIC MAGAZINE EXECUTIVE COVER */}
-      <section className="bg-ivory-grid relative border-b border-[#E7E3DB] bg-[#F8F7F3] py-12 sm:py-16 lg:py-22">
-        <div className="mx-auto max-w-[1280px] px-4 sm:px-6">
-          <HeroStagger>
-            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E7E3DB] pb-4">
-              <span className="font-mono-tabular text-[0.7rem] font-semibold tracking-[0.2em] uppercase text-[#7D6435]">
-                Official Digital Headquarters · Senthilbalaji P.
-              </span>
-              <span className="font-mono-tabular text-[0.7rem] tracking-[0.14em] uppercase text-[#666A70]">
-                Udumalpet, Tamil Nadu · India
-              </span>
-            </div>
-          </HeroStagger>
+      {/* 01 · CORALGENZ HERO LIGHT MODERN */}
+      <section className="hero-light-modern py-14 sm:py-20 lg:py-24">
+        <div className="hero-light-bg">
+          <div className="hero-light-glow" />
+          <div className="hero-light-grid" />
+        </div>
 
-          <div className="mt-10 grid items-start gap-12 lg:grid-cols-12">
-            {/* Editorial Name Masthead & Positioning */}
+        <div className="relative z-10 mx-auto max-w-[1200px] px-4 sm:px-6">
+          <div className="grid items-center gap-12 lg:grid-cols-12">
+            {/* Left Executive Headline & Metrics */}
             <div className="lg:col-span-7">
-              <HeroStagger delay={0.06}>
-                <h1 className="font-editorial text-5xl font-medium tracking-[-0.02em] text-[#172B45] sm:text-6xl lg:text-[4.65rem] lg:leading-[0.98]">
-                  SENTHILBALAJI P.
+              <HeroStagger>
+                <div className="inline-flex items-center gap-2 rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-1.5 shadow-[0_2px_10px_rgba(15,23,42,0.04)]">
+                  <span className="badge-dot-pulse" aria-hidden="true" />
+                  <span className="font-mono-tabular text-xs font-bold tracking-tight text-[#0F172A]">
+                    Founder &amp; CEO · Scavex Ventures India Pvt. Ltd.
+                  </span>
+                </div>
+              </HeroStagger>
+
+              <HeroStagger delay={0.05}>
+                <h1 className="font-editorial mt-6 text-5xl font-black tracking-[-0.04em] text-[#0F172A] sm:text-6xl lg:text-[4rem] lg:leading-[1.05]">
+                  Senthilbalaji{" "}
+                  <span className="hero-light-gradient">Palanisamy</span>
                 </h1>
               </HeroStagger>
 
-              <RuleReveal className="mt-7 w-28" delay={0.12} />
-
-              <HeroStagger delay={0.14}>
-                <p className="mt-7 font-corporate text-lg font-semibold tracking-tight text-[#202329] sm:text-2xl">
-                  Founder &amp; Chief Executive Officer
+              <HeroStagger delay={0.1}>
+                <p className="font-editorial mt-4 text-xl font-bold tracking-tight text-[#0066FF] sm:text-2xl">
+                  Founder &amp; Chief Executive Officer, Scavex
                 </p>
-                <p className="mt-1 font-editorial text-2xl italic text-[#7D6435]">
-                  Scavex Ventures India Private Limited
-                </p>
-              </HeroStagger>
-
-              <HeroStagger delay={0.2}>
-                <p className="mt-7 max-w-xl text-base leading-relaxed text-[#666A70] sm:text-lg">
+                <p className="mt-4 max-w-xl text-base leading-relaxed text-[#475569] sm:text-[1.0625rem]">
                   {SITE_CONFIG.supportingStatement} Combining formal training in Mechanical
-                  Engineering and Naval Architecture with institutional corporate leadership and
+                  Engineering and Naval Architecture with multi-sector corporate leadership and
                   traditional Vedic advisory stewardship.
                 </p>
               </HeroStagger>
 
-              <HeroStagger delay={0.26}>
-                <div className="mt-9 flex flex-wrap items-center gap-6">
-                  <Link
-                    href="/about-senthilbalaji"
-                    className="inline-flex min-h-[48px] items-center gap-2.5 border border-[#172B45] bg-[#172B45] px-7 py-3 text-xs font-semibold tracking-[0.14em] uppercase text-white transition-colors hover:bg-[#0F1F34]"
-                  >
-                    <span>Explore Professional Profile</span>
-                    <ArrowRight className="h-4 w-4 text-[#B69A65]" aria-hidden="true" />
-                  </Link>
-                  <Link href="/about-scavex" className="editorial-link text-sm">
-                    <span>About Scavex</span>
+              <HeroStagger delay={0.15}>
+                <div className="mt-8 flex flex-wrap items-center gap-3.5">
+                  <Link href="/about-senthilbalaji" className="btn-light-primary">
+                    <span>Explore Profile</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
+                  <Link href="/about-scavex" className="btn-light-secondary">
+                    <span>About Scavex</span>
+                  </Link>
+                  <a
+                    href={SITE_CONFIG.officialExternalLinks.scavexFounder}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[46px] items-center gap-2 rounded-xl bg-[#F1F5F9] px-5 py-3 text-sm font-bold text-[#0066FF] transition-all hover:-translate-y-0.5 hover:bg-[#E2E8F0]"
+                  >
+                    <span>Scavex.in</span>
+                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  </a>
                 </div>
               </HeroStagger>
 
-              {/* Editorial Fact Ledger Strip (Not Generic Cards) */}
-              <HeroStagger delay={0.32}>
-                <dl className="mt-12 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-[#E7E3DB] pt-7 sm:grid-cols-4">
-                  <div>
-                    <dt className="font-mono-tabular text-[0.65rem] uppercase tracking-[0.14em] text-[#666A70]">
-                      Corporate Role
-                    </dt>
-                    <dd className="mt-1 text-sm font-semibold text-[#172B45]">
-                      Founder &amp; MD / CEO
-                    </dd>
+              {/* Coralgenz Metric Light Strip */}
+              <HeroStagger delay={0.2}>
+                <div className="mt-10 grid grid-cols-2 gap-4 border-t border-[#F1F5F9] pt-8 sm:grid-cols-4">
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#EFF6FF] text-[#0066FF]">
+                      <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+                    </div>
+                    <div>
+                      <p className="font-editorial text-sm font-extrabold text-[#0F172A]">
+                        Dec 2020
+                      </p>
+                      <p className="text-[11px] font-semibold text-[#64748B]">Scavex Founded</p>
+                    </div>
                   </div>
-                  <div>
-                    <dt className="font-mono-tabular text-[0.65rem] uppercase tracking-[0.14em] text-[#666A70]">
-                      Engineering
-                    </dt>
-                    <dd className="mt-1 text-sm font-semibold text-[#172B45]">
-                      Naval Architecture
-                    </dd>
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#EFF6FF] text-[#0066FF]">
+                      <Building2 className="h-4 w-4" aria-hidden="true" />
+                    </div>
+                    <div>
+                      <p className="font-editorial text-sm font-extrabold text-[#0F172A]">
+                        26 Divisions
+                      </p>
+                      <p className="text-[11px] font-semibold text-[#64748B]">313 Services</p>
+                    </div>
                   </div>
-                  <div>
-                    <dt className="font-mono-tabular text-[0.65rem] uppercase tracking-[0.14em] text-[#666A70]">
-                      Vessel Record
-                    </dt>
-                    <dd className="mt-1 text-sm font-semibold text-[#172B45]">
-                      RV Sindhu Sadhana
-                    </dd>
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#EFF6FF] text-[#0066FF]">
+                      <Compass className="h-4 w-4" aria-hidden="true" />
+                    </div>
+                    <div>
+                      <p className="font-editorial text-sm font-extrabold text-[#0F172A]">
+                        Naval Arch.
+                      </p>
+                      <p className="text-[11px] font-semibold text-[#64748B]">Vik-Sandvik</p>
+                    </div>
                   </div>
-                  <div>
-                    <dt className="font-mono-tabular text-[0.65rem] uppercase tracking-[0.14em] text-[#666A70]">
-                      Enterprise Base
-                    </dt>
-                    <dd className="mt-1 text-sm font-semibold text-[#172B45]">
-                      Est. Dec 16, 2020
-                    </dd>
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#EFF6FF] text-[#0066FF]">
+                      <Award className="h-4 w-4" aria-hidden="true" />
+                    </div>
+                    <div>
+                      <p className="font-editorial text-sm font-extrabold text-[#0F172A]">
+                        2014 Vessel
+                      </p>
+                      <p className="text-[11px] font-semibold text-[#64748B]">RV Sindhu Sadhana</p>
+                    </div>
                   </div>
-                </dl>
+                </div>
               </HeroStagger>
             </div>
 
-            {/* Asymmetric Tall Portrait Composition */}
+            {/* Right Asymmetric Portrait Showcase Card */}
             <div className="lg:col-span-5">
-              <ParallaxPortraitFrame className="mx-auto max-w-[440px]">
+              <ParallaxPortraitFrame className="mx-auto max-w-[430px]">
                 <ExecutivePortrait
                   priority
                   aspect="tall"
@@ -137,114 +149,133 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 02 · BROADSHEET EXECUTIVE INTRODUCTION */}
-      <section className="bg-white py-20 lg:py-24">
-        <div className="mx-auto max-w-[1280px] px-4 sm:px-6">
-          <div className="grid gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-4" data-reveal>
-              <ExecutiveSectionHeader
-                index="01 · Executive Dossier"
-                title="Institutional Identity & Background"
-              />
-              <p className="mt-5 text-sm leading-relaxed text-[#666A70]">
-                Officially recorded in corporate filings as{" "}
-                <strong className="text-[#202329]">Mr. P. SenthilBalaji</strong>, he unites
-                maritime engineering discipline with multi-sector corporate administration.
-              </p>
-              <div className="mt-6">
-                <Link href="/senthilbalaji-profile" className="editorial-link text-xs uppercase tracking-wider">
-                  <span>Read 9-Chapter Monograph</span>
-                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </Link>
-              </div>
-            </div>
-
-            <div className="grid gap-8 sm:grid-cols-2 lg:col-span-8">
-              <EditorialReveal>
-                <p className="editorial-dropcap text-base leading-relaxed text-[#202329]">
-                  Before incorporating Scavex Ventures India Private Limited in December 2020,
-                  Senthilbalaji P. graduated in Mechanical Engineering and completed specialised
-                  Shipbuilding and Naval Architecture coursework. His technical tenure includes
-                  serving as a Design Engineer at Vik-Sandvik Ship Design Consultant (Wärtsilä)
-                  and acting as Owner&apos;s Representative for the Government of India
-                  oceanographic research vessel <em>RV Sindhu Sadhana</em> (IMO 9608855).
+      {/* 02 · FEATURED EXECUTIVE IDENTITY BENTO CARD */}
+      <section className="py-16 lg:py-24">
+        <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
+          <div className="relative overflow-hidden rounded-3xl border border-[#E2E8F0] bg-white p-8 shadow-[0_10px_30px_-10px_rgba(15,23,42,0.06)] sm:p-12">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-[#0066FF]/[0.07] blur-3xl"
+            />
+            <div className="relative z-10 grid gap-10 lg:grid-cols-12">
+              <div className="lg:col-span-5">
+                <span className="badge-pill">Executive Dossier</span>
+                <h2 className="font-editorial mt-4 text-3xl font-extrabold tracking-tight text-[#0F172A] sm:text-4xl">
+                  Institutional Identity &amp; Engineering Base
+                </h2>
+                <p className="mt-4 text-sm leading-relaxed text-[#475569]">
+                  Officially recorded in corporate filings as{" "}
+                  <strong className="text-[#0F172A]">Mr. P. SenthilBalaji</strong>, he unites
+                  maritime engineering discipline with multi-sector corporate administration.
                 </p>
-              </EditorialReveal>
-              <EditorialReveal delay={0.08}>
-                <p className="text-base leading-relaxed text-[#202329]">
-                  Alongside his engineering background, he developed deep traditional proficiency as
-                  a practising Vedic astrologer and Vasthu advisor—stewarding the digital platform{" "}
-                  <a
-                    href={SITE_CONFIG.officialExternalLinks.josiyar}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-semibold text-[#172B45] underline decoration-[#B69A65]"
-                  >
-                    Josiyar.in
-                  </a>
-                  . In 2017, he founded CRM Business Solution &amp; Traders before establishing
-                  Scavex Ventures to unite 26 commercial divisions under disciplined corporate
-                  governance.
-                </p>
-                <div className="mt-6 flex flex-wrap gap-5 border-t border-[#E7E3DB] pt-4 text-xs font-semibold uppercase tracking-wider text-[#172B45]">
-                  <Link href="/scavex-founder" className="hover:text-[#7D6435]">
-                    Founder Profile &#8594;
+                <div className="mt-6 flex flex-wrap gap-3">
+                  <Link href="/senthilbalaji-profile" className="btn-light-primary !text-xs">
+                    <span>Read 9-Chapter Monograph</span>
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </Link>
-                  <Link href="/scavex-ceo" className="hover:text-[#7D6435]">
-                    CEO Mandate &#8594;
+                  <Link href="/scavex-founder" className="btn-light-secondary !text-xs">
+                    <span>Founder Profile</span>
                   </Link>
                 </div>
-              </EditorialReveal>
+              </div>
+
+              <div className="grid gap-6 sm:grid-cols-2 lg:col-span-7">
+                <EditorialReveal>
+                  <div className="h-full rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-6">
+                    <p className="editorial-dropcap text-sm leading-relaxed text-[#334155]">
+                      Before incorporating Scavex Ventures India Private Limited in December 2020,
+                      Senthilbalaji P. graduated in Mechanical Engineering and completed specialised
+                      Shipbuilding and Naval Architecture coursework. His technical tenure includes
+                      serving as a Design Engineer at Vik-Sandvik Ship Design Consultant
+                      (Wärtsilä) and acting as Owner&apos;s Representative for{" "}
+                      <em>RV Sindhu Sadhana</em> (IMO 9608855).
+                    </p>
+                  </div>
+                </EditorialReveal>
+                <EditorialReveal delay={0.06}>
+                  <div className="flex h-full flex-col justify-between rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-6">
+                    <p className="text-sm leading-relaxed text-[#334155]">
+                      Alongside engineering, he developed deep traditional proficiency as a
+                      practising Vedic astrologer and Vasthu advisor—stewarding{" "}
+                      <a
+                        href={SITE_CONFIG.officialExternalLinks.josiyar}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-bold text-[#0066FF] hover:underline"
+                      >
+                        Josiyar.in
+                      </a>
+                      . In 2017, he founded CRM Business Solution &amp; Traders before establishing
+                      Scavex Ventures to unite 26 commercial divisions under disciplined governance.
+                    </p>
+                    <div className="mt-5 flex flex-wrap gap-4 border-t border-[#E2E8F0] pt-4 text-xs font-bold text-[#0066FF]">
+                      <Link href="/scavex-ceo" className="hover:underline">
+                        CEO Mandate &#8594;
+                      </Link>
+                      <Link href="/scavex-owner" className="hover:underline">
+                        Ownership Clarification &#8594;
+                      </Link>
+                    </div>
+                  </div>
+                </EditorialReveal>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 03 · MONUMENTAL FOUNDER STATEMENT */}
-      <section className="border-y border-[#E7E3DB] bg-[#F0EEE8] py-20 lg:py-24">
-        <div className="mx-auto max-w-[1000px] px-4 text-center sm:px-6">
+      {/* 03 · VISION CALLOUT CARD */}
+      <section className="py-8">
+        <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
           <EditorialReveal>
-            <div className="mb-6 flex justify-center">
-              <MeridianEmblem className="h-14 w-14" />
+            <div className="rounded-3xl border border-[#BFDBFE] bg-gradient-to-br from-[#EFF6FF] via-white to-[#F0F9FF] px-6 py-14 text-center shadow-[0_10px_30px_-10px_rgba(0,102,255,0.1)] sm:px-14">
+              <div className="mb-5 flex justify-center">
+                <MeridianEmblem className="h-14 w-14" />
+              </div>
+              <span className="badge-pill">Organisational Vision Statement</span>
+              <blockquote className="font-editorial mx-auto mt-5 max-w-3xl text-2xl leading-[1.35] font-extrabold text-[#0F172A] sm:text-3xl">
+                &ldquo;{SCAVEX_SUMMARY.vision}&rdquo;
+              </blockquote>
+              <p className="mt-5 font-mono-tabular text-xs font-bold tracking-[0.1em] uppercase text-[#0066FF]">
+                — Institutional Vision · {SCAVEX_SUMMARY.legalName}
+              </p>
             </div>
-            <p className="font-mono-tabular text-[0.7rem] font-semibold tracking-[0.2em] uppercase text-[#7D6435]">
-              Organisational Thesis · Verified Statement
-            </p>
-            <blockquote className="font-editorial mt-5 text-2xl leading-[1.35] font-medium text-[#172B45] sm:text-4xl">
-              &ldquo;{SCAVEX_SUMMARY.vision}&rdquo;
-            </blockquote>
-            <p className="mt-6 font-mono-tabular text-xs tracking-[0.14em] uppercase text-[#666A70]">
-              — Institutional Vision, {SCAVEX_SUMMARY.legalName}
-            </p>
           </EditorialReveal>
         </div>
       </section>
 
       {/* 04 · SCAVEX INSTITUTIONAL SPREAD */}
-      <section className="bg-[#F8F7F3] py-20 lg:py-24">
-        <div className="mx-auto max-w-[1280px] px-4 sm:px-6">
-          <div className="grid items-center gap-12 lg:grid-cols-12">
+      <section className="py-16 lg:py-24">
+        <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
+          <ExecutiveSectionHeader
+            index="02 · Enterprise"
+            title="Scavex Ventures India Private Limited"
+          />
+
+          <div className="mt-10 grid items-center gap-10 lg:grid-cols-12">
             <div className="lg:col-span-6">
               <EditorialReveal>
-                <div className="relative border border-[#E7E3DB] bg-white p-3">
-                  <Image
-                    src="/images/corporate-office.jpg"
-                    alt="Modern corporate architecture representing Scavex Ventures India Private Limited"
-                    width={920}
-                    height={612}
-                    loading="lazy"
-                    className="h-auto w-full object-cover"
-                  />
-                  <div className="mt-3 flex items-center justify-between border-t border-[#E7E3DB] pt-3">
+                <div className="coral-card overflow-hidden p-3">
+                  <div className="overflow-hidden rounded-xl bg-[#F1F5F9]">
+                    <Image
+                      src="/images/corporate-office.jpg"
+                      alt="Modern corporate architecture representing Scavex Ventures India Private Limited"
+                      width={920}
+                      height={612}
+                      loading="lazy"
+                      className="h-auto w-full object-cover"
+                    />
+                  </div>
+                  <div className="mt-3 flex flex-wrap items-center justify-between gap-3 px-2 pt-2 pb-1">
                     <Image
                       src={SITE_CONFIG.scavexLogoPath}
                       alt={SITE_CONFIG.scavexLogoAlt}
                       width={160}
                       height={48}
                       loading="lazy"
-                      className="h-auto w-32 object-contain"
+                      className="h-auto w-28 object-contain"
                     />
-                    <span className="font-mono-tabular text-[0.68rem] text-[#666A70]">
+                    <span className="badge-pill !text-[0.65rem]">
                       CIN: {SITE_CONFIG.corporateRecord.cin}
                     </span>
                   </div>
@@ -254,38 +285,28 @@ export default function HomePage() {
 
             <div className="lg:col-span-6">
               <EditorialReveal delay={0.08}>
-                <ExecutiveSectionHeader
-                  index="02 · Institutional Association"
-                  title="Scavex Ventures India Private Limited"
-                />
-                <p className="mt-6 text-base leading-relaxed text-[#202329]">
-                  Incorporated on <strong>{SCAVEX_SUMMARY.incorporatedOn}</strong> under the
-                  Registrar of Companies, Coimbatore, Scavex is led by Founder &amp; Managing
-                  Director <strong>Senthilbalaji P.</strong> alongside co-director Varadaraj
-                  Sinduja.
+                <h3 className="font-editorial text-2xl font-extrabold text-[#0F172A] sm:text-3xl">
+                  26 Commercial Divisions &amp; 11 Governance Pillars
+                </h3>
+                <p className="mt-4 text-base leading-relaxed text-[#475569]">
+                  Incorporated on <strong className="text-[#0F172A]">{SCAVEX_SUMMARY.incorporatedOn}</strong>{" "}
+                  under the Registrar of Companies, Coimbatore, Scavex is led by Founder &amp;
+                  Managing Director <strong className="text-[#0F172A]">Senthilbalaji P.</strong>{" "}
+                  alongside co-director Varadaraj Sinduja.
                 </p>
-                <p className="mt-4 text-sm leading-relaxed text-[#666A70]">
+                <p className="mt-4 text-sm leading-relaxed text-[#64748B]">
                   The enterprise separates its <strong>26 commercial divisions</strong> cleanly
                   from its <strong>11 statutory Memorandum of Association governance pillars</strong>{" "}
                   and its social outreach initiative, Scavex Uplift India Foundation.
                 </p>
-                <div className="mt-8 flex flex-wrap gap-5">
-                  <Link
-                    href="/scavex-company-association"
-                    className="inline-flex min-h-[46px] items-center gap-2 border border-[#172B45] bg-[#172B45] px-6 py-2.5 text-xs font-semibold tracking-[0.12em] uppercase text-white hover:bg-[#0F1F34]"
-                  >
+                <div className="mt-8 flex flex-wrap gap-3.5">
+                  <Link href="/scavex-company-association" className="btn-light-primary">
                     <span>Official Association</span>
-                    <ArrowRight className="h-3.5 w-3.5 text-[#B69A65]" aria-hidden="true" />
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
-                  <a
-                    href={SITE_CONFIG.officialExternalLinks.scavexHome}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="editorial-link text-sm"
-                  >
-                    <span>Visit Scavex.in</span>
-                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                  </a>
+                  <Link href="/scavex-business-activities" className="btn-light-secondary">
+                    <span>Browse 26 Divisions</span>
+                  </Link>
                 </div>
               </EditorialReveal>
             </div>
@@ -293,13 +314,13 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 05 · INTERACTIVE LEADERSHIP & PERSPECTIVES */}
-      <section className="bg-white py-20 lg:py-24">
-        <div className="mx-auto max-w-[1280px] px-4 sm:px-6">
+      {/* 05 · INTERACTIVE LEADERSHIP PERSPECTIVES */}
+      <section className="border-y border-[#E2E8F0] bg-white py-16 lg:py-24">
+        <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
           <ExecutiveSectionHeader
-            index="03 · Leadership & Vision"
+            index="03 · Leadership"
             title="Executive Perspectives"
-            subtitle="Select an architectural pillar below to inspect how engineering discipline, governance clarity, and cultural synthesis guide Senthilbalaji P.'s executive mandate."
+            subtitle="Select a pillar below to inspect how engineering discipline, governance clarity, and cultural synthesis guide Senthilbalaji P.'s executive mandate."
           />
           <div className="mt-10">
             <HomePerspectivesExplorer />
@@ -307,16 +328,16 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 06 · VERIFIED PUBLICATIONS & UPDATES LEDGER */}
-      <section className="border-t border-[#E7E3DB] bg-[#F8F7F3] py-20">
-        <div className="mx-auto max-w-[1280px] px-4 sm:px-6">
+      {/* 06 · PUBLICATIONS & BRIEFINGS LEDGER */}
+      <section className="py-16 lg:py-20">
+        <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
           <ExecutiveSectionHeader
-            index="04 · Verified Publications & Briefings"
-            title="Official Monographs & Public Reference"
-            subtitle="Authoritative executive documents published on this portal. No fabricated press releases or unverified media mentions are displayed."
+            index="04 · Briefings"
+            title="Official Monographs &amp; Public Reference"
+            subtitle="Authoritative executive profiles published on this portal. No fabricated press releases or unverified media mentions are displayed."
           />
 
-          <div className="mt-8 divide-y divide-[#E7E3DB] border-y border-[#E7E3DB] bg-white">
+          <div className="mt-8 grid gap-4 md:grid-cols-2">
             {[
               {
                 date: "2026 · Profile",
@@ -346,55 +367,49 @@ export default function HomePage() {
               <Link
                 key={row.href}
                 href={row.href}
-                className="group grid items-center gap-3 px-5 py-5 transition-colors hover:bg-[#F8F7F3] sm:grid-cols-12"
+                className="coral-card group flex items-center justify-between gap-4 p-6 hover:-translate-y-0.5"
               >
-                <span className="font-mono-tabular text-xs text-[#7D6435] sm:col-span-2">
-                  {row.date}
-                </span>
-                <span className="font-mono-tabular text-xs uppercase tracking-wider text-[#666A70] sm:col-span-3">
-                  {row.type}
-                </span>
-                <span className="font-editorial text-lg font-medium text-[#172B45] group-hover:underline sm:col-span-6">
-                  {row.title}
-                </span>
-                <span className="flex justify-end text-[#172B45] sm:col-span-1">
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
-                </span>
+                <div>
+                  <span className="badge-pill !text-[0.65rem]">
+                    {row.date} · {row.type}
+                  </span>
+                  <h3 className="font-editorial mt-3 text-lg font-bold text-[#0F172A] group-hover:text-[#0066FF]">
+                    {row.title}
+                  </h3>
+                </div>
+                <ArrowRight
+                  className="h-4 w-4 shrink-0 text-[#0066FF] transition-transform group-hover:translate-x-1"
+                  aria-hidden="true"
+                />
               </Link>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 07 · CLOSING EXECUTIVE CORRESPONDENCE */}
-      <section className="border-t border-[#E7E3DB] bg-[#F0EEE8] py-16">
-        <div className="mx-auto flex max-w-[1280px] flex-col items-start justify-between gap-8 px-4 sm:px-6 lg:flex-row lg:items-center">
-          <div>
-            <span className="font-mono-tabular text-[0.68rem] font-semibold tracking-[0.18em] uppercase text-[#7D6435]">
-              Executive Desk
-            </span>
-            <h2 className="font-editorial mt-1.5 text-3xl font-medium text-[#172B45]">
-              Institutional Enquiries &amp; Press Communication
-            </h2>
-            <p className="mt-2 max-w-2xl text-sm text-[#666A70]">
-              Direct corporate correspondence is routed through Scavex Ventures India Private
-              Limited in Udumalpet, Tamil Nadu during Monday–Friday IST business hours.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-4">
-            <Link
-              href="/contact-senthilbalaji"
-              className="inline-flex min-h-[48px] items-center gap-2 border border-[#172B45] bg-[#172B45] px-7 py-3 text-xs font-semibold tracking-[0.14em] uppercase text-white hover:bg-[#0F1F34]"
-            >
-              <span>Contact Desk</span>
-              <ArrowRight className="h-4 w-4 text-[#B69A65]" aria-hidden="true" />
-            </Link>
-            <Link
-              href="/media-profile"
-              className="inline-flex min-h-[48px] items-center border border-[#D4CEC2] bg-white px-6 py-3 text-xs font-semibold tracking-[0.12em] uppercase text-[#172B45] hover:border-[#172B45]"
-            >
-              Media Kit
-            </Link>
+      {/* 07 · CLOSING CTA BANNER */}
+      <section className="pb-12">
+        <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
+          <div className="flex flex-col items-start justify-between gap-8 rounded-3xl border border-[#BFDBFE] bg-gradient-to-r from-[#EFF6FF] to-[#F8FAFC] p-8 shadow-sm lg:flex-row lg:items-center lg:p-12">
+            <div>
+              <span className="badge-pill">Executive Desk</span>
+              <h2 className="font-editorial mt-3 text-2xl font-extrabold text-[#0F172A] sm:text-3xl">
+                Institutional Enquiries &amp; Press Communication
+              </h2>
+              <p className="mt-2 max-w-2xl text-sm text-[#475569]">
+                Direct corporate correspondence is routed through Scavex Ventures India Private
+                Limited in Udumalpet, Tamil Nadu during Monday–Friday IST business hours.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3.5">
+              <Link href="/contact-senthilbalaji" className="btn-light-primary">
+                <span>Contact Desk</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+              <Link href="/media-profile" className="btn-light-secondary">
+                <span>Media Kit</span>
+              </Link>
+            </div>
           </div>
         </div>
       </section>

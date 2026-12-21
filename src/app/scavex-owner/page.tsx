@@ -48,21 +48,25 @@ export default function ScavexOwnerPage() {
     <>
       <StructuredData slug="/scavex-owner" />
 
-      <section className="border-b border-[#E7E3DB] bg-[#F8F7F3] pt-10 pb-16">
-        <div className="mx-auto max-w-[1280px] px-4 sm:px-6">
+      <section className="hero-light-modern pt-10 pb-16">
+        <div className="hero-light-bg">
+          <div className="hero-light-glow" />
+          <div className="hero-light-grid" />
+        </div>
+        <div className="relative z-10 mx-auto max-w-[1200px] px-4 sm:px-6">
           <Breadcrumbs slug="/scavex-owner" />
           <HeroStagger>
-            <span className="font-mono-tabular text-[0.7rem] font-semibold tracking-[0.18em] uppercase text-[#7D6435]">
+            <span className="badge-pill">
               05 · Corporate Identity &amp; Ownership Clarification
             </span>
-            <h1 className="font-editorial mt-3 text-4xl font-medium tracking-tight text-[#172B45] sm:text-6xl">
+            <h1 className="font-editorial mt-3 text-4xl font-black tracking-[-0.03em] text-[#0F172A] sm:text-6xl">
               Scavex Ownership &amp; Leadership Identity
             </h1>
             <RuleReveal className="mt-6 w-24" />
-            <p className="mt-6 max-w-3xl text-lg leading-relaxed text-[#666A70]">
+            <p className="mt-6 max-w-3xl text-lg leading-relaxed text-[#475569]">
               Because public searches frequently ask about the &ldquo;Owner of Scavex&rdquo;, this
               reference explains the corporate structure of{" "}
-              <strong className="text-[#202329]">{SITE_CONFIG.verifiedContact.corporateName}</strong>{" "}
+              <strong className="text-[#0F172A]">{SITE_CONFIG.verifiedContact.corporateName}</strong>{" "}
               and clarifies Senthilbalaji P.&apos;s verified Founder and CEO / Managing Director
               designations.
             </p>
@@ -71,41 +75,41 @@ export default function ScavexOwnerPage() {
       </section>
 
       <section className="bg-white py-20">
-        <div className="mx-auto max-w-[1280px] px-4 sm:px-6">
+        <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
           <div className="grid gap-12 lg:grid-cols-12">
             {/* Statutory Record Sheet */}
             <aside className="lg:col-span-4">
-              <div className="border-t-2 border-[#172B45] bg-[#F0EEE8] p-7">
-                <p className="font-mono-tabular text-[0.68rem] font-bold tracking-[0.16em] uppercase text-[#7D6435]">
+              <div className="rounded-2xl border border-[#E2E8F0] border-t-4 border-t-[#0066FF] bg-[#F1F5F9] p-7">
+                <p className="font-mono-tabular text-[0.68rem] font-bold tracking-[0.16em] uppercase text-[#0066FF]">
                   Official Corporate Record
                 </p>
-                <h2 className="font-editorial mt-2 text-2xl font-medium text-[#172B45]">
+                <h2 className="font-editorial mt-2 text-2xl font-bold text-[#0F172A]">
                   {SITE_CONFIG.verifiedContact.corporateName}
                 </h2>
-                <dl className="mt-5 divide-y divide-[#D4CEC2] text-sm">
+                <dl className="mt-5 divide-y divide-[#CBD5E1] text-sm">
                   <div className="py-3">
-                    <dt className="text-xs text-[#666A70]">CIN</dt>
-                    <dd className="font-mono-tabular mt-0.5 font-semibold text-[#172B45]">
+                    <dt className="text-xs text-[#475569]">CIN</dt>
+                    <dd className="font-mono-tabular mt-0.5 font-semibold text-[#0066FF]">
                       {SITE_CONFIG.corporateRecord.cin}
                     </dd>
                   </div>
                   <div className="py-3">
-                    <dt className="text-xs text-[#666A70]">Incorporated</dt>
-                    <dd className="mt-0.5 font-medium text-[#202329]">
+                    <dt className="text-xs text-[#475569]">Incorporated</dt>
+                    <dd className="mt-0.5 font-medium text-[#0F172A]">
                       {SITE_CONFIG.corporateRecord.incorporationDateDisplay}
                     </dd>
                   </div>
                   <div className="py-3">
-                    <dt className="text-xs text-[#666A70]">Registrar</dt>
-                    <dd className="mt-0.5 text-[#202329]">{SITE_CONFIG.corporateRecord.roc}</dd>
+                    <dt className="text-xs text-[#475569]">Registrar</dt>
+                    <dd className="mt-0.5 text-[#0F172A]">{SITE_CONFIG.corporateRecord.roc}</dd>
                   </div>
                   <div className="py-3">
-                    <dt className="text-xs text-[#666A70]">Board of Directors</dt>
+                    <dt className="text-xs text-[#475569]">Board of Directors</dt>
                     <dd className="mt-1 space-y-1.5 text-xs">
                       {SITE_CONFIG.corporateRecord.directors.map((d) => (
                         <div key={d.name}>
-                          <strong className="block text-[#172B45]">{d.name}</strong>
-                          <span className="text-[#666A70]">{d.role}</span>
+                          <strong className="block text-[#0066FF]">{d.name}</strong>
+                          <span className="text-[#475569]">{d.role}</span>
                         </div>
                       ))}
                     </dd>
@@ -116,10 +120,10 @@ export default function ScavexOwnerPage() {
                     href={SITE_CONFIG.officialExternalLinks.scavexHome}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 border border-[#172B45] bg-[#172B45] px-4 py-2 text-xs font-semibold uppercase tracking-wider text-white"
+                    className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 btn-light-primary !w-full !text-xs"
                   >
                     <span>Official Website: Scavex.in</span>
-                    <ArrowUpRight className="h-3.5 w-3.5 text-[#B69A65]" aria-hidden="true" />
+                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                   </a>
                 </div>
               </div>
@@ -131,13 +135,13 @@ export default function ScavexOwnerPage() {
                 index="Governance Distinction"
                 title="Founder, CEO, Director & Shareholder"
               />
-              <div className="mt-6 overflow-x-auto border border-[#E7E3DB]">
+              <div className="mt-6 overflow-x-auto border border-[#E2E8F0]">
                 <table className="w-full border-collapse text-left text-sm">
                   <caption className="visually-hidden">
                     Distinction between Founder, CEO, Director, and Shareholder
                   </caption>
                   <thead>
-                    <tr className="border-b border-[#E7E3DB] bg-[#F8F7F3] font-mono-tabular text-xs uppercase tracking-wider text-[#172B45]">
+                    <tr className="border-b border-[#E2E8F0] bg-[#F8FAFC] font-mono-tabular text-xs uppercase tracking-wider text-[#0066FF]">
                       <th scope="col" className="p-4 font-semibold">
                         Role
                       </th>
@@ -149,12 +153,12 @@ export default function ScavexOwnerPage() {
                       </th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#E7E3DB]">
+                  <tbody className="divide-y divide-[#E2E8F0]">
                     {comparisons.map((row) => (
                       <tr key={row.role}>
-                        <td className="p-4 align-top font-semibold text-[#172B45]">{row.role}</td>
-                        <td className="p-4 align-top text-[#666A70]">{row.definition}</td>
-                        <td className="p-4 align-top font-medium text-[#202329]">{row.status}</td>
+                        <td className="p-4 align-top font-semibold text-[#0066FF]">{row.role}</td>
+                        <td className="p-4 align-top text-[#475569]">{row.definition}</td>
+                        <td className="p-4 align-top font-medium text-[#0F172A]">{row.status}</td>
                       </tr>
                     ))}
                   </tbody>

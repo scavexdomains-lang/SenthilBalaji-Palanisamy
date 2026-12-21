@@ -60,19 +60,23 @@ export default function ProfessionalPrinciplesPage() {
     <>
       <StructuredData slug="/professional-principles" />
 
-      <section className="border-b border-[#E7E3DB] bg-[#F8F7F3] pt-10 pb-16">
-        <div className="mx-auto max-w-[1280px] px-4 sm:px-6">
+      <section className="hero-light-modern pt-10 pb-16">
+        <div className="hero-light-bg">
+          <div className="hero-light-glow" />
+          <div className="hero-light-grid" />
+        </div>
+        <div className="relative z-10 mx-auto max-w-[1200px] px-4 sm:px-6">
           <Breadcrumbs slug="/professional-principles" />
           <div className="max-w-3xl">
             <HeroStagger>
-              <span className="font-mono-tabular text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-[#7D6435]">
+              <span className="badge-pill">
                 15 · Operating Ethos &amp; Standards
               </span>
-              <h1 className="font-editorial mt-3 text-4xl font-medium tracking-tight text-[#172B45] sm:text-6xl">
+              <h1 className="font-editorial mt-3 text-4xl font-black tracking-[-0.03em] text-[#0F172A] sm:text-6xl">
                 Professional Principles &amp; Values
               </h1>
               <RuleReveal className="mt-6 w-28" />
-              <p className="mt-6 text-lg leading-relaxed text-[#202329]">
+              <p className="mt-6 text-lg leading-relaxed text-[#0F172A]">
                 Seven foundational standards reflected across <strong>Senthilbalaji P.</strong>&apos;s
                 documented engineering tenure, traditional advisory ethics, and corporate
                 stewardship at Scavex Ventures India Private Limited.
@@ -84,25 +88,25 @@ export default function ProfessionalPrinciplesPage() {
 
       {/* Alternating Ruled Charter */}
       <section className="bg-white py-20">
-        <div className="mx-auto max-w-[1280px] px-4 sm:px-6">
-          <div className="divide-y divide-[#E7E3DB] border-y border-[#E7E3DB]">
+        <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
+          <div className="divide-y divide-[#E2E8F0] border-y border-[#E2E8F0]">
             {PRINCIPLES.map((p, idx) => (
               <EditorialReveal key={p.number} delay={idx * 0.03}>
                 <div
                   className={`grid gap-6 px-4 py-9 sm:px-8 lg:grid-cols-12 lg:items-baseline ${
-                    idx % 2 === 1 ? "bg-[#F8F7F3]/70" : "bg-white"
+                    idx % 2 === 1 ? "bg-[#F8FAFC]/70" : "bg-white"
                   }`}
                 >
                   <div className="lg:col-span-2">
-                    <span className="font-editorial text-4xl font-light text-[#B69A65]">
+                    <span className="font-editorial text-4xl font-light text-[#38BDF8]">
                       {p.number}
                     </span>
                   </div>
                   <div className="lg:col-span-4">
-                    <h2 className="font-editorial text-2xl font-medium text-[#172B45]">{p.title}</h2>
+                    <h2 className="font-editorial text-2xl font-bold text-[#0F172A]">{p.title}</h2>
                   </div>
                   <div className="lg:col-span-6">
-                    <p className="text-[0.95rem] leading-relaxed text-[#202329]">{p.statement}</p>
+                    <p className="text-[0.95rem] leading-relaxed text-[#0F172A]">{p.statement}</p>
                   </div>
                 </div>
               </EditorialReveal>

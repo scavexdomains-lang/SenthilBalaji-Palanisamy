@@ -19,20 +19,24 @@ export default function ScavexFounderPage() {
     <>
       <StructuredData slug="/scavex-founder" />
 
-      <section className="border-b border-[#E7E3DB] bg-[#F0EEE8] pt-10 pb-16">
-        <div className="mx-auto max-w-[1280px] px-4 sm:px-6">
+      <section className="hero-light-modern pt-10 pb-16">
+        <div className="hero-light-bg">
+          <div className="hero-light-glow" />
+          <div className="hero-light-grid" />
+        </div>
+        <div className="relative z-10 mx-auto max-w-[1200px] px-4 sm:px-6">
           <Breadcrumbs slug="/scavex-founder" />
           <div className="grid items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <HeroStagger>
-                <span className="font-mono-tabular text-[0.7rem] font-semibold tracking-[0.18em] uppercase text-[#7D6435]">
+                <span className="badge-pill">
                   03 · Primary Founder Identity
                 </span>
-                <h1 className="font-editorial mt-3 text-4xl font-medium tracking-tight text-[#172B45] sm:text-6xl">
+                <h1 className="font-editorial mt-3 text-4xl font-black tracking-[-0.03em] text-[#0F172A] sm:text-6xl">
                   Senthilbalaji P. — Founder of Scavex
                 </h1>
                 <RuleReveal className="mt-6 w-24" />
-                <p className="mt-6 text-lg leading-relaxed text-[#202329]">
+                <p className="mt-6 text-lg leading-relaxed text-[#0F172A]">
                   On December 16, 2020, Senthilbalaji P. incorporated{" "}
                   <strong>Scavex Ventures India Private Limited</strong> in Udumalpet, Tamil Nadu—
                   architecting a Versatile Multi-Vision corporate institution rooted in engineering
@@ -41,10 +45,10 @@ export default function ScavexFounderPage() {
                 <div className="mt-8 flex flex-wrap gap-5">
                   <Link
                     href="/story-behind-scavex"
-                    className="inline-flex min-h-[46px] items-center gap-2 border border-[#172B45] bg-[#172B45] px-6 py-2.5 text-xs font-semibold uppercase tracking-wider text-white"
+                    className="inline-flex min-h-[46px] items-center gap-2 btn-light-primary"
                   >
                     <span>The Story Behind Scavex</span>
-                    <ArrowRight className="h-3.5 w-3.5 text-[#B69A65]" aria-hidden="true" />
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
                   <a
                     href={SITE_CONFIG.officialExternalLinks.scavexFounder}
@@ -71,13 +75,13 @@ export default function ScavexFounderPage() {
 
       {/* Founding Narrative Ruled Layout */}
       <section className="bg-white py-20">
-        <div className="mx-auto max-w-[1280px] px-4 sm:px-6">
+        <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
           <ExecutiveSectionHeader
             index="Founding Purpose & Organisational Direction"
             title="Why Scavex Was Established"
           />
 
-          <div className="mt-10 grid gap-10 border-b border-[#E7E3DB] pb-14 lg:grid-cols-3">
+          <div className="mt-10 grid gap-10 border-b border-[#E2E8F0] pb-14 lg:grid-cols-3">
             {[
               {
                 num: "01",
@@ -96,13 +100,13 @@ export default function ScavexFounderPage() {
               },
             ].map((item) => (
               <EditorialReveal key={item.num}>
-                <span className="font-mono-tabular text-xs font-bold text-[#7D6435]">
+                <span className="font-mono-tabular text-xs font-bold text-[#0066FF]">
                   {item.num}
                 </span>
-                <h3 className="font-editorial mt-2 text-2xl font-medium text-[#172B45]">
+                <h3 className="font-editorial mt-2 text-2xl font-bold text-[#0F172A]">
                   {item.heading}
                 </h3>
-                <p className="mt-3 text-sm leading-relaxed text-[#666A70]">{item.body}</p>
+                <p className="mt-3 text-sm leading-relaxed text-[#475569]">{item.body}</p>
               </EditorialReveal>
             ))}
           </div>

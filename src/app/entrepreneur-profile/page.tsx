@@ -53,20 +53,24 @@ export default function EntrepreneurProfilePage() {
       <StructuredData slug="/entrepreneur-profile" />
 
       {/* Swiss Ledger Hero */}
-      <section className="border-b border-[#E7E3DB] bg-white pt-10 pb-16">
-        <div className="mx-auto max-w-[1280px] px-4 sm:px-6">
+      <section className="hero-light-modern pt-10 pb-16">
+        <div className="hero-light-bg">
+          <div className="hero-light-glow" />
+          <div className="hero-light-grid" />
+        </div>
+        <div className="relative z-10 mx-auto max-w-[1200px] px-4 sm:px-6">
           <Breadcrumbs slug="/entrepreneur-profile" />
           <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-8">
               <HeroStagger>
-                <span className="font-mono-tabular text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-[#7D6435]">
+                <span className="badge-pill">
                   11 · Venture &amp; Entrepreneurial Dossier
                 </span>
-                <h1 className="font-editorial mt-3 text-4xl font-medium tracking-tight text-[#172B45] sm:text-6xl">
+                <h1 className="font-editorial mt-3 text-4xl font-black tracking-[-0.03em] text-[#0F172A] sm:text-6xl">
                   Entrepreneurial Profile
                 </h1>
                 <RuleReveal className="mt-6 w-28" />
-                <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[#202329]">
+                <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[#0F172A]">
                   A factual ledger of confirmed entrepreneurial formations and institutional
                   ventures built by <strong>Senthilbalaji P.</strong>—documenting verifiable
                   organisational evolution from 2017 advisory practice to Scavex Ventures India
@@ -75,7 +79,7 @@ export default function EntrepreneurProfilePage() {
               </HeroStagger>
             </div>
             <div className="lg:col-span-4">
-              <div className="border-l-2 border-[#B69A65] pl-5 text-xs leading-relaxed text-[#666A70]">
+              <div className="border-l-2 border-[#38BDF8] pl-5 text-xs leading-relaxed text-[#475569]">
                 Editorial Disclosure: This dossier records only confirmed entities and registered
                 positions. No unverified external investments, venture exits, or valuation figures are
                 claimed.
@@ -86,33 +90,33 @@ export default function EntrepreneurProfilePage() {
       </section>
 
       {/* Ruled Venture Ledger */}
-      <section className="border-b border-[#E7E3DB] bg-[#F8F7F3] py-20">
-        <div className="mx-auto max-w-[1280px] px-4 sm:px-6">
+      <section className="border-b border-[#E2E8F0] bg-[#F8FAFC] py-20">
+        <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
           <ExecutiveSectionHeader
             index="Verified Chronology"
             title="Confirmed Venture &amp; Operational Record"
           />
 
-          <div className="mt-10 border-t border-[#172B45] bg-white">
+          <div className="mt-10 border-t border-[#0066FF] bg-white">
             {CONFIRMED_VENTURE_LEDGER.map((row, idx) => (
               <EditorialReveal key={row.entity} delay={idx * 0.05}>
-                <div className="grid gap-6 border-b border-[#E7E3DB] p-6 sm:p-8 lg:grid-cols-12 lg:items-start">
+                <div className="grid gap-6 border-b border-[#E2E8F0] p-6 sm:p-8 lg:grid-cols-12 lg:items-start">
                   <div className="lg:col-span-3">
-                    <span className="font-mono-tabular text-xs font-semibold uppercase tracking-[0.16em] text-[#7D6435]">
+                    <span className="font-mono-tabular text-xs font-semibold uppercase tracking-[0.16em] text-[#0066FF]">
                       {row.year}
                     </span>
-                    <p className="mt-1 text-xs font-medium text-[#666A70]">{row.status}</p>
+                    <p className="mt-1 text-xs font-medium text-[#475569]">{row.status}</p>
                   </div>
                   <div className="lg:col-span-4">
-                    <h2 className="font-editorial text-2xl font-medium text-[#172B45]">
+                    <h2 className="font-editorial text-2xl font-bold text-[#0F172A]">
                       {row.entity}
                     </h2>
-                    <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-[#666A70]">
+                    <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-[#475569]">
                       {row.role}
                     </p>
                   </div>
                   <div className="lg:col-span-5">
-                    <p className="text-sm leading-relaxed text-[#202329]">{row.summary}</p>
+                    <p className="text-sm leading-relaxed text-[#0F172A]">{row.summary}</p>
                   </div>
                 </div>
               </EditorialReveal>
@@ -123,7 +127,7 @@ export default function EntrepreneurProfilePage() {
 
       {/* Associated Ecosystem Verification */}
       <section className="bg-white py-20">
-        <div className="mx-auto max-w-[1280px] px-4 sm:px-6">
+        <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
           <ExecutiveSectionHeader
             index="Enterprise Approach"
             title="Multi-Sector Coordination Over Single-Track Ventures"
@@ -132,16 +136,16 @@ export default function EntrepreneurProfilePage() {
 
           <div className="mt-10 grid gap-8 lg:grid-cols-2">
             {ASSOCIATED_INITIATIVES.map((init) => (
-              <div key={init.name} className="border border-[#E7E3DB] bg-[#F8F7F3] p-8">
-                <span className="font-mono-tabular text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-[#7D6435]">
+              <div key={init.name} className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-8">
+                <span className="badge-pill !text-[0.65rem]">
                   {init.category}
                 </span>
-                <h3 className="font-editorial mt-2 text-2xl font-medium text-[#172B45]">
+                <h3 className="font-editorial mt-2 text-2xl font-bold text-[#0F172A]">
                   {init.name}
                 </h3>
-                <p className="mt-3 text-sm leading-relaxed text-[#202329]">{init.description}</p>
+                <p className="mt-3 text-sm leading-relaxed text-[#0F172A]">{init.description}</p>
                 {init.disclaimer && (
-                  <p className="mt-3 text-xs text-[#666A70]">{init.disclaimer}</p>
+                  <p className="mt-3 text-xs text-[#475569]">{init.disclaimer}</p>
                 )}
                 <div className="mt-5">
                   <a
@@ -158,7 +162,7 @@ export default function EntrepreneurProfilePage() {
             ))}
           </div>
 
-          <div className="mt-10 flex flex-wrap gap-6 border-t border-[#E7E3DB] pt-8">
+          <div className="mt-10 flex flex-wrap gap-6 border-t border-[#E2E8F0] pt-8">
             <Link href="/scavex-founder" className="editorial-link text-sm">
               <span>Scavex Founder Mandate</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />

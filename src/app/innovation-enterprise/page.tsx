@@ -38,25 +38,29 @@ export default function InnovationEnterprisePage() {
     <>
       <StructuredData slug="/innovation-enterprise" />
 
-      <section className="border-b border-[#E7E3DB] bg-white pt-10 pb-16">
-        <div className="mx-auto max-w-[1280px] px-4 sm:px-6">
+      <section className="hero-light-modern pt-10 pb-16">
+        <div className="hero-light-bg">
+          <div className="hero-light-glow" />
+          <div className="hero-light-grid" />
+        </div>
+        <div className="relative z-10 mx-auto max-w-[1200px] px-4 sm:px-6">
           <Breadcrumbs slug="/innovation-enterprise" />
           <div className="grid items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <HeroStagger>
-                <span className="font-mono-tabular text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-[#7D6435]">
+                <span className="badge-pill">
                   14 · Applied Technology &amp; Development
                 </span>
-                <h1 className="font-editorial mt-3 text-4xl font-medium tracking-tight text-[#172B45] sm:text-6xl">
+                <h1 className="font-editorial mt-3 text-4xl font-black tracking-[-0.03em] text-[#0F172A] sm:text-6xl">
                   Innovation &amp; Enterprise Development
                 </h1>
                 <RuleReveal className="mt-6 w-28" />
-                <p className="mt-6 text-lg leading-relaxed text-[#202329]">
+                <p className="mt-6 text-lg leading-relaxed text-[#0F172A]">
                   How <strong>Senthilbalaji P.</strong> approaches technological modernisation,
                   interdisciplinary system design, and structured enterprise development across{" "}
                   <strong>Scavex</strong>—anchored in engineering realism.
                 </p>
-                <p className="mt-4 border-l-2 border-[#B69A65] pl-4 text-xs leading-relaxed text-[#666A70]">
+                <p className="mt-4 border-l-2 border-[#38BDF8] pl-4 text-xs leading-relaxed text-[#475569]">
                   Factual Note: This page documents philosophy and published divisional consultancy
                   areas. No unverified patents, proprietary software claims, or undisclosed R&amp;D
                   breakthroughs are asserted.
@@ -70,8 +74,8 @@ export default function InnovationEnterprisePage() {
         </div>
       </section>
 
-      <section className="bg-[#F8F7F3] py-20">
-        <div className="mx-auto max-w-[1280px] px-4 sm:px-6">
+      <section className="bg-[#F8FAFC] py-20">
+        <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
           <ExecutiveSectionHeader
             index="Modern Practice Areas"
             title="Connecting Analytical Engineering with Digital Commerce"
@@ -82,22 +86,22 @@ export default function InnovationEnterprisePage() {
               const Icon = item.icon;
               return (
                 <EditorialReveal key={item.title} delay={i * 0.06}>
-                  <div className="h-full border border-[#E7E3DB] bg-white p-8">
-                    <Icon className="h-6 w-6 text-[#172B45]" aria-hidden="true" />
-                    <p className="mt-5 font-mono-tabular text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-[#7D6435]">
+                  <div className="h-full coral-card p-8">
+                    <Icon className="h-6 w-6 text-[#0066FF]" aria-hidden="true" />
+                    <p className="mt-5 badge-pill !text-[0.65rem]">
                       {item.kicker}
                     </p>
-                    <h2 className="font-editorial mt-2 text-2xl font-medium text-[#172B45]">
+                    <h2 className="font-editorial mt-2 text-2xl font-bold text-[#0F172A]">
                       {item.title}
                     </h2>
-                    <p className="mt-3 text-sm leading-relaxed text-[#202329]">{item.text}</p>
+                    <p className="mt-3 text-sm leading-relaxed text-[#0F172A]">{item.text}</p>
                   </div>
                 </EditorialReveal>
               );
             })}
           </div>
 
-          <div className="mt-12 flex flex-wrap gap-6 border-t border-[#E7E3DB] pt-8">
+          <div className="mt-12 flex flex-wrap gap-6 border-t border-[#E2E8F0] pt-8">
             <Link href="/business-vision" className="editorial-link text-sm">
               <span>Business Vision &amp; Strategy</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />

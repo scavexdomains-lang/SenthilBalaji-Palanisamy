@@ -1,10 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import {
-  Cormorant_Garamond,
-  Playfair_Display,
-  Manrope,
   Inter,
+  Plus_Jakarta_Sans,
+  Space_Grotesk,
   JetBrains_Mono,
 } from "next/font/google";
 import "./globals.css";
@@ -16,44 +15,35 @@ import {
   ExecutiveScrollRail,
 } from "@/components/ExecutiveMotion";
 
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  style: ["normal", "italic"],
-  variable: "--font-cormorant",
-  display: "swap",
-});
-
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  style: ["normal", "italic"],
-  variable: "--font-playfair",
-  display: "swap",
-});
-
-const manrope = Manrope({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-manrope",
-  display: "swap",
-});
-
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
   display: "swap",
 });
 
+const plusJakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["500", "600", "700", "800"],
+  variable: "--font-satoshi",
+  display: "swap",
+});
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-space",
+  display: "swap",
+});
+
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
-  weight: ["500", "600"],
+  weight: ["500", "600", "700"],
   variable: "--font-jetbrains-mono",
   display: "swap",
 });
 
 export const viewport: Viewport = {
-  themeColor: "#F8F7F3",
+  themeColor: "#0066FF",
   width: "device-width",
   initialScale: 1,
 };
@@ -80,9 +70,16 @@ export default function RootLayout({
   return (
     <html
       lang="en-IN"
-      className={`${cormorant.variable} ${playfair.variable} ${manrope.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+      className={`${inter.variable} ${plusJakarta.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="flex min-h-dvh flex-col bg-[#F8F7F3] text-[#202329]">
+      <head>
+        <link rel="preconnect" href="https://api.fontshare.com" crossOrigin="anonymous" />
+        <link
+          rel="stylesheet"
+          href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap"
+        />
+      </head>
+      <body className="flex min-h-dvh flex-col bg-[#F8FAFC] text-[#0F172A]">
         {gaMeasurementId && (
           <>
             <Script

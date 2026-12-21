@@ -3,7 +3,7 @@
 import React, { useRef } from "react";
 import { MotionConfig, motion, useScroll, useSpring, useTransform } from "framer-motion";
 
-const EXEC_EASE = [0.22, 1, 0.36, 1] as const;
+const EXEC_EASE = [0.16, 1, 0.3, 1] as const;
 
 export function ExecutiveMotionProvider({ children }: { children: React.ReactNode }) {
   return <MotionConfig reducedMotion="user">{children}</MotionConfig>;
@@ -12,8 +12,8 @@ export function ExecutiveMotionProvider({ children }: { children: React.ReactNod
 export function ExecutiveScrollRail() {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
-    stiffness: 180,
-    damping: 28,
+    stiffness: 200,
+    damping: 30,
     restDelta: 0.001,
   });
 
@@ -21,7 +21,7 @@ export function ExecutiveScrollRail() {
     <motion.div
       aria-hidden="true"
       style={{ scaleX, transformOrigin: "0% 50%" }}
-      className="fixed top-0 right-0 left-0 z-[120] h-[2.5px] bg-gradient-to-r from-[#172B45] to-[#B69A65] pointer-events-none"
+      className="fixed top-0 right-0 left-0 z-[120] h-[3px] bg-gradient-to-r from-[#0066FF] via-[#38BDF8] to-[#0284C7] pointer-events-none"
     />
   );
 }
@@ -39,7 +39,7 @@ export function HeroStagger({
     <motion.div
       initial={{ opacity: 0, y: 14 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.65, delay, ease: EXEC_EASE }}
+      transition={{ duration: 0.5, delay, ease: EXEC_EASE }}
       className={className}
     >
       {children}
@@ -57,12 +57,12 @@ export function RuleReveal({
   return (
     <motion.div
       aria-hidden="true"
-      initial={{ scaleX: 0, opacity: 0.3 }}
+      initial={{ scaleX: 0, opacity: 0.35 }}
       whileInView={{ scaleX: 1, opacity: 1 }}
       viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.75, delay, ease: EXEC_EASE }}
+      transition={{ duration: 0.6, delay, ease: EXEC_EASE }}
       style={{ transformOrigin: "left center" }}
-      className={`h-[1.5px] bg-[#B69A65] ${className}`}
+      className={`h-[3px] rounded-full bg-gradient-to-r from-[#0066FF] to-[#38BDF8] ${className}`}
     />
   );
 }
@@ -78,10 +78,10 @@ export function EditorialReveal({
 }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 16 }}
+      initial={{ opacity: 0, y: 14 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration: 0.6, delay, ease: EXEC_EASE }}
+      viewport={{ once: true, amount: 0.1 }}
+      transition={{ duration: 0.5, delay, ease: EXEC_EASE }}
       className={className}
     >
       {children}
@@ -101,7 +101,7 @@ export function ParallaxPortraitFrame({
     target: ref,
     offset: ["start end", "end start"],
   });
-  const y = useTransform(scrollYProgress, [0, 1], [-12, 12]);
+  const y = useTransform(scrollYProgress, [0, 1], [-10, 10]);
 
   return (
     <div ref={ref} className={className}>

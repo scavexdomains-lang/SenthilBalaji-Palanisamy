@@ -24,20 +24,24 @@ export default function SenthilbalajiProfilePage() {
       <StructuredData slug="/senthilbalaji-profile" />
 
       {/* Monograph Title Spread */}
-      <section className="border-b border-[#E7E3DB] bg-[#F0EEE8] pt-10 pb-16">
-        <div className="mx-auto max-w-[1280px] px-4 sm:px-6">
+      <section className="hero-light-modern pt-10 pb-16">
+        <div className="hero-light-bg">
+          <div className="hero-light-glow" />
+          <div className="hero-light-grid" />
+        </div>
+        <div className="relative z-10 mx-auto max-w-[1200px] px-4 sm:px-6">
           <Breadcrumbs slug="/senthilbalaji-profile" />
           <div className="grid items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-8">
               <HeroStagger>
-                <span className="font-mono-tabular text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-[#7D6435]">
+                <span className="badge-pill">
                   20 · Comprehensive 9-Chapter Executive Monograph
                 </span>
-                <h1 className="font-editorial mt-3 text-4xl font-medium tracking-tight text-[#172B45] sm:text-6xl">
+                <h1 className="font-editorial mt-3 text-4xl font-black tracking-[-0.03em] text-[#0F172A] sm:text-6xl">
                   Senthilbalaji P. — Founder, CEO &amp; Professional Profile
                 </h1>
                 <RuleReveal className="mt-6 w-28" />
-                <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[#202329]">
+                <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[#0F172A]">
                   The definitive structured biographical reference documenting{" "}
                   <strong>Senthilbalaji P.</strong> (<em>Senthilbalaji Palanisamy</em> ·{" "}
                   <em>Mr. P. SenthilBalaji</em>): academic engineering base, marine vessel design,
@@ -55,12 +59,12 @@ export default function SenthilbalajiProfilePage() {
 
       {/* Sticky Chapter Index + 9-Chapter Editorial Body */}
       <section className="bg-white py-20">
-        <div className="mx-auto max-w-[1280px] px-4 sm:px-6">
+        <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
           <div className="grid gap-12 lg:grid-cols-12">
             {/* Sticky Left Table of Contents */}
             <aside className="lg:col-span-4">
-              <div className="lg:sticky lg:top-24 border border-[#E7E3DB] bg-[#F8F7F3] p-6">
-                <p className="font-mono-tabular text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-[#7D6435]">
+              <div className="lg:sticky lg:top-24 border border-[#E2E8F0] bg-[#F8FAFC] p-6">
+                <p className="badge-pill !text-[0.65rem]">
                   Monograph Contents
                 </p>
                 <nav aria-label="Biography chapters" className="mt-4">
@@ -69,12 +73,12 @@ export default function SenthilbalajiProfilePage() {
                       <li key={chap.id}>
                         <a
                           href={`#${chap.id}`}
-                          className="flex items-baseline gap-2.5 text-[#202329] transition-colors hover:text-[#172B45]"
+                          className="flex items-baseline gap-2.5 text-[#0F172A] transition-colors hover:text-[#0066FF]"
                         >
-                          <span className="font-mono-tabular text-[0.68rem] font-semibold text-[#7D6435]">
+                          <span className="font-mono-tabular text-[0.68rem] font-semibold text-[#0066FF]">
                             {chap.number}
                           </span>
-                          <span className="font-medium hover:underline decoration-[#B69A65] underline-offset-4">
+                          <span className="font-medium hover:underline decoration-[#38BDF8] underline-offset-4">
                             {chap.title}
                           </span>
                         </a>
@@ -82,7 +86,7 @@ export default function SenthilbalajiProfilePage() {
                     ))}
                   </ol>
                 </nav>
-                <div className="mt-6 border-t border-[#E7E3DB] pt-4 text-xs text-[#666A70]">
+                <div className="mt-6 border-t border-[#E2E8F0] pt-4 text-xs text-[#475569]">
                   Fact-Checked Biography · Zero unverified claims, awards, or external speculations.
                 </div>
               </div>
@@ -94,20 +98,20 @@ export default function SenthilbalajiProfilePage() {
                 <EditorialReveal key={chap.id} delay={idx * 0.02}>
                   <article
                     id={chap.id}
-                    className="scroll-mt-28 border-t border-[#E7E3DB] pt-8 first:border-t-0 first:pt-0"
+                    className="scroll-mt-28 border-t border-[#E2E8F0] pt-8 first:border-t-0 first:pt-0"
                   >
-                    <span className="font-mono-tabular text-xs font-semibold uppercase tracking-[0.18em] text-[#7D6435]">
+                    <span className="font-mono-tabular text-xs font-semibold uppercase tracking-[0.18em] text-[#0066FF]">
                       Chapter {chap.number}
                     </span>
-                    <h2 className="font-editorial mt-2 text-3xl font-medium text-[#172B45]">
+                    <h2 className="font-editorial mt-2 text-3xl font-extrabold text-[#0F172A]">
                       {chap.title}
                     </h2>
-                    <p className="mt-2 text-sm italic text-[#666A70]">{chap.summary}</p>
+                    <p className="mt-2 text-sm italic text-[#475569]">{chap.summary}</p>
                     <div className="mt-5 space-y-4">
                       {chap.paragraphs.map((para, pIdx) => (
                         <p
                           key={pIdx}
-                          className={`text-[1.02rem] leading-[1.85] text-[#202329] ${
+                          className={`text-[1.02rem] leading-[1.85] text-[#0F172A] ${
                             idx === 0 && pIdx === 0 ? "editorial-dropcap" : ""
                           }`}
                         >
@@ -120,28 +124,28 @@ export default function SenthilbalajiProfilePage() {
               ))}
 
               {/* Verified Milestones Structured Summary */}
-              <div className="border-t-2 border-[#172B45] pt-10">
+              <div className="rounded-2xl border border-[#E2E8F0] border-t-4 border-t-[#0066FF] pt-10">
                 <ExecutiveSectionHeader
                   index="Chronological Verification"
                   title="Documented Career &amp; Leadership Milestones"
                 />
-                <div className="mt-6 divide-y divide-[#E7E3DB] border-y border-[#E7E3DB]">
+                <div className="mt-6 divide-y divide-[#E2E8F0] border-y border-[#E2E8F0]">
                   {VERIFIED_MILESTONES.map((m) => (
                     <div key={m.id} className="grid gap-3 py-5 sm:grid-cols-12">
                       <div className="sm:col-span-3">
-                        <p className="font-mono-tabular text-xs font-semibold text-[#7D6435]">
+                        <p className="font-mono-tabular text-xs font-semibold text-[#0066FF]">
                           {m.period}
                         </p>
-                        <p className="mt-0.5 text-[0.7rem] text-[#666A70]">{m.category}</p>
+                        <p className="mt-0.5 text-[0.7rem] text-[#475569]">{m.category}</p>
                       </div>
                       <div className="sm:col-span-9">
-                        <h3 className="font-editorial text-xl font-medium text-[#172B45]">
+                        <h3 className="font-editorial text-xl font-bold text-[#0F172A]">
                           {m.title}
                         </h3>
-                        <p className="mt-0.5 text-xs font-medium text-[#666A70]">
+                        <p className="mt-0.5 text-xs font-medium text-[#475569]">
                           {m.organisation}
                         </p>
-                        <p className="mt-2 text-sm leading-relaxed text-[#202329]">{m.details}</p>
+                        <p className="mt-2 text-sm leading-relaxed text-[#0F172A]">{m.details}</p>
                       </div>
                     </div>
                   ))}
@@ -150,7 +154,7 @@ export default function SenthilbalajiProfilePage() {
 
               <SocialShareAndPrintBar title="Senthilbalaji P. | Comprehensive Executive Monograph" />
 
-              <div className="flex flex-wrap gap-6 border-t border-[#E7E3DB] pt-6">
+              <div className="flex flex-wrap gap-6 border-t border-[#E2E8F0] pt-6">
                 <a
                   href={SITE_CONFIG.officialExternalLinks.scavexFounder}
                   target="_blank"

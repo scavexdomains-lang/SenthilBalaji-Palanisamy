@@ -22,7 +22,7 @@ import { SITE_CONFIG } from "@/content/site-config";
 
 const PERSPECTIVES = [
   {
-    roman: "I",
+    roman: "01",
     title: "Engineering Rigour in Enterprise Building",
     href: "/leadership-philosophy",
     kicker: "Operational Discipline",
@@ -35,7 +35,7 @@ const PERSPECTIVES = [
     ],
   },
   {
-    roman: "II",
+    roman: "02",
     title: "Unified Vision Across Traditional & Modern Sectors",
     href: "/business-vision",
     kicker: "Strategic Outlook",
@@ -48,7 +48,7 @@ const PERSPECTIVES = [
     ],
   },
   {
-    roman: "III",
+    roman: "03",
     title: "Calm Decision-Making & Advisory Clarity",
     href: "/corporate-leadership",
     kicker: "Executive Temperament",
@@ -61,7 +61,7 @@ const PERSPECTIVES = [
     ],
   },
   {
-    roman: "IV",
+    roman: "04",
     title: "Institutional Integrity & Regional Empowerment",
     href: "/professional-principles",
     kicker: "Ethical Standards",
@@ -80,8 +80,8 @@ export function HomePerspectivesExplorer() {
   const active = PERSPECTIVES[activeIndex];
 
   return (
-    <div className="grid gap-8 border-t border-b border-[#E7E3DB] py-10 lg:grid-cols-12">
-      <div className="divide-y divide-[#E7E3DB] border-y border-[#E7E3DB] lg:col-span-5">
+    <div className="grid gap-6 lg:grid-cols-12">
+      <div className="space-y-3 lg:col-span-5">
         {PERSPECTIVES.map((item, idx) => {
           const isSelected = idx === activeIndex;
           return (
@@ -90,25 +90,27 @@ export function HomePerspectivesExplorer() {
               type="button"
               onClick={() => setActiveIndex(idx)}
               aria-pressed={isSelected}
-              className={`flex w-full items-baseline justify-between gap-4 px-4 py-5 text-left transition-colors ${
-                isSelected ? "bg-[#172B45] text-white" : "bg-transparent text-[#202329] hover:bg-[#F0EEE8]"
+              className={`flex w-full items-center justify-between gap-4 rounded-2xl border px-5 py-4 text-left transition-all ${
+                isSelected
+                  ? "border-[#0066FF] bg-gradient-to-r from-[#0066FF] to-[#0055FE] text-white shadow-[0_10px_24px_-6px_rgba(0,102,255,0.4)]"
+                  : "border-[#E2E8F0] bg-white text-[#0F172A] hover:border-[#0066FF]/40 hover:bg-[#F8FAFC]"
               }`}
             >
-              <div className="flex items-baseline gap-4">
+              <div className="flex items-center gap-3.5">
                 <span
-                  className={`font-editorial text-xl italic ${
-                    isSelected ? "text-[#B69A65]" : "text-[#7D6435]"
+                  className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg font-mono-tabular text-xs font-bold ${
+                    isSelected ? "bg-white/20 text-white" : "bg-[#EFF6FF] text-[#0066FF]"
                   }`}
                 >
-                  {item.roman}.
+                  {item.roman}
                 </span>
-                <span className="font-corporate text-sm font-semibold sm:text-base">
+                <span className="font-corporate text-sm font-bold sm:text-[0.95rem]">
                   {item.title}
                 </span>
               </div>
               <ArrowRight
                 className={`h-4 w-4 shrink-0 transition-transform ${
-                  isSelected ? "translate-x-0.5 text-[#B69A65]" : "text-[#666A70]"
+                  isSelected ? "translate-x-0.5 text-white" : "text-[#64748B]"
                 }`}
                 aria-hidden="true"
               />
@@ -117,35 +119,38 @@ export function HomePerspectivesExplorer() {
         })}
       </div>
 
-      <div className="flex flex-col justify-between bg-white p-7 border border-[#E7E3DB] sm:p-10 lg:col-span-7">
+      <div className="coral-card flex flex-col justify-between p-7 sm:p-10 lg:col-span-7">
         <AnimatePresence mode="wait">
           <motion.div
             key={active.roman}
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
           >
-            <span className="font-mono-tabular text-[0.68rem] font-semibold tracking-[0.16em] uppercase text-[#7D6435]">
-              Perspective {active.roman} · {active.kicker}
+            <span className="badge-pill">
+              Pillar {active.roman} · {active.kicker}
             </span>
-            <h3 className="font-editorial mt-2 text-2xl font-medium text-[#172B45] sm:text-3xl">
+            <h3 className="font-editorial mt-4 text-2xl font-bold text-[#0F172A] sm:text-3xl">
               {active.title}
             </h3>
-            <p className="mt-4 text-sm leading-relaxed text-[#202329] sm:text-base">
+            <p className="mt-4 text-sm leading-relaxed text-[#475569] sm:text-base">
               {active.excerpt}
             </p>
-            <ul className="mt-6 space-y-2 border-t border-[#E7E3DB] pt-5 text-sm text-[#666A70]">
+            <ul className="mt-6 space-y-2.5 border-t border-[#F1F5F9] pt-5 text-sm text-[#334155]">
               {active.points.map((pt) => (
                 <li key={pt} className="flex items-start gap-2.5">
-                  <span className="mt-2 h-1.5 w-1.5 shrink-0 bg-[#B69A65]" aria-hidden="true" />
+                  <span
+                    className="mt-2 h-2 w-2 shrink-0 rounded-full bg-[#0066FF]"
+                    aria-hidden="true"
+                  />
                   <span>{pt}</span>
                 </li>
               ))}
             </ul>
             <div className="mt-7">
               <Link href={active.href} className="editorial-link text-sm">
-                <span>Read full editorial treatise</span>
+                <span>Read full perspective</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
@@ -173,7 +178,7 @@ export function InteractiveMilestoneTimeline() {
       <div
         role="group"
         aria-label="Filter verified career milestones"
-        className="mb-8 flex flex-wrap gap-2 border-b border-[#E7E3DB] pb-5"
+        className="mb-8 flex flex-wrap gap-2 border-b border-[#E2E8F0] pb-5"
       >
         {cats.map((c) => {
           const active = filter === c;
@@ -183,10 +188,10 @@ export function InteractiveMilestoneTimeline() {
               type="button"
               aria-pressed={active}
               onClick={() => setFilter(c)}
-              className={`min-h-[40px] border px-4 py-1.5 text-xs font-semibold tracking-wider uppercase transition-colors ${
+              className={`min-h-[40px] rounded-full border px-4 py-1.5 text-xs font-bold transition-all ${
                 active
-                  ? "border-[#172B45] bg-[#172B45] text-white"
-                  : "border-[#E7E3DB] bg-white text-[#202329] hover:border-[#172B45]"
+                  ? "border-[#0066FF] bg-[#0066FF] text-white shadow-[0_4px_12px_rgba(0,102,255,0.28)]"
+                  : "border-[#E2E8F0] bg-white text-[#475569] hover:border-[#0066FF]/40 hover:text-[#0066FF]"
               }`}
             >
               {c}
@@ -195,26 +200,24 @@ export function InteractiveMilestoneTimeline() {
         })}
       </div>
 
-      <div className="relative space-y-8 border-s border-[#B69A65] ps-6 sm:ps-10">
+      <div className="relative space-y-6 border-s-2 border-[#BFDBFE] ps-6 sm:ps-10">
         {visible.map((m) => (
-          <article key={m.id} className="relative border border-[#E7E3DB] bg-white p-6 sm:p-8">
+          <article key={m.id} className="coral-card relative p-6 sm:p-8">
             <span
               aria-hidden="true"
-              className="absolute -left-[31px] top-8 h-3 w-3 border-2 border-[#172B45] bg-[#B69A65] sm:-left-[47px]"
+              className="absolute -left-[33px] top-8 h-3.5 w-3.5 rounded-full border-2 border-white bg-[#0066FF] shadow-[0_0_0_3px_#EFF6FF] sm:-left-[49px]"
             />
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="font-mono-tabular text-xs font-semibold tracking-wider uppercase text-[#7D6435]">
-                {m.period}
-              </span>
-              <span className="font-mono-tabular text-[0.68rem] uppercase tracking-wider text-[#666A70]">
+              <span className="badge-pill">{m.period}</span>
+              <span className="font-mono-tabular text-[0.7rem] font-semibold uppercase tracking-wider text-[#64748B]">
                 {m.category}
               </span>
             </div>
-            <h3 className="font-editorial mt-2 text-2xl font-medium text-[#172B45]">
+            <h3 className="font-editorial mt-3 text-2xl font-bold text-[#0F172A]">
               {m.title}
             </h3>
-            <p className="mt-1 text-sm font-medium text-[#202329]">{m.organisation}</p>
-            <p className="mt-3 text-sm leading-relaxed text-[#666A70]">{m.details}</p>
+            <p className="mt-1 text-sm font-semibold text-[#0066FF]">{m.organisation}</p>
+            <p className="mt-3 text-sm leading-relaxed text-[#475569]">{m.details}</p>
           </article>
         ))}
       </div>
@@ -266,8 +269,8 @@ export function ExecutiveMediaGallery() {
     <div>
       <div className="grid gap-6 sm:grid-cols-2">
         {GALLERY_ASSETS.map((item) => (
-          <figure key={item.src} className="group border border-[#E7E3DB] bg-white p-3">
-            <div className="relative aspect-[16/10] overflow-hidden bg-[#F0EEE8]">
+          <figure key={item.src} className="coral-card group overflow-hidden p-3">
+            <div className="relative aspect-[16/10] overflow-hidden rounded-xl bg-[#F1F5F9]">
               <Image
                 src={item.src}
                 alt={item.caption}
@@ -280,14 +283,14 @@ export function ExecutiveMediaGallery() {
                 type="button"
                 onClick={() => openModal(item)}
                 aria-label={`Inspect ${item.title}`}
-                className="absolute right-3 bottom-3 flex h-10 w-10 items-center justify-center border border-[#E7E3DB] bg-white/95 text-[#172B45] shadow-sm transition-colors hover:bg-[#172B45] hover:text-white"
+                className="absolute right-3 bottom-3 flex h-10 w-10 items-center justify-center rounded-xl border border-[#E2E8F0] bg-white/95 text-[#0F172A] shadow-md transition-colors hover:bg-[#0066FF] hover:text-white"
               >
                 <Maximize2 className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
-            <figcaption className="mt-3 px-1 pb-1">
-              <p className="font-editorial text-lg font-medium text-[#172B45]">{item.title}</p>
-              <p className="mt-0.5 text-xs text-[#666A70]">{item.caption}</p>
+            <figcaption className="mt-3 px-2 pb-1">
+              <p className="font-editorial text-lg font-bold text-[#0F172A]">{item.title}</p>
+              <p className="mt-0.5 text-xs text-[#64748B]">{item.caption}</p>
             </figcaption>
           </figure>
         ))}
@@ -299,19 +302,19 @@ export function ExecutiveMediaGallery() {
         onClick={(e) => {
           if (e.target === dialogRef.current) dialogRef.current.close();
         }}
-        className="mx-auto my-auto w-[min(860px,calc(100dvw-2rem))] border border-[#D4CEC2] bg-white p-4 shadow-2xl backdrop:bg-[#172B45]/55"
+        className="mx-auto my-auto w-[min(860px,calc(100dvw-2rem))] rounded-2xl border border-[#E2E8F0] bg-white p-4 shadow-2xl backdrop:bg-[#0F172A]/60"
       >
         {selected && (
           <div>
-            <div className="mb-3 flex items-center justify-between border-b border-[#E7E3DB] pb-2">
-              <p className="font-editorial text-lg font-semibold text-[#172B45]">
+            <div className="mb-3 flex items-center justify-between border-b border-[#F1F5F9] pb-2">
+              <p className="font-editorial text-lg font-bold text-[#0F172A]">
                 {selected.title}
               </p>
               <button
                 type="button"
                 onClick={() => dialogRef.current?.close()}
                 aria-label="Close image preview"
-                className="flex h-10 w-10 items-center justify-center border border-[#E7E3DB] bg-[#F8F7F3] text-[#202329]"
+                className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-[#0F172A]"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -321,9 +324,9 @@ export function ExecutiveMediaGallery() {
               alt={selected.caption}
               width={selected.width}
               height={selected.height}
-              className="max-h-[70dvh] w-full object-contain bg-[#F8F7F3]"
+              className="max-h-[70dvh] w-full rounded-xl bg-[#F8FAFC] object-contain"
             />
-            <p className="mt-3 text-xs text-[#666A70]">{selected.caption}</p>
+            <p className="mt-3 text-xs text-[#64748B]">{selected.caption}</p>
           </div>
         )}
       </dialog>
@@ -359,7 +362,7 @@ export function InteractiveDivisionsDirectory() {
 
   return (
     <div>
-      <div className="mb-8 flex flex-col gap-4 border border-[#E7E3DB] bg-white p-5 lg:flex-row lg:items-center lg:justify-between">
+      <div className="coral-card mb-8 flex flex-col gap-4 p-5 lg:flex-row lg:items-center lg:justify-between">
         <div role="group" aria-label="Filter divisions by sector" className="flex flex-wrap gap-2">
           {CLUSTERS.map((c) => {
             const active = cluster === c;
@@ -369,10 +372,10 @@ export function InteractiveDivisionsDirectory() {
                 type="button"
                 aria-pressed={active}
                 onClick={() => setCluster(c)}
-                className={`min-h-[38px] border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                className={`min-h-[38px] rounded-full border px-3.5 py-1.5 text-xs font-bold transition-all ${
                   active
-                    ? "border-[#172B45] bg-[#172B45] text-white"
-                    : "border-[#E7E3DB] bg-[#F8F7F3] text-[#202329] hover:border-[#172B45]"
+                    ? "border-[#0066FF] bg-[#0066FF] text-white shadow-[0_4px_12px_rgba(0,102,255,0.28)]"
+                    : "border-[#E2E8F0] bg-[#F8FAFC] text-[#475569] hover:border-[#0066FF]/40 hover:text-[#0066FF]"
                 }`}
               >
                 {c}
@@ -385,7 +388,7 @@ export function InteractiveDivisionsDirectory() {
             Search Scavex business divisions
           </label>
           <Search
-            className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[#666A70]"
+            className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#64748B]"
             aria-hidden="true"
           />
           <input
@@ -394,34 +397,35 @@ export function InteractiveDivisionsDirectory() {
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="Filter 26 divisions..."
-            className="min-h-[42px] w-full border border-[#D4CEC2] bg-[#F8F7F3] py-2 pr-3 pl-9 text-sm text-[#202329]"
+            className="min-h-[42px] w-full rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] py-2 pr-3 pl-10 text-sm text-[#0F172A]"
           />
         </search>
       </div>
 
-      <p className="mb-4 text-xs font-medium text-[#666A70]" aria-live="polite">
+      <p className="mb-4 text-xs font-semibold text-[#64748B]" aria-live="polite">
         Displaying {filtered.length} of {SCAVEX_DIVISIONS.length} verified commercial divisions
       </p>
 
-      <div className="divide-y divide-[#E7E3DB] border-y border-[#E7E3DB] bg-white">
+      <div className="space-y-3">
         {filtered.map((d) => (
           <div
             key={d.number}
-            className="grid gap-3 p-5 transition-colors hover:bg-[#F8F7F3] md:grid-cols-12 md:items-center"
+            className="coral-card grid gap-3 p-5 md:grid-cols-12 md:items-center"
           >
-            <div className="font-mono-tabular text-xs font-semibold text-[#7D6435] md:col-span-2">
-              DIV {d.number} · {d.cluster}
+            <div className="md:col-span-3">
+              <span className="badge-pill !text-[0.65rem]">DIV {d.number}</span>
+              <p className="mt-1 text-xs font-medium text-[#64748B]">{d.cluster}</p>
             </div>
-            <div className="font-editorial text-xl font-medium text-[#172B45] md:col-span-3">
+            <div className="font-editorial text-lg font-bold text-[#0F172A] md:col-span-3">
               {d.name}
             </div>
-            <div className="text-sm text-[#666A70] md:col-span-5">{d.summary}</div>
+            <div className="text-sm text-[#475569] md:col-span-4">{d.summary}</div>
             <div className="md:col-span-2 md:text-right">
               <a
                 href={d.officialUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-xs font-semibold text-[#172B45] hover:underline"
+                className="inline-flex items-center gap-1 rounded-full bg-[#EFF6FF] px-3 py-1.5 text-xs font-bold text-[#0066FF] hover:bg-[#0066FF] hover:text-white"
               >
                 <span>Scavex.in</span>
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -467,31 +471,33 @@ export function PressBioCopyKit() {
           text: PRESS_BIOS.standard120,
         },
       ].map((item) => (
-        <article key={item.key} className="border border-[#E7E3DB] bg-white p-7">
-          <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#E7E3DB] pb-4">
+        <article key={item.key} className="coral-card p-7">
+          <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#F1F5F9] pb-4">
             <div>
-              <h3 className="font-editorial text-2xl font-medium text-[#172B45]">{item.label}</h3>
-              <p className="mt-1 text-xs text-[#666A70]">{item.usage}</p>
+              <h3 className="font-editorial text-xl font-bold text-[#0F172A] sm:text-2xl">
+                {item.label}
+              </h3>
+              <p className="mt-1 text-xs text-[#64748B]">{item.usage}</p>
             </div>
             <button
               type="button"
               onClick={() => handleCopy(item.key, item.text)}
-              className="inline-flex min-h-[40px] items-center gap-2 border border-[#172B45] bg-[#172B45] px-4 py-2 text-xs font-semibold tracking-wider uppercase text-white hover:bg-[#0F1F34]"
+              className="btn-light-primary !min-h-[40px] !rounded-full !px-5 !py-2 !text-xs"
             >
               {copiedKey === item.key ? (
                 <>
-                  <Check className="h-3.5 w-3.5 text-[#B69A65]" aria-hidden="true" />
+                  <Check className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Copied</span>
                 </>
               ) : (
                 <>
-                  <Copy className="h-3.5 w-3.5 text-[#B69A65]" aria-hidden="true" />
+                  <Copy className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Copy Biography</span>
                 </>
               )}
             </button>
           </div>
-          <p className="mt-4 text-sm leading-relaxed text-[#202329] sm:text-base">{item.text}</p>
+          <p className="mt-4 text-sm leading-relaxed text-[#334155] sm:text-base">{item.text}</p>
         </article>
       ))}
     </div>
@@ -526,20 +532,20 @@ export function SocialShareAndPrintBar({ title }: { title: string }) {
       <button
         type="button"
         onClick={handleShare}
-        className="inline-flex min-h-[42px] items-center gap-2 border border-[#E7E3DB] bg-white px-4 py-2 text-xs font-semibold tracking-wider uppercase text-[#172B45] hover:border-[#172B45]"
+        className="btn-light-secondary !min-h-[40px] !rounded-full !px-4 !py-2 !text-xs"
       >
-        <Share2 className="h-3.5 w-3.5 text-[#7D6435]" aria-hidden="true" />
+        <Share2 className="h-3.5 w-3.5 text-[#0066FF]" aria-hidden="true" />
         <span>Share Profile</span>
       </button>
       <button
         type="button"
         onClick={() => window.print()}
-        className="inline-flex min-h-[42px] items-center gap-2 border border-[#E7E3DB] bg-white px-4 py-2 text-xs font-semibold tracking-wider uppercase text-[#172B45] hover:border-[#172B45]"
+        className="btn-light-secondary !min-h-[40px] !rounded-full !px-4 !py-2 !text-xs"
       >
-        <Printer className="h-3.5 w-3.5 text-[#7D6435]" aria-hidden="true" />
+        <Printer className="h-3.5 w-3.5 text-[#0066FF]" aria-hidden="true" />
         <span>Print / Save PDF</span>
       </button>
-      <span role="status" aria-live="polite" className="text-xs text-[#7D6435]">
+      <span role="status" aria-live="polite" className="text-xs font-semibold text-[#0066FF]">
         {status}
       </span>
     </div>
@@ -625,21 +631,15 @@ export function ExecutiveContactForm() {
   };
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      noValidate
-      className="border border-[#E7E3DB] bg-white p-7 sm:p-10"
-    >
-      <div className="border-b border-[#E7E3DB] pb-5">
-        <span className="font-mono-tabular text-[0.68rem] font-semibold tracking-[0.16em] uppercase text-[#7D6435]">
-          Client-Side Validated Interface · Integration Ready
-        </span>
-        <h2 className="font-editorial mt-1.5 text-2xl font-medium text-[#172B45]">
+    <form onSubmit={handleSubmit} noValidate className="coral-card p-7 sm:p-10">
+      <div className="border-b border-[#F1F5F9] pb-5">
+        <span className="badge-pill">Client-Side Validated · Integration Ready</span>
+        <h2 className="font-editorial mt-3 text-2xl font-bold text-[#0F172A]">
           Prepare Executive Correspondence
         </h2>
-        <p className="mt-1.5 text-xs leading-relaxed text-[#666A70]">
-          This frontend interface validates your enquiry and prepares a structured dispatch for your
-          email client addressed to <strong>{SITE_CONFIG.verifiedContact.primaryEmail}</strong> (no
+        <p className="mt-1.5 text-xs leading-relaxed text-[#64748B]">
+          Validates your enquiry and prepares a structured dispatch addressed to{" "}
+          <strong className="text-[#0F172A]">{SITE_CONFIG.verifiedContact.primaryEmail}</strong> (no
           automated server delivery is performed directly by this static frontend).
         </p>
       </div>
@@ -658,7 +658,7 @@ export function ExecutiveContactForm() {
 
       <div className="mt-6 space-y-5">
         <div>
-          <label htmlFor="c-name" className="mb-1.5 block text-xs font-bold tracking-wider uppercase text-[#202329]">
+          <label htmlFor="c-name" className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#0F172A]">
             Full Name <span aria-hidden="true">*</span>
           </label>
           <input
@@ -676,10 +676,10 @@ export function ExecutiveContactForm() {
             onBlur={(e) => handleBlur("name", e.target.value)}
             aria-invalid={errors.name ? "true" : undefined}
             aria-describedby={errors.name ? "c-name-err" : undefined}
-            className="exec-field min-h-[48px] w-full border border-[#D4CEC2] bg-[#F8F7F3] px-4 py-2.5 text-base text-[#202329]"
+            className="min-h-[46px] w-full rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] px-4 py-2.5 text-sm text-[#0F172A]"
           />
           {errors.name && (
-            <p id="c-name-err" className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-[#991b1b]">
+            <p id="c-name-err" className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-[#dc2626]">
               <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span>{errors.name}</span>
             </p>
@@ -688,7 +688,7 @@ export function ExecutiveContactForm() {
 
         <div className="grid gap-5 sm:grid-cols-2">
           <div>
-            <label htmlFor="c-org" className="mb-1.5 block text-xs font-bold tracking-wider uppercase text-[#202329]">
+            <label htmlFor="c-org" className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#0F172A]">
               Organisation / Publication
             </label>
             <input
@@ -698,11 +698,11 @@ export function ExecutiveContactForm() {
               autoComplete="organization"
               value={org}
               onChange={(e) => setOrg(e.target.value)}
-              className="min-h-[48px] w-full border border-[#D4CEC2] bg-[#F8F7F3] px-4 py-2.5 text-base text-[#202329]"
+              className="min-h-[46px] w-full rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] px-4 py-2.5 text-sm text-[#0F172A]"
             />
           </div>
           <div>
-            <label htmlFor="c-email" className="mb-1.5 block text-xs font-bold tracking-wider uppercase text-[#202329]">
+            <label htmlFor="c-email" className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#0F172A]">
               Professional Email <span aria-hidden="true">*</span>
             </label>
             <input
@@ -723,10 +723,10 @@ export function ExecutiveContactForm() {
               onBlur={(e) => handleBlur("email", e.target.value)}
               aria-invalid={errors.email ? "true" : undefined}
               aria-describedby={errors.email ? "c-email-err" : undefined}
-              className="exec-field min-h-[48px] w-full border border-[#D4CEC2] bg-[#F8F7F3] px-4 py-2.5 text-base text-[#202329]"
+              className="min-h-[46px] w-full rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] px-4 py-2.5 text-sm text-[#0F172A]"
             />
             {errors.email && (
-              <p id="c-email-err" className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-[#991b1b]">
+              <p id="c-email-err" className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-[#dc2626]">
                 <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 <span>{errors.email}</span>
               </p>
@@ -735,7 +735,7 @@ export function ExecutiveContactForm() {
         </div>
 
         <div>
-          <label htmlFor="c-cat" className="mb-1.5 block text-xs font-bold tracking-wider uppercase text-[#202329]">
+          <label htmlFor="c-cat" className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#0F172A]">
             Enquiry Classification
           </label>
           <select
@@ -743,7 +743,7 @@ export function ExecutiveContactForm() {
             name="category"
             value={category}
             onChange={(e) => setCategory(e.target.value)}
-            className="min-h-[48px] w-full border border-[#D4CEC2] bg-[#F8F7F3] px-4 py-2.5 text-base text-[#202329]"
+            className="min-h-[46px] w-full rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] px-4 py-2.5 text-sm text-[#0F172A]"
           >
             {ENQUIRY_TYPES.map((t) => (
               <option key={t} value={t}>
@@ -754,7 +754,7 @@ export function ExecutiveContactForm() {
         </div>
 
         <div>
-          <label htmlFor="c-msg" className="mb-1.5 block text-xs font-bold tracking-wider uppercase text-[#202329]">
+          <label htmlFor="c-msg" className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#0F172A]">
             Message Brief <span aria-hidden="true">*</span>
           </label>
           <textarea
@@ -771,39 +771,33 @@ export function ExecutiveContactForm() {
             onBlur={(e) => handleBlur("message", e.target.value)}
             aria-invalid={errors.message ? "true" : undefined}
             aria-describedby={errors.message ? "c-msg-err" : undefined}
-            className="exec-field w-full border border-[#D4CEC2] bg-[#F8F7F3] px-4 py-2.5 text-base text-[#202329]"
+            className="w-full rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] px-4 py-2.5 text-sm text-[#0F172A]"
           />
           {errors.message && (
-            <p id="c-msg-err" className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-[#991b1b]">
+            <p id="c-msg-err" className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-[#dc2626]">
               <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span>{errors.message}</span>
             </p>
           )}
         </div>
 
-        <button
-          type="submit"
-          className="inline-flex min-h-[48px] items-center justify-center gap-2 border border-[#172B45] bg-[#172B45] px-7 py-3 text-xs font-semibold tracking-[0.14em] uppercase text-white transition-colors hover:bg-[#0F1F34]"
-        >
+        <button type="submit" className="btn-light-primary">
           <span>Prepare Correspondence Draft</span>
-          <ArrowRight className="h-4 w-4 text-[#B69A65]" aria-hidden="true" />
+          <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </button>
 
         <div role="status" aria-live="polite">
           {preparedMailto && (
-            <div className="mt-4 border border-[#172B45] bg-[#F8F7F3] p-5 text-sm text-[#202329]">
-              <p className="font-semibold text-[#172B45]">
+            <div className="mt-4 rounded-2xl border border-[#BFDBFE] bg-[#EFF6FF] p-5 text-sm text-[#0F172A]">
+              <p className="font-bold text-[#0055FE]">
                 Correspondence Draft Validated &amp; Prepared
               </p>
-              <p className="mt-1 text-xs text-[#666A70]">
+              <p className="mt-1 text-xs text-[#475569]">
                 Open your default email application below to transmit directly to{" "}
                 <strong>{SITE_CONFIG.verifiedContact.primaryEmail}</strong>.
               </p>
               <div className="mt-3">
-                <a
-                  href={preparedMailto}
-                  className="inline-flex min-h-[42px] items-center gap-2 border border-[#172B45] bg-[#172B45] px-5 py-2 text-xs font-semibold tracking-wider uppercase text-white"
-                >
+                <a href={preparedMailto} className="btn-light-primary !min-h-[40px] !text-xs">
                   Open Email Client
                 </a>
               </div>
