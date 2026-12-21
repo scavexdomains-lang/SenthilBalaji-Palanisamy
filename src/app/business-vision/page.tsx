@@ -72,9 +72,9 @@ export default function BusinessVisionPage() {
 
           <div className="mt-10 grid gap-8 lg:grid-cols-2">
             <EditorialReveal>
-              <div className="h-full rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-8 sm:p-10">
-                <div className="flex items-center gap-2.5 text-[#0066FF]">
-                  <Compass className="h-5 w-5 text-[#0066FF]" aria-hidden="true" />
+              <div className="h-full rounded-2xl border border-[#E2E8F0] bg-[#F9FAFB] p-8 sm:p-10">
+                <div className="flex items-center gap-2.5 text-[#0F172A]">
+                  <Compass className="h-5 w-5 text-[#0F172A]" aria-hidden="true" />
                   <span className="badge-pill !text-[0.65rem]">
                     Founder Perspective
                   </span>
@@ -102,8 +102,8 @@ export default function BusinessVisionPage() {
 
             <EditorialReveal delay={0.1}>
               <div className="h-full coral-card p-8 sm:p-10">
-                <div className="flex items-center gap-2.5 text-[#0066FF]">
-                  <Layers className="h-5 w-5 text-[#0066FF]" aria-hidden="true" />
+                <div className="flex items-center gap-2.5 text-[#0F172A]">
+                  <Layers className="h-5 w-5 text-[#0F172A]" aria-hidden="true" />
                   <span className="badge-pill !text-[0.65rem]">
                     Formally Codified Scavex Mandate
                   </span>
@@ -116,7 +116,7 @@ export default function BusinessVisionPage() {
                 </p>
                 <div className="mt-6 grid grid-cols-3 gap-4 border-t border-[#E2E8F0] pt-6">
                   <div>
-                    <p className="font-editorial text-2xl font-semibold text-[#0066FF]">
+                    <p className="font-editorial text-2xl font-semibold text-[#0F172A]">
                       {SCAVEX_SUMMARY.divisionsCount}
                     </p>
                     <p className="font-mono-tabular text-[0.62rem] uppercase tracking-wider text-[#475569]">
@@ -124,7 +124,7 @@ export default function BusinessVisionPage() {
                     </p>
                   </div>
                   <div>
-                    <p className="font-editorial text-2xl font-semibold text-[#0066FF]">
+                    <p className="font-editorial text-2xl font-semibold text-[#0F172A]">
                       {SCAVEX_SUMMARY.servicesCount}
                     </p>
                     <p className="font-mono-tabular text-[0.62rem] uppercase tracking-wider text-[#475569]">
@@ -132,7 +132,7 @@ export default function BusinessVisionPage() {
                     </p>
                   </div>
                   <div>
-                    <p className="font-editorial text-2xl font-semibold text-[#0066FF]">
+                    <p className="font-editorial text-2xl font-semibold text-[#0F172A]">
                       {SCAVEX_SUMMARY.governancePillarsCount}
                     </p>
                     <p className="font-mono-tabular text-[0.62rem] uppercase tracking-wider text-[#475569]">

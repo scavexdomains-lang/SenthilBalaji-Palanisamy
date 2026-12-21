@@ -46,8 +46,8 @@ export default function CorporateLeadershipPage() {
             </div>
             <div className="lg:col-span-4">
               <div className="coral-card p-6">
-                <div className="flex items-center gap-2 text-[#0066FF]">
-                  <Building2 className="h-4 w-4 text-[#0066FF]" aria-hidden="true" />
+                <div className="flex items-center gap-2 text-[#0F172A]">
+                  <Building2 className="h-4 w-4 text-[#0F172A]" aria-hidden="true" />
                   <span className="font-mono-tabular text-[0.65rem] font-semibold uppercase tracking-[0.16em]">
                     Board Directors on Record
                   </span>
@@ -55,7 +55,7 @@ export default function CorporateLeadershipPage() {
                 <ul className="mt-4 space-y-3 text-sm">
                   {SITE_CONFIG.corporateRecord.directors.map((d) => (
                     <li key={d.name} className="border-t border-[#E2E8F0] pt-2.5">
-                      <p className="font-medium text-[#0066FF]">{d.name}</p>
+                      <p className="font-medium text-[#0F172A]">{d.name}</p>
                       <p className="text-xs text-[#475569]">{d.role}</p>
                     </li>
                   ))}
@@ -78,17 +78,17 @@ export default function CorporateLeadershipPage() {
           <div className="mt-12 grid border-t border-l border-[#E2E8F0] md:grid-cols-2 lg:grid-cols-3">
             {SCAVEX_GOVERNANCE_PILLARS.map((pillar, i) => (
               <EditorialReveal key={pillar.section} delay={(i % 6) * 0.03}>
-                <div className="flex h-full flex-col justify-between border-r border-b border-[#E2E8F0] bg-white p-7 transition-colors hover:bg-[#F8FAFC]">
+                <div className="flex h-full flex-col justify-between border-r border-b border-[#E2E8F0] bg-white p-7 transition-colors hover:bg-[#F9FAFB]">
                   <div>
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono-tabular text-xs font-semibold uppercase tracking-[0.16em] text-[#0066FF]">
+                      <span className="font-mono-tabular text-xs font-semibold uppercase tracking-[0.16em] text-[#0F172A]">
                         Section {pillar.section}
                       </span>
                       <span className="font-mono-tabular text-[0.65rem] text-[#475569]">
                         {pillar.topicsCount} Topics
                       </span>
                     </div>
-                    <h2 className="font-editorial mt-3 text-xl font-medium text-[#0066FF]">
+                    <h2 className="font-editorial mt-3 text-xl font-medium text-[#0F172A]">
                       {pillar.title}
                     </h2>
                     <p className="mt-3 text-sm leading-relaxed text-[#0F172A]">{pillar.summary}</p>
@@ -98,12 +98,12 @@ export default function CorporateLeadershipPage() {
             ))}
 
             {/* Closing 12th Grid Cell as Summary Link */}
-            <div className="flex flex-col justify-between border-r border-b border-[#E2E8F0] bg-[#F1F5F9] p-7">
+            <div className="flex flex-col justify-between border-r border-b border-[#E2E8F0] bg-[#F3F4F6] p-7">
               <div>
-                <span className="font-mono-tabular text-xs font-semibold uppercase tracking-[0.16em] text-[#0066FF]">
+                <span className="font-mono-tabular text-xs font-semibold uppercase tracking-[0.16em] text-[#0F172A]">
                   Statutory Verification
                 </span>
-                <h2 className="font-editorial mt-3 text-2xl font-medium text-[#0066FF]">
+                <h2 className="font-editorial mt-3 text-2xl font-medium text-[#0F172A]">
                   Chief Executive Mandate &amp; Scavex Authority
                 </h2>
                 <p className="mt-3 text-sm leading-relaxed text-[#0F172A]">

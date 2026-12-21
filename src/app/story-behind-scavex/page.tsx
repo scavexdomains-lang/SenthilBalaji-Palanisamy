@@ -47,7 +47,7 @@ export default function StoryBehindScavexPage() {
       </section>
 
       {/* Chapter I: Engineering & Maritime Proof */}
-      <section className="bg-[#F8FAFC] py-20">
+      <section className="bg-[#F9FAFB] py-20">
         <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
           <div className="grid items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-6">
@@ -77,7 +77,7 @@ export default function StoryBehindScavexPage() {
 
             <div className="lg:col-span-6">
               <div className="coral-card overflow-hidden p-3">
-                <div className="relative aspect-[16/9] overflow-hidden bg-[#F1F5F9]">
+                <div className="relative aspect-[16/9] overflow-hidden bg-[#F3F4F6]">
                   <Image
                     src="/images/maritime-domain.jpg"
                     alt="Deep-ocean oceanographic research vessel domain linked to Senthilbalaji P.'s Owner's Representative tenure on RV Sindhu Sadhana"
@@ -101,7 +101,7 @@ export default function StoryBehindScavexPage() {
           <div className="grid items-center gap-12 lg:grid-cols-12">
             <div className="order-2 lg:order-1 lg:col-span-5">
               <div className="coral-card overflow-hidden p-3">
-                <div className="relative aspect-[5/4] overflow-hidden bg-[#F1F5F9]">
+                <div className="relative aspect-[5/4] overflow-hidden bg-[#F3F4F6]">
                   <Image
                     src="/images/vedic-heritage.jpg"
                     alt="White lotus emblem representing disciplined Indian Vedic advisory and ethical stewardship"
@@ -179,7 +179,7 @@ export default function StoryBehindScavexPage() {
                 <ul className="mt-3 space-y-2 text-sm text-[#0F172A]">
                   {VERIFIED_MILESTONES.slice(-3).map((m) => (
                     <li key={m.id} className="flex items-start gap-2">
-                      <span className="font-mono-tabular text-xs font-semibold text-[#0066FF]">
+                      <span className="font-mono-tabular text-xs font-semibold text-[#0F172A]">
                         •
                       </span>
                       <span>

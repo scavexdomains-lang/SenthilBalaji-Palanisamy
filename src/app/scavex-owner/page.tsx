@@ -79,8 +79,8 @@ export default function ScavexOwnerPage() {
           <div className="grid gap-12 lg:grid-cols-12">
             {/* Statutory Record Sheet */}
             <aside className="lg:col-span-4">
-              <div className="rounded-2xl border border-[#E2E8F0] border-t-4 border-t-[#0066FF] bg-[#F1F5F9] p-7">
-                <p className="font-mono-tabular text-[0.68rem] font-bold tracking-[0.16em] uppercase text-[#0066FF]">
+              <div className="rounded-2xl border border-[#E2E8F0] border-t-4 border-t-[#0F172A] bg-[#F3F4F6] p-7">
+                <p className="font-mono-tabular text-[0.68rem] font-bold tracking-[0.16em] uppercase text-[#0F172A]">
                   Official Corporate Record
                 </p>
                 <h2 className="font-editorial mt-2 text-2xl font-bold text-[#0F172A]">
@@ -89,7 +89,7 @@ export default function ScavexOwnerPage() {
                 <dl className="mt-5 divide-y divide-[#CBD5E1] text-sm">
                   <div className="py-3">
                     <dt className="text-xs text-[#475569]">CIN</dt>
-                    <dd className="font-mono-tabular mt-0.5 font-semibold text-[#0066FF]">
+                    <dd className="font-mono-tabular mt-0.5 font-semibold text-[#0F172A]">
                       {SITE_CONFIG.corporateRecord.cin}
                     </dd>
                   </div>
@@ -108,7 +108,7 @@ export default function ScavexOwnerPage() {
                     <dd className="mt-1 space-y-1.5 text-xs">
                       {SITE_CONFIG.corporateRecord.directors.map((d) => (
                         <div key={d.name}>
-                          <strong className="block text-[#0066FF]">{d.name}</strong>
+                          <strong className="block text-[#0F172A]">{d.name}</strong>
                           <span className="text-[#475569]">{d.role}</span>
                         </div>
                       ))}
@@ -141,7 +141,7 @@ export default function ScavexOwnerPage() {
                     Distinction between Founder, CEO, Director, and Shareholder
                   </caption>
                   <thead>
-                    <tr className="border-b border-[#E2E8F0] bg-[#F8FAFC] font-mono-tabular text-xs uppercase tracking-wider text-[#0066FF]">
+                    <tr className="border-b border-[#E2E8F0] bg-[#F9FAFB] font-mono-tabular text-xs uppercase tracking-wider text-[#0F172A]">
                       <th scope="col" className="p-4 font-semibold">
                         Role
                       </th>
@@ -156,7 +156,7 @@ export default function ScavexOwnerPage() {
                   <tbody className="divide-y divide-[#E2E8F0]">
                     {comparisons.map((row) => (
                       <tr key={row.role}>
-                        <td className="p-4 align-top font-semibold text-[#0066FF]">{row.role}</td>
+                        <td className="p-4 align-top font-semibold text-[#0F172A]">{row.role}</td>
                         <td className="p-4 align-top text-[#475569]">{row.definition}</td>
                         <td className="p-4 align-top font-medium text-[#0F172A]">{row.status}</td>
                       </tr>

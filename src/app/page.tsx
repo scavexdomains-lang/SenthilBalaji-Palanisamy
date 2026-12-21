@@ -1,6 +1,15 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, ArrowUpRight, Award, Building2, Compass, ShieldCheck } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Award,
+  BookOpen,
+  Building2,
+  Camera,
+  Compass,
+  ShieldCheck,
+} from "lucide-react";
 import { buildPageMetadata } from "@/lib/seo";
 import { StructuredData } from "@/components/StructuredData";
 import { SITE_CONFIG } from "@/content/site-config";
@@ -25,7 +34,7 @@ export default function HomePage() {
     <>
       <StructuredData slug="/" />
 
-      {/* 01 · CORALGENZ HERO LIGHT MODERN */}
+      {/* 01 · EXECUTIVE LIGHT HERO */}
       <section className="hero-light-modern py-14 sm:py-20 lg:py-24">
         <div className="hero-light-bg">
           <div className="hero-light-glow" />
@@ -37,7 +46,7 @@ export default function HomePage() {
             {/* Left Executive Headline & Metrics */}
             <div className="lg:col-span-7">
               <HeroStagger>
-                <div className="inline-flex items-center gap-2 rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-1.5 shadow-[0_2px_10px_rgba(15,23,42,0.04)]">
+                <div className="inline-flex items-center gap-2 rounded-full border border-[#E7DEC8] bg-[#FAF7F2] px-3.5 py-1.5 shadow-[0_2px_10px_rgba(15,23,42,0.03)]">
                   <span className="badge-dot-pulse" aria-hidden="true" />
                   <span className="font-mono-tabular text-xs font-bold tracking-tight text-[#0F172A]">
                     Founder &amp; CEO · Scavex Ventures India Pvt. Ltd.
@@ -53,7 +62,7 @@ export default function HomePage() {
               </HeroStagger>
 
               <HeroStagger delay={0.1}>
-                <p className="font-editorial mt-4 text-xl font-bold tracking-tight text-[#0066FF] sm:text-2xl">
+                <p className="font-editorial mt-4 text-xl font-bold tracking-tight text-[#8A6D3B] sm:text-2xl">
                   Founder &amp; Chief Executive Officer, Scavex
                 </p>
                 <p className="mt-4 max-w-xl text-base leading-relaxed text-[#475569] sm:text-[1.0625rem]">
@@ -67,28 +76,29 @@ export default function HomePage() {
                 <div className="mt-8 flex flex-wrap items-center gap-3.5">
                   <Link href="/about-senthilbalaji" className="btn-light-primary">
                     <span>Explore Profile</span>
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    <ArrowRight className="h-4 w-4 text-[#D4BA8B]" aria-hidden="true" />
                   </Link>
-                  <Link href="/about-scavex" className="btn-light-secondary">
-                    <span>About Scavex</span>
+                  <Link href="/gallery" className="btn-light-secondary">
+                    <Camera className="h-4 w-4 text-[#8A6D3B]" aria-hidden="true" />
+                    <span>Photo Gallery</span>
                   </Link>
                   <a
                     href={SITE_CONFIG.officialExternalLinks.scavexFounder}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[46px] items-center gap-2 rounded-xl bg-[#F1F5F9] px-5 py-3 text-sm font-bold text-[#0066FF] transition-all hover:-translate-y-0.5 hover:bg-[#E2E8F0]"
+                    className="inline-flex min-h-[46px] items-center gap-2 rounded-xl border border-[#E2E8F0] bg-[#F3F4F6] px-5 py-3 text-sm font-bold text-[#0F172A] transition-all hover:-translate-y-0.5 hover:border-[#B89860] hover:bg-[#FAF7F2]"
                   >
                     <span>Scavex.in</span>
-                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                    <ArrowUpRight className="h-4 w-4 text-[#8A6D3B]" aria-hidden="true" />
                   </a>
                 </div>
               </HeroStagger>
 
-              {/* Coralgenz Metric Light Strip */}
+              {/* Executive Credential Bar */}
               <HeroStagger delay={0.2}>
-                <div className="mt-10 grid grid-cols-2 gap-4 border-t border-[#F1F5F9] pt-8 sm:grid-cols-4">
+                <div className="mt-10 grid grid-cols-2 gap-4 border-t border-[#E5E7EB] pt-8 sm:grid-cols-4">
                   <div className="flex items-center gap-3">
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#EFF6FF] text-[#0066FF]">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#E7DEC8] bg-[#FAF7F2] text-[#8A6D3B]">
                       <ShieldCheck className="h-4 w-4" aria-hidden="true" />
                     </div>
                     <div>
@@ -99,7 +109,7 @@ export default function HomePage() {
                     </div>
                   </div>
                   <div className="flex items-center gap-3">
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#EFF6FF] text-[#0066FF]">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#E7DEC8] bg-[#FAF7F2] text-[#8A6D3B]">
                       <Building2 className="h-4 w-4" aria-hidden="true" />
                     </div>
                     <div>
@@ -110,7 +120,7 @@ export default function HomePage() {
                     </div>
                   </div>
                   <div className="flex items-center gap-3">
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#EFF6FF] text-[#0066FF]">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#E7DEC8] bg-[#FAF7F2] text-[#8A6D3B]">
                       <Compass className="h-4 w-4" aria-hidden="true" />
                     </div>
                     <div>
@@ -121,7 +131,7 @@ export default function HomePage() {
                     </div>
                   </div>
                   <div className="flex items-center gap-3">
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#EFF6FF] text-[#0066FF]">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#E7DEC8] bg-[#FAF7F2] text-[#8A6D3B]">
                       <Award className="h-4 w-4" aria-hidden="true" />
                     </div>
                     <div>
@@ -135,7 +145,7 @@ export default function HomePage() {
               </HeroStagger>
             </div>
 
-            {/* Right Asymmetric Portrait Showcase Card */}
+            {/* Right Portrait Frame */}
             <div className="lg:col-span-5">
               <ParallaxPortraitFrame className="mx-auto max-w-[430px]">
                 <ExecutivePortrait
@@ -149,13 +159,74 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 02 · FEATURED EXECUTIVE IDENTITY BENTO CARD */}
-      <section className="py-16 lg:py-24">
+      {/* QUICK-JUMP USER-FRIENDLY NAVIGATION STRIP */}
+      <section className="pt-10 pb-4">
         <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
-          <div className="relative overflow-hidden rounded-3xl border border-[#E2E8F0] bg-white p-8 shadow-[0_10px_30px_-10px_rgba(15,23,42,0.06)] sm:p-12">
+          <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              {
+                icon: BookOpen,
+                kicker: "Profile & Monograph",
+                title: "Executive Biography",
+                href: "/senthilbalaji-profile",
+              },
+              {
+                icon: ShieldCheck,
+                kicker: "Corporate Mandate",
+                title: "Scavex Founder & CEO",
+                href: "/founder-and-ceo",
+              },
+              {
+                icon: Building2,
+                kicker: "Enterprise Scope",
+                title: "26 Business Divisions",
+                href: "/scavex-business-activities",
+              },
+              {
+                icon: Camera,
+                kicker: "Verified Visuals",
+                title: "Executive Gallery",
+                href: "/gallery",
+              },
+            ].map((item) => {
+              const Icon = item.icon;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="coral-card group flex items-center justify-between gap-3 px-5 py-4 hover:-translate-y-0.5"
+                >
+                  <div className="flex items-center gap-3.5">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#E7DEC8] bg-[#FAF7F2] text-[#8A6D3B] transition-colors group-hover:bg-[#0F172A] group-hover:text-[#D4BA8B]">
+                      <Icon className="h-4 w-4" aria-hidden="true" />
+                    </div>
+                    <div>
+                      <p className="font-mono-tabular text-[0.62rem] font-bold uppercase tracking-wider text-[#8A6D3B]">
+                        {item.kicker}
+                      </p>
+                      <p className="font-editorial text-sm font-bold text-[#0F172A]">
+                        {item.title}
+                      </p>
+                    </div>
+                  </div>
+                  <ArrowRight
+                    className="h-4 w-4 shrink-0 text-[#64748B] transition-transform group-hover:translate-x-0.5 group-hover:text-[#0F172A]"
+                    aria-hidden="true"
+                  />
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 02 · FEATURED EXECUTIVE IDENTITY CARD */}
+      <section className="py-12 lg:py-20">
+        <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
+          <div className="relative overflow-hidden rounded-3xl border border-[#E2E8F0] bg-white p-8 shadow-[0_12px_32px_-12px_rgba(15,23,42,0.06)] sm:p-12">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-[#0066FF]/[0.07] blur-3xl"
+              className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-[#B89860]/[0.08] blur-3xl"
             />
             <div className="relative z-10 grid gap-10 lg:grid-cols-12">
               <div className="lg:col-span-5">
@@ -171,7 +242,7 @@ export default function HomePage() {
                 <div className="mt-6 flex flex-wrap gap-3">
                   <Link href="/senthilbalaji-profile" className="btn-light-primary !text-xs">
                     <span>Read 9-Chapter Monograph</span>
-                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    <ArrowRight className="h-3.5 w-3.5 text-[#D4BA8B]" aria-hidden="true" />
                   </Link>
                   <Link href="/scavex-founder" className="btn-light-secondary !text-xs">
                     <span>Founder Profile</span>
@@ -181,7 +252,7 @@ export default function HomePage() {
 
               <div className="grid gap-6 sm:grid-cols-2 lg:col-span-7">
                 <EditorialReveal>
-                  <div className="h-full rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-6">
+                  <div className="h-full rounded-2xl border border-[#E2E8F0] bg-[#F9FAFB] p-6">
                     <p className="editorial-dropcap text-sm leading-relaxed text-[#334155]">
                       Before incorporating Scavex Ventures India Private Limited in December 2020,
                       Senthilbalaji P. graduated in Mechanical Engineering and completed specialised
@@ -193,7 +264,7 @@ export default function HomePage() {
                   </div>
                 </EditorialReveal>
                 <EditorialReveal delay={0.06}>
-                  <div className="flex h-full flex-col justify-between rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-6">
+                  <div className="flex h-full flex-col justify-between rounded-2xl border border-[#E2E8F0] bg-[#F9FAFB] p-6">
                     <p className="text-sm leading-relaxed text-[#334155]">
                       Alongside engineering, he developed deep traditional proficiency as a
                       practising Vedic astrologer and Vasthu advisor—stewarding{" "}
@@ -201,18 +272,18 @@ export default function HomePage() {
                         href={SITE_CONFIG.officialExternalLinks.josiyar}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="font-bold text-[#0066FF] hover:underline"
+                        className="font-bold text-[#0F172A] underline decoration-[#B89860] underline-offset-4 hover:text-[#8A6D3B]"
                       >
                         Josiyar.in
                       </a>
                       . In 2017, he founded CRM Business Solution &amp; Traders before establishing
                       Scavex Ventures to unite 26 commercial divisions under disciplined governance.
                     </p>
-                    <div className="mt-5 flex flex-wrap gap-4 border-t border-[#E2E8F0] pt-4 text-xs font-bold text-[#0066FF]">
-                      <Link href="/scavex-ceo" className="hover:underline">
+                    <div className="mt-5 flex flex-wrap gap-4 border-t border-[#E2E8F0] pt-4 text-xs font-bold text-[#8A6D3B]">
+                      <Link href="/scavex-ceo" className="hover:text-[#0F172A] hover:underline">
                         CEO Mandate &#8594;
                       </Link>
-                      <Link href="/scavex-owner" className="hover:underline">
+                      <Link href="/scavex-owner" className="hover:text-[#0F172A] hover:underline">
                         Ownership Clarification &#8594;
                       </Link>
                     </div>
@@ -224,11 +295,86 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* FOUNDER PORTRAIT & GALLERY PREVIEW STRIP */}
+      <section className="py-12">
+        <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
+          <div className="section-pill-header">
+            <div>
+              <span className="font-mono-tabular text-[0.7rem] font-bold tracking-[0.12em] uppercase text-[#8A6D3B]">
+                Visual Identity
+              </span>
+              <h2 className="font-editorial mt-1 text-2xl font-extrabold text-[#0F172A] sm:text-3xl">
+                Official Portraits &amp; Executive Gallery
+              </h2>
+            </div>
+            <Link href="/gallery" className="section-pill-badge">
+              <span>Open Full Gallery</span>
+              <ArrowRight className="h-3.5 w-3.5 text-[#D4BA8B]" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              {
+                src: "/images/senthilbalaji-josiyar-portrait.jpg",
+                title: "Senthilbalaji P. — Studio Portrait",
+                tag: "Official Portrait",
+                portrait: true,
+              },
+              {
+                src: "/images/founder-senthilbalaji.jpg",
+                title: "Scavex Founder Executive Portrait",
+                tag: "Scavex Profile",
+                portrait: true,
+              },
+              {
+                src: "/images/scavex-emblem.jpg",
+                title: "Scavex Institutional Emblem",
+                tag: "Corporate Identity",
+                portrait: false,
+              },
+              {
+                src: "/images/maritime-domain.jpg",
+                title: "Maritime & Vessel Engineering",
+                tag: "Domain Record",
+                portrait: false,
+              },
+            ].map((card) => (
+              <Link
+                key={card.src}
+                href="/gallery"
+                className="coral-card group overflow-hidden p-2.5 hover:-translate-y-1"
+              >
+                <div className="relative aspect-[4/4.2] overflow-hidden rounded-xl bg-[#F3F4F6]">
+                  <Image
+                    src={card.src}
+                    alt={card.title}
+                    fill
+                    sizes="(max-width: 768px) 50vw, 25vw"
+                    className={`object-cover transition-transform duration-500 group-hover:scale-[1.04] ${
+                      card.portrait ? "object-top" : "object-center"
+                    }`}
+                  />
+                </div>
+                <div className="mt-3 px-1.5 pb-1">
+                  <span className="font-mono-tabular text-[0.62rem] font-bold uppercase tracking-wider text-[#8A6D3B]">
+                    {card.tag}
+                  </span>
+                  <p className="font-editorial mt-0.5 text-sm font-bold text-[#0F172A] group-hover:text-[#8A6D3B]">
+                    {card.title}
+                  </p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* 03 · VISION CALLOUT CARD */}
       <section className="py-8">
         <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
           <EditorialReveal>
-            <div className="rounded-3xl border border-[#BFDBFE] bg-gradient-to-br from-[#EFF6FF] via-white to-[#F0F9FF] px-6 py-14 text-center shadow-[0_10px_30px_-10px_rgba(0,102,255,0.1)] sm:px-14">
+            <div className="rounded-3xl border border-[#E7DEC8] bg-gradient-to-br from-[#FAF7F2] via-white to-[#F3F4F6] px-6 py-14 text-center shadow-[0_12px_32px_-12px_rgba(15,23,42,0.06)] sm:px-14">
               <div className="mb-5 flex justify-center">
                 <MeridianEmblem className="h-14 w-14" />
               </div>
@@ -236,7 +382,7 @@ export default function HomePage() {
               <blockquote className="font-editorial mx-auto mt-5 max-w-3xl text-2xl leading-[1.35] font-extrabold text-[#0F172A] sm:text-3xl">
                 &ldquo;{SCAVEX_SUMMARY.vision}&rdquo;
               </blockquote>
-              <p className="mt-5 font-mono-tabular text-xs font-bold tracking-[0.1em] uppercase text-[#0066FF]">
+              <p className="mt-5 font-mono-tabular text-xs font-bold tracking-[0.1em] uppercase text-[#8A6D3B]">
                 — Institutional Vision · {SCAVEX_SUMMARY.legalName}
               </p>
             </div>
@@ -245,7 +391,7 @@ export default function HomePage() {
       </section>
 
       {/* 04 · SCAVEX INSTITUTIONAL SPREAD */}
-      <section className="py-16 lg:py-24">
+      <section className="py-16 lg:py-22">
         <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
           <ExecutiveSectionHeader
             index="02 · Enterprise"
@@ -256,7 +402,7 @@ export default function HomePage() {
             <div className="lg:col-span-6">
               <EditorialReveal>
                 <div className="coral-card overflow-hidden p-3">
-                  <div className="overflow-hidden rounded-xl bg-[#F1F5F9]">
+                  <div className="overflow-hidden rounded-xl bg-[#F3F4F6]">
                     <Image
                       src="/images/corporate-office.jpg"
                       alt="Modern corporate architecture representing Scavex Ventures India Private Limited"
@@ -302,7 +448,7 @@ export default function HomePage() {
                 <div className="mt-8 flex flex-wrap gap-3.5">
                   <Link href="/scavex-company-association" className="btn-light-primary">
                     <span>Official Association</span>
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    <ArrowRight className="h-4 w-4 text-[#D4BA8B]" aria-hidden="true" />
                   </Link>
                   <Link href="/scavex-business-activities" className="btn-light-secondary">
                     <span>Browse 26 Divisions</span>
@@ -315,7 +461,7 @@ export default function HomePage() {
       </section>
 
       {/* 05 · INTERACTIVE LEADERSHIP PERSPECTIVES */}
-      <section className="border-y border-[#E2E8F0] bg-white py-16 lg:py-24">
+      <section className="border-y border-[#E2E8F0] bg-white py-16 lg:py-22">
         <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
           <ExecutiveSectionHeader
             index="03 · Leadership"
@@ -352,15 +498,15 @@ export default function HomePage() {
                 href: "/scavex-owner",
               },
               {
-                date: "2026 · Chronicle",
-                type: "Documented History",
-                title: "From Mechanical Engineering & RV Sindhu Sadhana to Scavex Ventures (2020)",
-                href: "/story-behind-scavex",
+                date: "2026 · Visuals",
+                type: "Executive Gallery",
+                title: "Verified Founder Portraits, Corporate Identity Marks & Domain Heritage",
+                href: "/gallery",
               },
               {
                 date: "2026 · Press Desk",
                 type: "Media Reference",
-                title: "Approved 50-Word & 120-Word Biographies and Official Executive Portrait",
+                title: "Approved 50-Word & 120-Word Biographies and Press Contact Desk",
                 href: "/media-profile",
               },
             ].map((row) => (
@@ -373,12 +519,12 @@ export default function HomePage() {
                   <span className="badge-pill !text-[0.65rem]">
                     {row.date} · {row.type}
                   </span>
-                  <h3 className="font-editorial mt-3 text-lg font-bold text-[#0F172A] group-hover:text-[#0066FF]">
+                  <h3 className="font-editorial mt-3 text-lg font-bold text-[#0F172A] group-hover:text-[#8A6D3B]">
                     {row.title}
                   </h3>
                 </div>
                 <ArrowRight
-                  className="h-4 w-4 shrink-0 text-[#0066FF] transition-transform group-hover:translate-x-1"
+                  className="h-4 w-4 shrink-0 text-[#8A6D3B] transition-transform group-hover:translate-x-1"
                   aria-hidden="true"
                 />
               </Link>
@@ -390,7 +536,7 @@ export default function HomePage() {
       {/* 07 · CLOSING CTA BANNER */}
       <section className="pb-12">
         <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
-          <div className="flex flex-col items-start justify-between gap-8 rounded-3xl border border-[#BFDBFE] bg-gradient-to-r from-[#EFF6FF] to-[#F8FAFC] p-8 shadow-sm lg:flex-row lg:items-center lg:p-12">
+          <div className="flex flex-col items-start justify-between gap-8 rounded-3xl border border-[#E7DEC8] bg-gradient-to-r from-[#FAF7F2] to-white p-8 shadow-sm lg:flex-row lg:items-center lg:p-12">
             <div>
               <span className="badge-pill">Executive Desk</span>
               <h2 className="font-editorial mt-3 text-2xl font-extrabold text-[#0F172A] sm:text-3xl">
@@ -404,7 +550,7 @@ export default function HomePage() {
             <div className="flex flex-wrap gap-3.5">
               <Link href="/contact-senthilbalaji" className="btn-light-primary">
                 <span>Contact Desk</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                <ArrowRight className="h-4 w-4 text-[#D4BA8B]" aria-hidden="true" />
               </Link>
               <Link href="/media-profile" className="btn-light-secondary">
                 <span>Media Kit</span>

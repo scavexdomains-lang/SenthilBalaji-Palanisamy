@@ -288,7 +288,21 @@ export const PAGES_REGISTRY: PageRegistryEntry[] = [
     shortLabel: "Comprehensive Founder Biography",
     keywords: ["Senthilbalaji P. Profile", "Senthilbalaji Founder Profile", "Scavex Founder and CEO"],
     isProfilePage: true,
-    relatedSlugs: ["/about-senthilbalaji", "/founder-and-ceo", "/media-profile", "/scavex-company-association"],
+    relatedSlugs: ["/about-senthilbalaji", "/founder-and-ceo", "/gallery", "/media-profile"],
+  },
+  {
+    index: 21,
+    slug: "/gallery",
+    seoTitle: "Executive Photo Gallery | Senthilbalaji P.",
+    metaDescription:
+      "Verified executive portraits of Senthilbalaji P., official Scavex and Josiyar.in corporate identity assets, and documentary domain imagery.",
+    h1: "Executive Gallery",
+    eyebrow: "Gallery · Official Portraits & Identity",
+    group: "Media & Contact",
+    shortLabel: "Executive Gallery",
+    keywords: ["Senthilbalaji P. Photos", "Senthilbalaji Executive Portrait", "Scavex Founder Gallery"],
+    isProfilePage: true,
+    relatedSlugs: ["/media-profile", "/about-senthilbalaji", "/scavex-founder", "/contact-senthilbalaji"],
   },
 ];
 

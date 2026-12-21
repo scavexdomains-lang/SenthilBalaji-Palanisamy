@@ -43,7 +43,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#0066FF",
+  themeColor: "#0F172A",
   width: "device-width",
   initialScale: 1,
 };
@@ -79,7 +79,7 @@ export default function RootLayout({
           href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap"
         />
       </head>
-      <body className="flex min-h-dvh flex-col bg-[#F8FAFC] text-[#0F172A]">
+      <body className="flex min-h-dvh flex-col bg-[#F9FAFB] text-[#0F172A]">
         {gaMeasurementId && (
           <>
             <Script

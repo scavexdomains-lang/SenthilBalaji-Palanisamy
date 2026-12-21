@@ -60,7 +60,7 @@ export default function AboutScavexPage() {
                     className="inline-flex min-h-[46px] items-center gap-2 btn-light-secondary"
                   >
                     <span>Explore 26 Operating Divisions</span>
-                    <ArrowRight className="h-3.5 w-3.5 text-[#0066FF]" aria-hidden="true" />
+                    <ArrowRight className="h-3.5 w-3.5 text-[#0F172A]" aria-hidden="true" />
                   </Link>
                 </div>
               </HeroStagger>
@@ -77,7 +77,7 @@ export default function AboutScavexPage() {
                     className="h-12 w-12 object-contain"
                   />
                   <div>
-                    <p className="font-mono-tabular text-[0.65rem] uppercase tracking-[0.16em] text-[#0066FF]">
+                    <p className="font-mono-tabular text-[0.65rem] uppercase tracking-[0.16em] text-[#0F172A]">
                       Corporate Registry
                     </p>
                     <p className="font-editorial text-xl font-bold text-[#0F172A]">
@@ -88,7 +88,7 @@ export default function AboutScavexPage() {
                 <dl className="mt-5 space-y-3 text-sm">
                   <div className="flex justify-between gap-2">
                     <dt className="text-[#475569]">CIN</dt>
-                    <dd className="font-mono-tabular font-medium text-[#0066FF]">
+                    <dd className="font-mono-tabular font-medium text-[#0F172A]">
                       {SITE_CONFIG.corporateRecord.cin}
                     </dd>
                   </div>
@@ -124,21 +124,21 @@ export default function AboutScavexPage() {
 
           <div className="mt-10 grid gap-8 lg:grid-cols-2">
             <EditorialReveal>
-              <div className="h-full rounded-2xl border border-[#E2E8F0] border-t-4 border-t-[#0066FF] bg-[#F8FAFC] p-8 sm:p-10">
+              <div className="h-full rounded-2xl border border-[#E2E8F0] border-t-4 border-t-[#0F172A] bg-[#F9FAFB] p-8 sm:p-10">
                 <span className="badge-pill !text-[0.65rem]">
                   Corporate Mission
                 </span>
-                <p className="font-editorial mt-4 text-2xl leading-snug text-[#0066FF]">
+                <p className="font-editorial mt-4 text-2xl leading-snug text-[#0F172A]">
                   &ldquo;{SCAVEX_SUMMARY.mission}&rdquo;
                 </p>
               </div>
             </EditorialReveal>
             <EditorialReveal delay={0.1}>
-              <div className="h-full border-t-2 border-[#38BDF8] bg-[#F1F5F9] p-8 sm:p-10">
+              <div className="h-full border-t-2 border-[#B89860] bg-[#F3F4F6] p-8 sm:p-10">
                 <span className="badge-pill !text-[0.65rem]">
                   Long-Term Vision
                 </span>
-                <p className="font-editorial mt-4 text-2xl leading-snug text-[#0066FF]">
+                <p className="font-editorial mt-4 text-2xl leading-snug text-[#0F172A]">
                   &ldquo;{SCAVEX_SUMMARY.vision}&rdquo;
                 </p>
               </div>
@@ -148,12 +148,12 @@ export default function AboutScavexPage() {
       </section>
 
       {/* Associated Ecosystem & Corporate Photography */}
-      <section className="bg-[#F8FAFC] py-20">
+      <section className="bg-[#F9FAFB] py-20">
         <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
           <div className="grid items-start gap-12 lg:grid-cols-12">
             <div className="lg:col-span-5">
               <div className="coral-card overflow-hidden p-3">
-                <div className="relative aspect-[3/2] overflow-hidden bg-[#F1F5F9]">
+                <div className="relative aspect-[3/2] overflow-hidden bg-[#F3F4F6]">
                   <Image
                     src="/images/corporate-office.jpg"
                     alt="Executive corporate infrastructure associated with Scavex Ventures India Private Limited"
@@ -163,8 +163,8 @@ export default function AboutScavexPage() {
                   />
                 </div>
                 <div className="flex items-center justify-between pt-3 text-xs text-[#475569]">
-                  <span className="inline-flex items-center gap-1.5 font-medium text-[#0066FF]">
-                    <Building2 className="h-3.5 w-3.5 text-[#0066FF]" aria-hidden="true" />
+                  <span className="inline-flex items-center gap-1.5 font-medium text-[#0F172A]">
+                    <Building2 className="h-3.5 w-3.5 text-[#0F172A]" aria-hidden="true" />
                     Registered HQ: Udumalpet, Tamil Nadu
                   </span>
                   <span className="font-mono-tabular">ROC Coimbatore</span>
@@ -184,7 +184,7 @@ export default function AboutScavexPage() {
                       <h3 className="font-editorial text-2xl font-bold text-[#0F172A]">
                         {item.name}
                       </h3>
-                      <span className="font-mono-tabular text-[0.65rem] uppercase tracking-[0.16em] text-[#0066FF]">
+                      <span className="font-mono-tabular text-[0.65rem] uppercase tracking-[0.16em] text-[#0F172A]">
                         {item.category}
                       </span>
                     </div>
@@ -192,7 +192,7 @@ export default function AboutScavexPage() {
                       {item.description}
                     </p>
                     {item.disclaimer && (
-                      <p className="mt-2 border-l-2 border-[#38BDF8] pl-3 text-xs leading-relaxed text-[#475569]">
+                      <p className="mt-2 border-l-2 border-[#B89860] pl-3 text-xs leading-relaxed text-[#475569]">
                         Notice: {item.disclaimer}
                       </p>
                     )}

@@ -49,7 +49,7 @@ export default function LeadershipPhilosophyPage() {
             <Breadcrumbs slug="/leadership-philosophy" />
             <div className="mx-auto max-w-[780px] text-center">
               <HeroStagger>
-                <span className="font-mono-tabular text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-[#0066FF]">
+                <span className="font-mono-tabular text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-[#0F172A]">
                   09 · Executive Thought Leadership
                 </span>
                 <h1 className="font-editorial mt-4 text-4xl font-black tracking-[-0.03em] text-[#0F172A] sm:text-6xl">
@@ -84,7 +84,7 @@ export default function LeadershipPhilosophyPage() {
               {ESSAY_SECTIONS.map((sec, idx) => (
                 <EditorialReveal key={sec.numeral} delay={idx * 0.04}>
                   <div className="border-t border-[#E2E8F0] pt-10">
-                    <span className="font-mono-tabular text-xs font-semibold uppercase tracking-[0.18em] text-[#0066FF]">
+                    <span className="font-mono-tabular text-xs font-semibold uppercase tracking-[0.18em] text-[#0F172A]">
                       Essay {sec.numeral}
                     </span>
                     <h2 className="font-editorial mt-2 text-3xl font-extrabold text-[#0F172A]">
@@ -96,7 +96,7 @@ export default function LeadershipPhilosophyPage() {
               ))}
             </div>
 
-            <div className="mt-16 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-8 sm:p-10">
+            <div className="mt-16 rounded-2xl border border-[#E2E8F0] bg-[#F9FAFB] p-8 sm:p-10">
               <span className="badge-pill !text-[0.65rem]">
                 Related Executive Chapters
               </span>

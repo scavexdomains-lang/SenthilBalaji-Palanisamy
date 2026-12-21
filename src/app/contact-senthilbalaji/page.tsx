@@ -49,7 +49,7 @@ export default function ContactSenthilbalajiPage() {
           <div className="grid gap-12 lg:grid-cols-12">
             {/* Left Office Verification Column */}
             <div className="space-y-8 lg:col-span-5">
-              <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-8">
+              <div className="rounded-2xl border border-[#E2E8F0] bg-[#F9FAFB] p-8">
                 <span className="badge-pill !text-[0.65rem]">
                   Verified Office Channels
                 </span>
@@ -59,41 +59,41 @@ export default function ContactSenthilbalajiPage() {
 
                 <ul className="mt-6 space-y-5 text-sm text-[#0F172A]">
                   <li className="flex items-start gap-3">
-                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#0066FF]" aria-hidden="true" />
+                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#0F172A]" aria-hidden="true" />
                     <div>
-                      <p className="font-medium text-[#0066FF]">Registered Corporate Office</p>
+                      <p className="font-medium text-[#0F172A]">Registered Corporate Office</p>
                       <p className="mt-1 leading-relaxed text-[#475569]">
                         {SITE_CONFIG.verifiedContact.registeredOffice}
                       </p>
                     </div>
                   </li>
                   <li className="flex items-start gap-3">
-                    <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#0066FF]" aria-hidden="true" />
+                    <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#0F172A]" aria-hidden="true" />
                     <div>
-                      <p className="font-medium text-[#0066FF]">Executive Office Telephone</p>
+                      <p className="font-medium text-[#0F172A]">Executive Office Telephone</p>
                       <a
                         href={SITE_CONFIG.verifiedContact.phoneHref}
-                        className="mt-1 inline-block text-[#0066FF] underline decoration-[#38BDF8] underline-offset-4"
+                        className="mt-1 inline-block text-[#0F172A] underline decoration-[#B89860] underline-offset-4"
                       >
                         {SITE_CONFIG.verifiedContact.phoneDisplay}
                       </a>
                     </div>
                   </li>
                   <li className="flex items-start gap-3">
-                    <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#0066FF]" aria-hidden="true" />
+                    <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#0F172A]" aria-hidden="true" />
                     <div>
-                      <p className="font-medium text-[#0066FF]">Verified Corporate Email</p>
+                      <p className="font-medium text-[#0F172A]">Verified Corporate Email</p>
                       <p className="mt-1">
                         <a
                           href={`mailto:${SITE_CONFIG.verifiedContact.primaryEmail}`}
-                          className="underline decoration-[#38BDF8] underline-offset-4"
+                          className="underline decoration-[#B89860] underline-offset-4"
                         >
                           {SITE_CONFIG.verifiedContact.primaryEmail}
                         </a>{" "}
                         ·{" "}
                         <a
                           href={`mailto:${SITE_CONFIG.verifiedContact.supportEmail}`}
-                          className="underline decoration-[#38BDF8] underline-offset-4"
+                          className="underline decoration-[#B89860] underline-offset-4"
                         >
                           {SITE_CONFIG.verifiedContact.supportEmail}
                         </a>
@@ -101,9 +101,9 @@ export default function ContactSenthilbalajiPage() {
                     </div>
                   </li>
                   <li className="flex items-start gap-3">
-                    <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#0066FF]" aria-hidden="true" />
+                    <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#0F172A]" aria-hidden="true" />
                     <div>
-                      <p className="font-medium text-[#0066FF]">Office Operating Hours</p>
+                      <p className="font-medium text-[#0F172A]">Office Operating Hours</p>
                       <p className="mt-1 text-[#475569]">
                         {SITE_CONFIG.verifiedContact.businessHours}
                       </p>
@@ -124,11 +124,11 @@ export default function ContactSenthilbalajiPage() {
                 </div>
               </div>
 
-              <div className="border-l-2 border-[#0066FF] pl-5 text-xs leading-relaxed text-[#475569]">
+              <div className="border-l-2 border-[#0F172A] pl-5 text-xs leading-relaxed text-[#475569]">
                 Privacy &amp; Verification Policy: No private residential details are disclosed on
                 this website. Commercial service bookings are routed exclusively via verified{" "}
-                <strong className="text-[#0066FF]">scavex.in</strong> and{" "}
-                <strong className="text-[#0066FF]">josiyar.in</strong> domains.
+                <strong className="text-[#0F172A]">scavex.in</strong> and{" "}
+                <strong className="text-[#0F172A]">josiyar.in</strong> domains.
               </div>
             </div>
 

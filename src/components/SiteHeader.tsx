@@ -139,33 +139,32 @@ export function SiteHeader() {
 
   return (
     <>
-      {/* Main Frosted Coralgenz Sticky Navbar */}
       <header
         className={`sticky top-0 z-50 border-b transition-all duration-300 backdrop-blur-xl backdrop-saturate-[180%] ${
           scrolled
-            ? "border-[#CBD5E1]/95 bg-[#FFFFFF]/98 shadow-[0_10px_30px_-10px_rgba(15,23,42,0.08),0_1px_3px_rgba(15,23,42,0.04)]"
-            : "border-[#E2E8F0]/90 bg-[#FFFFFF]/92"
+            ? "border-[#CBD5E1]/95 bg-[#FFFFFF]/98 shadow-[0_10px_30px_-12px_rgba(15,23,42,0.09)]"
+            : "border-[#E2E8F0] bg-[#FFFFFF]/94"
         }`}
       >
         <div
           className={`mx-auto flex max-w-[1200px] items-center justify-between gap-4 px-4 transition-all duration-300 sm:px-6 ${
-            scrolled ? "h-[64px]" : "h-[70px]"
+            scrolled ? "h-[64px]" : "h-[72px]"
           }`}
         >
-          {/* Brand Identity */}
+          {/* Executive Brand Identity */}
           <Link
             href="/"
             aria-current={pathname === "/" ? "page" : undefined}
             className="group flex min-w-0 items-center gap-3 py-1"
           >
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-gradient-to-br from-[#0066FF] to-[#38BDF8] font-editorial text-sm font-black tracking-tight text-white shadow-[0_4px_12px_rgba(0,102,255,0.28)] transition-transform group-hover:scale-105">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] border border-[#B89860]/40 bg-gradient-to-br from-[#0F172A] to-[#1E293B] font-editorial text-sm font-black tracking-tight text-[#FAF7F2] shadow-[0_4px_12px_rgba(15,23,42,0.18)] transition-transform group-hover:scale-105">
               SP
             </span>
             <span className="min-w-0">
               <span className="font-editorial block truncate text-[1.06rem] font-extrabold tracking-tight text-[#0F172A] sm:text-[1.12rem]">
                 Senthilbalaji P.
               </span>
-              <span className="font-mono-tabular block truncate text-[0.62rem] font-bold tracking-[0.06em] uppercase text-[#0066FF]">
+              <span className="font-mono-tabular block truncate text-[0.62rem] font-bold tracking-[0.08em] uppercase text-[#8A6D3B]">
                 Founder &amp; CEO · Scavex
               </span>
             </span>
@@ -182,8 +181,8 @@ export function SiteHeader() {
                   aria-current={isCurrent ? "page" : undefined}
                   className={`rounded-lg px-2.5 py-1.5 text-[0.8125rem] font-semibold tracking-tight transition-colors whitespace-nowrap ${
                     isCurrent
-                      ? "bg-[#EFF6FF] text-[#0066FF]"
-                      : "text-[#475569] hover:bg-[#F1F5F9] hover:text-[#0F172A]"
+                      ? "bg-[#FAF7F2] text-[#0F172A] ring-1 ring-[#E7DEC8]"
+                      : "text-[#475569] hover:bg-[#F3F4F6] hover:text-[#0F172A]"
                   }`}
                 >
                   {item.label}
@@ -197,7 +196,7 @@ export function SiteHeader() {
                 onClick={openSearch}
                 aria-label="Search published content"
                 aria-controls={searchDialogId}
-                className="flex h-9 w-9 items-center justify-center rounded-[10px] border border-[#E2E8F0] bg-[#F8FAFC] text-[#475569] transition-colors hover:border-[#0066FF]/40 hover:bg-[#EFF6FF] hover:text-[#0066FF]"
+                className="flex h-9 w-9 items-center justify-center rounded-[10px] border border-[#E2E8F0] bg-[#F9FAFB] text-[#475569] transition-colors hover:border-[#B89860] hover:bg-[#FAF7F2] hover:text-[#0F172A]"
               >
                 <Search className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -207,11 +206,11 @@ export function SiteHeader() {
                 popoverTarget={megaId}
                 aria-expanded={megaOpen}
                 aria-controls={megaId}
-                className="inline-flex h-9 items-center gap-1.5 rounded-full bg-gradient-to-r from-[#0066FF] to-[#38BDF8] px-4 text-xs font-bold tracking-tight text-white shadow-[0_4px_12px_rgba(0,102,255,0.28)] transition-all hover:scale-[1.03] hover:shadow-[0_6px_16px_rgba(0,102,255,0.36)]"
+                className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#B89860]/35 bg-[#0F172A] px-4 text-xs font-bold tracking-tight text-white shadow-[0_4px_12px_rgba(15,23,42,0.18)] transition-all hover:bg-[#1E293B]"
               >
-                <span>All 20 Pages</span>
+                <span>Directory</span>
                 <ChevronDown
-                  className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                  className={`h-3.5 w-3.5 text-[#D4BA8B] transition-transform duration-200 ${
                     megaOpen ? "rotate-180" : ""
                   }`}
                   aria-hidden="true"
@@ -226,7 +225,7 @@ export function SiteHeader() {
               type="button"
               onClick={openSearch}
               aria-label="Search published content"
-              className="flex h-10 w-10 items-center justify-center rounded-[10px] border border-[#E2E8F0] bg-[#F8FAFC] text-[#0F172A]"
+              className="flex h-10 w-10 items-center justify-center rounded-[10px] border border-[#E2E8F0] bg-[#F9FAFB] text-[#0F172A]"
             >
               <Search className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -235,9 +234,9 @@ export function SiteHeader() {
               onClick={openDrawer}
               aria-expanded={drawerOpen}
               aria-controls={drawerId}
-              className="inline-flex h-10 items-center gap-1.5 rounded-full bg-gradient-to-r from-[#0066FF] to-[#38BDF8] px-4 text-xs font-bold text-white shadow-[0_4px_12px_rgba(0,102,255,0.25)]"
+              className="inline-flex h-10 items-center gap-1.5 rounded-full border border-[#B89860]/35 bg-[#0F172A] px-4 text-xs font-bold text-white shadow-sm"
             >
-              <Menu className="h-4 w-4" aria-hidden="true" />
+              <Menu className="h-4 w-4 text-[#D4BA8B]" aria-hidden="true" />
               <span>Menu</span>
             </button>
           </div>
@@ -249,11 +248,11 @@ export function SiteHeader() {
         ref={megaRef}
         id={megaId}
         popover="auto"
-        className="exec-popover fixed inset-x-4 top-[78px] mx-auto max-h-[calc(100dvh-96px)] w-auto max-w-[1200px] overflow-y-auto rounded-[18px] border border-[#E2E8F0] bg-[#FFFFFF]/98 p-6 text-[#0F172A] shadow-[0_20px_45px_-10px_rgba(15,23,42,0.16),0_4px_12px_rgba(15,23,42,0.04)] backdrop-blur-xl md:p-8"
+        className="exec-popover fixed inset-x-4 top-[78px] mx-auto max-h-[calc(100dvh-96px)] w-auto max-w-[1200px] overflow-y-auto rounded-[18px] border border-[#E2E8F0] bg-[#FFFFFF]/98 p-6 text-[#0F172A] shadow-[0_24px_48px_-12px_rgba(15,23,42,0.16)] backdrop-blur-xl md:p-8"
       >
         <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-[#F1F5F9] pb-4">
           <div>
-            <span className="badge-pill">20-Page Portfolio Architecture</span>
+            <span className="badge-pill">Complete Executive Portfolio Directory</span>
             <p className="font-editorial mt-2 text-lg font-bold text-[#0F172A]">
               Senthilbalaji P. — Founder &amp; Chief Executive Officer, Scavex
             </p>
@@ -265,14 +264,14 @@ export function SiteHeader() {
             className="btn-light-secondary !min-h-[38px] !rounded-full !px-4 !py-1.5 !text-xs"
           >
             <span>Visit Scavex.in</span>
-            <ArrowUpRight className="h-3.5 w-3.5 text-[#0066FF]" aria-hidden="true" />
+            <ArrowUpRight className="h-3.5 w-3.5 text-[#8A6D3B]" aria-hidden="true" />
           </a>
         </div>
 
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-5">
           {NAV_GROUPS.map((group) => (
             <div key={group.id}>
-              <h2 className="font-mono-tabular border-b border-[#F1F5F9] pb-2 text-[0.68rem] font-bold tracking-[0.1em] uppercase text-[#0066FF]">
+              <h2 className="font-mono-tabular border-b border-[#F1F5F9] pb-2 text-[0.68rem] font-bold tracking-[0.1em] uppercase text-[#8A6D3B]">
                 {group.label}
               </h2>
               <ul className="mt-2.5 space-y-1">
@@ -285,11 +284,11 @@ export function SiteHeader() {
                         aria-current={isCurrent ? "page" : undefined}
                         className={`block rounded-lg px-2.5 py-2 transition-colors ${
                           isCurrent
-                            ? "bg-[#EFF6FF] text-[#0066FF]"
-                            : "hover:bg-[#F8FAFC] hover:text-[#0066FF]"
+                            ? "bg-[#FAF7F2] text-[#0F172A] ring-1 ring-[#E7DEC8]"
+                            : "hover:bg-[#F9FAFB] hover:text-[#0F172A]"
                         }`}
                       >
-                        <span className="font-mono-tabular block text-[0.62rem] text-[#64748B]">
+                        <span className="font-mono-tabular block text-[0.62rem] text-[#8A6D3B]">
                           {item.kicker}
                         </span>
                         <span className="mt-0.5 block text-[0.8125rem] font-semibold leading-snug">
@@ -315,8 +314,8 @@ export function SiteHeader() {
         }}
         className="mx-auto mt-16 w-[min(680px,calc(100dvw-2rem))] rounded-2xl border border-[#E2E8F0] bg-[#FFFFFF] p-0 shadow-2xl backdrop:bg-[#0F172A]/45"
       >
-        <div className="flex items-center justify-between border-b border-[#F1F5F9] bg-[#F8FAFC] px-5 py-3.5">
-          <span className="font-mono-tabular text-xs font-bold tracking-[0.08em] uppercase text-[#0066FF]">
+        <div className="flex items-center justify-between border-b border-[#F1F5F9] bg-[#F9FAFB] px-5 py-3.5">
+          <span className="font-mono-tabular text-xs font-bold tracking-[0.08em] uppercase text-[#8A6D3B]">
             Search Executive Portfolio
           </span>
           <button
@@ -331,7 +330,7 @@ export function SiteHeader() {
         <div className="p-5">
           <search>
             <label htmlFor="global-portfolio-search" className="visually-hidden">
-              Search across all 20 executive portfolio pages
+              Search across all executive portfolio pages
             </label>
             <input
               ref={searchInputRef}
@@ -339,8 +338,8 @@ export function SiteHeader() {
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search pages, founder profile, CEO mandate, Scavex divisions..."
-              className="min-h-[46px] w-full rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] px-4 py-2.5 text-sm text-[#0F172A]"
+              placeholder="Search gallery, founder profile, CEO mandate, Scavex divisions..."
+              className="min-h-[46px] w-full rounded-xl border border-[#CBD5E1] bg-[#F9FAFB] px-4 py-2.5 text-sm text-[#0F172A]"
             />
           </search>
           <p className="mt-3 text-xs text-[#64748B]" aria-live="polite">
@@ -352,9 +351,9 @@ export function SiteHeader() {
                 <Link
                   href={p.slug}
                   onClick={() => searchDialogRef.current?.close()}
-                  className="block rounded-lg px-2.5 py-3 transition-colors hover:bg-[#F8FAFC]"
+                  className="block rounded-lg px-2.5 py-3 transition-colors hover:bg-[#FAF7F2]"
                 >
-                  <span className="font-mono-tabular text-[0.65rem] font-bold uppercase tracking-wider text-[#0066FF]">
+                  <span className="font-mono-tabular text-[0.65rem] font-bold uppercase tracking-wider text-[#8A6D3B]">
                     {String(p.index).padStart(2, "0")} · {p.group}
                   </span>
                   <span className="mt-0.5 block text-sm font-bold text-[#0F172A]">
@@ -394,12 +393,12 @@ export function SiteHeader() {
             aria-label="Mobile Executive Navigation"
             className="exec-drawer-sheet"
           >
-            <div className="flex items-center justify-between border-b border-[#E2E8F0] bg-[#F8FAFC] px-5 py-4">
+            <div className="flex items-center justify-between border-b border-[#E2E8F0] bg-[#F9FAFB] px-5 py-4">
               <div>
                 <span className="font-editorial block text-lg font-extrabold text-[#0F172A]">
                   {SITE_CONFIG.brandName}
                 </span>
-                <span className="font-mono-tabular block text-[0.65rem] font-bold tracking-[0.1em] uppercase text-[#0066FF]">
+                <span className="font-mono-tabular block text-[0.65rem] font-bold tracking-[0.1em] uppercase text-[#8A6D3B]">
                   Founder &amp; CEO · Scavex
                 </span>
               </div>
@@ -417,7 +416,7 @@ export function SiteHeader() {
             <div className="space-y-6 px-5 py-5">
               {NAV_GROUPS.map((group) => (
                 <div key={group.id}>
-                  <p className="font-mono-tabular mb-2 text-[0.68rem] font-bold tracking-[0.1em] uppercase text-[#0066FF]">
+                  <p className="font-mono-tabular mb-2 text-[0.68rem] font-bold tracking-[0.1em] uppercase text-[#8A6D3B]">
                     {group.label}
                   </p>
                   <ul className="space-y-1">
@@ -431,12 +430,12 @@ export function SiteHeader() {
                             aria-current={isCurrent ? "page" : undefined}
                             className={`flex min-h-[42px] items-center justify-between rounded-xl px-3 py-2 text-sm ${
                               isCurrent
-                                ? "bg-[#EFF6FF] font-bold text-[#0066FF]"
-                                : "text-[#334155] hover:bg-[#F8FAFC]"
+                                ? "bg-[#FAF7F2] font-bold text-[#0F172A] ring-1 ring-[#E7DEC8]"
+                                : "text-[#334155] hover:bg-[#F9FAFB]"
                             }`}
                           >
                             <span>{item.title}</span>
-                            <span className="font-mono-tabular text-[0.68rem] text-[#64748B]">
+                            <span className="font-mono-tabular text-[0.68rem] text-[#8A6D3B]">
                               {item.kicker.split("·")[0].trim()}
                             </span>
                           </Link>
@@ -448,15 +447,15 @@ export function SiteHeader() {
               ))}
             </div>
 
-            <div className="border-t border-[#E2E8F0] bg-[#F8FAFC] px-5 py-4 text-xs">
+            <div className="border-t border-[#E2E8F0] bg-[#F9FAFB] px-5 py-4 text-xs">
               <a
                 href={SITE_CONFIG.officialExternalLinks.scavexHome}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[42px] items-center gap-1.5 font-bold text-[#0066FF]"
+                className="inline-flex min-h-[42px] items-center gap-1.5 font-bold text-[#0F172A]"
               >
                 <span>Official Website: Scavex.in</span>
-                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                <ArrowUpRight className="h-3.5 w-3.5 text-[#8A6D3B]" aria-hidden="true" />
               </a>
             </div>
           </nav>

@@ -53,8 +53,8 @@ export default function AboutSenthilbalajiPage() {
                   caption="Mr. P. SenthilBalaji · Founder & CEO"
                 />
 
-                <div className="rounded-2xl border border-[#E2E8F0] border-t-4 border-t-[#0066FF] bg-[#F8FAFC] p-6">
-                  <p className="font-mono-tabular text-[0.68rem] font-bold tracking-[0.16em] uppercase text-[#0066FF]">
+                <div className="rounded-2xl border border-[#E2E8F0] border-t-4 border-t-[#0F172A] bg-[#F9FAFB] p-6">
+                  <p className="font-mono-tabular text-[0.68rem] font-bold tracking-[0.16em] uppercase text-[#0F172A]">
                     Verified Profile Ledger
                   </p>
                   <dl className="mt-4 divide-y divide-[#E2E8F0] text-sm">
@@ -116,10 +116,10 @@ export default function AboutSenthilbalajiPage() {
                   <EditorialReveal key={ch.id} className="py-8">
                     <div className="grid gap-4 md:grid-cols-12">
                       <div className="md:col-span-4">
-                        <span className="font-mono-tabular text-xs font-semibold text-[#0066FF]">
+                        <span className="font-mono-tabular text-xs font-semibold text-[#0F172A]">
                           SECTION {ch.number}
                         </span>
-                        <h2 className="font-editorial mt-1 text-2xl font-medium text-[#0066FF]">
+                        <h2 className="font-editorial mt-1 text-2xl font-medium text-[#0F172A]">
                           {ch.title}
                         </h2>
                         <p className="mt-2 font-editorial text-sm italic text-[#475569]">
@@ -136,11 +136,11 @@ export default function AboutSenthilbalajiPage() {
                 ))}
               </div>
 
-              <div className="border border-[#E2E8F0] bg-[#F1F5F9] p-8">
-                <p className="font-mono-tabular text-xs font-semibold uppercase tracking-wider text-[#0066FF]">
+              <div className="border border-[#E2E8F0] bg-[#F3F4F6] p-8">
+                <p className="font-mono-tabular text-xs font-semibold uppercase tracking-wider text-[#0F172A]">
                   Continue Reading
                 </p>
-                <p className="font-editorial mt-2 text-2xl text-[#0066FF]">
+                <p className="font-editorial mt-2 text-2xl text-[#0F172A]">
                   Read the complete 9-chapter monograph or verify corporate records on Scavex.in.
                 </p>
                 <div className="mt-6 flex flex-wrap gap-5">

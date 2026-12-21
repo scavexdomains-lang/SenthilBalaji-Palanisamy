@@ -23,7 +23,7 @@ export const SITE_CONFIG = {
   tagline: "Building Organisations. Creating Opportunities. Shaping the Future.",
   supportingStatement:
     "A professional executive profile focused on leadership, enterprise development, institutional governance, and organisational vision at Scavex.",
-  portraitPath: "/images/founder-senthilbalaji.jpg",
+  portraitPath: "/images/senthilbalaji-josiyar-portrait.jpg",
   portraitAlt:
     "Official executive portrait of Senthilbalaji P., Founder and Chief Executive Officer of Scavex Ventures India Private Limited",
   scavexLogoPath: "/images/scavex-logo.png",
@@ -76,7 +76,7 @@ export const TOP_NAV_LINKS = [
   { label: "PROFILE", href: "/about-senthilbalaji" },
   { label: "SCAVEX", href: "/about-scavex" },
   { label: "LEADERSHIP", href: "/leadership-philosophy" },
-  { label: "PERSPECTIVES", href: "/business-vision" },
+  { label: "GALLERY", href: "/gallery" },
   { label: "MEDIA", href: "/media-profile" },
   { label: "CONTACT", href: "/contact-senthilbalaji" },
 ] as const;
@@ -133,6 +133,7 @@ export const NAV_GROUPS: NavGroup[] = [
     label: "Media & Contact",
     description: "Official press kit, high-resolution imagery, approved biographies, and executive correspondence.",
     items: [
+      { title: "Executive Gallery", href: "/gallery", kicker: "Gallery · Portraits & Identity" },
       { title: "Media and Public Profile", href: "/media-profile", kicker: "18 · Press Reference" },
       { title: "Professional Contact", href: "/contact-senthilbalaji", kicker: "19 · Executive Desk" },
     ],

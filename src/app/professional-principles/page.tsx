@@ -94,11 +94,11 @@ export default function ProfessionalPrinciplesPage() {
               <EditorialReveal key={p.number} delay={idx * 0.03}>
                 <div
                   className={`grid gap-6 px-4 py-9 sm:px-8 lg:grid-cols-12 lg:items-baseline ${
-                    idx % 2 === 1 ? "bg-[#F8FAFC]/70" : "bg-white"
+                    idx % 2 === 1 ? "bg-[#F9FAFB]/70" : "bg-white"
                   }`}
                 >
                   <div className="lg:col-span-2">
-                    <span className="font-editorial text-4xl font-light text-[#38BDF8]">
+                    <span className="font-editorial text-4xl font-light text-[#B89860]">
                       {p.number}
                     </span>
                   </div>

@@ -47,11 +47,11 @@ export default function FounderAndCeoPage() {
             </div>
             <div className="lg:col-span-4 lg:text-right">
               <HeroStagger delay={0.1}>
-                <div className="inline-block border border-[#E2E8F0] bg-[#F8FAFC] px-5 py-4 text-left">
-                  <p className="font-mono-tabular text-[0.65rem] uppercase tracking-[0.18em] text-[#0066FF]">
+                <div className="inline-block border border-[#E2E8F0] bg-[#F9FAFB] px-5 py-4 text-left">
+                  <p className="font-mono-tabular text-[0.65rem] uppercase tracking-[0.18em] text-[#0F172A]">
                     Verified Registry Identity
                   </p>
-                  <p className="mt-1 text-sm font-semibold text-[#0066FF]">
+                  <p className="mt-1 text-sm font-semibold text-[#0F172A]">
                     {SITE_CONFIG.corporateRecord.cin}
                   </p>
                   <p className="mt-0.5 text-xs text-[#475569]">
@@ -65,14 +65,14 @@ export default function FounderAndCeoPage() {
       </section>
 
       {/* Bifurcated Split Comparison: Founder Mandate vs CEO Oversight */}
-      <section className="border-b border-[#E2E8F0] bg-[#F8FAFC] py-20">
+      <section className="border-b border-[#E2E8F0] bg-[#F9FAFB] py-20">
         <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
           <div className="grid border border-[#E2E8F0] bg-white lg:grid-cols-2">
             {/* Left Split: Founder Mandate */}
             <div className="border-b border-[#E2E8F0] p-8 sm:p-12 lg:border-r lg:border-b-0">
               <EditorialReveal>
                 <div className="flex items-center gap-3">
-                  <Compass className="h-5 w-5 text-[#0066FF]" aria-hidden="true" />
+                  <Compass className="h-5 w-5 text-[#0F172A]" aria-hidden="true" />
                   <span className="badge-pill !text-[0.65rem]">
                     Dimension I · Institutional Architect
                   </span>
@@ -89,19 +89,19 @@ export default function FounderAndCeoPage() {
                 <dl className="mt-8 space-y-4 border-t border-[#E2E8F0] pt-6 text-sm">
                   <div className="flex justify-between gap-4 border-b border-[#E2E8F0]/60 pb-3">
                     <dt className="text-[#475569]">Preceding Venture</dt>
-                    <dd className="text-right font-medium text-[#0066FF]">
+                    <dd className="text-right font-medium text-[#0F172A]">
                       CRM Business Solution &amp; Traders (2017)
                     </dd>
                   </div>
                   <div className="flex justify-between gap-4 border-b border-[#E2E8F0]/60 pb-3">
                     <dt className="text-[#475569]">Charter Scope</dt>
-                    <dd className="text-right font-medium text-[#0066FF]">
+                    <dd className="text-right font-medium text-[#0F172A]">
                       {SCAVEX_SUMMARY.divisionsCount} Divisions · {SCAVEX_SUMMARY.servicesCount} Services
                     </dd>
                   </div>
                   <div className="flex justify-between gap-4">
                     <dt className="text-[#475569]">Statutory Pillars</dt>
-                    <dd className="text-right font-medium text-[#0066FF]">
+                    <dd className="text-right font-medium text-[#0F172A]">
                       {SCAVEX_SUMMARY.governancePillarsCount} MOA Sections ({SCAVEX_SUMMARY.governanceTopicsCount} Topics)
                     </dd>
                   </div>
@@ -116,10 +116,10 @@ export default function FounderAndCeoPage() {
             </div>
 
             {/* Right Split: CEO Oversight */}
-            <div className="bg-[#F1F5F9]/45 p-8 sm:p-12">
+            <div className="bg-[#F3F4F6]/45 p-8 sm:p-12">
               <EditorialReveal delay={0.1}>
                 <div className="flex items-center gap-3">
-                  <ShieldCheck className="h-5 w-5 text-[#0066FF]" aria-hidden="true" />
+                  <ShieldCheck className="h-5 w-5 text-[#0F172A]" aria-hidden="true" />
                   <span className="badge-pill !text-[0.65rem]">
                     Dimension II · Chief Executive Stewardship
                   </span>
@@ -136,19 +136,19 @@ export default function FounderAndCeoPage() {
                 <dl className="mt-8 space-y-4 border-t border-[#E2E8F0] pt-6 text-sm">
                   <div className="flex justify-between gap-4 border-b border-[#E2E8F0]/60 pb-3">
                     <dt className="text-[#475569]">Executive Focus</dt>
-                    <dd className="text-right font-medium text-[#0066FF]">
+                    <dd className="text-right font-medium text-[#0F172A]">
                       Multi-Division Supervision &amp; Governance
                     </dd>
                   </div>
                   <div className="flex justify-between gap-4 border-b border-[#E2E8F0]/60 pb-3">
                     <dt className="text-[#475569]">Technical Background</dt>
-                    <dd className="text-right font-medium text-[#0066FF]">
+                    <dd className="text-right font-medium text-[#0F172A]">
                       Naval Architecture (Vik-Sandvik / CSIR-NIO)
                     </dd>
                   </div>
                   <div className="flex justify-between gap-4">
                     <dt className="text-[#475569]">Headquarters</dt>
-                    <dd className="text-right font-medium text-[#0066FF]">
+                    <dd className="text-right font-medium text-[#0F172A]">
                       Udumalpet, Tirupur District, Tamil Nadu
                     </dd>
                   </div>
@@ -192,7 +192,7 @@ export default function FounderAndCeoPage() {
                     href={SITE_CONFIG.officialExternalLinks.josiyar}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="underline decoration-[#38BDF8] underline-offset-4 hover:text-[#0066FF]"
+                    className="underline decoration-[#B89860] underline-offset-4 hover:text-[#0F172A]"
                   >
                     Josiyar.in
                   </a>{" "}

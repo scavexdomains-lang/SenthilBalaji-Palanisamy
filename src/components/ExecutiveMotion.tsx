@@ -21,7 +21,7 @@ export function ExecutiveScrollRail() {
     <motion.div
       aria-hidden="true"
       style={{ scaleX, transformOrigin: "0% 50%" }}
-      className="fixed top-0 right-0 left-0 z-[120] h-[3px] bg-gradient-to-r from-[#0066FF] via-[#38BDF8] to-[#0284C7] pointer-events-none"
+      className="fixed top-0 right-0 left-0 z-[120] h-[3px] bg-gradient-to-r from-[#0F172A] via-[#8A6D3B] to-[#B89860] pointer-events-none"
     />
   );
 }
@@ -62,7 +62,7 @@ export function RuleReveal({
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.6, delay, ease: EXEC_EASE }}
       style={{ transformOrigin: "left center" }}
-      className={`h-[3px] rounded-full bg-gradient-to-r from-[#0066FF] to-[#38BDF8] ${className}`}
+      className={`h-[2.5px] rounded-full bg-gradient-to-r from-[#0F172A] to-[#B89860] ${className}`}
     />
   );
 }

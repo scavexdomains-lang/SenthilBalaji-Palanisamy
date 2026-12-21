@@ -97,7 +97,7 @@ export default function ScavexCeoPage() {
                 key={r.num}
                 className="grid gap-4 py-7 md:grid-cols-12 md:items-baseline"
               >
-                <span className="font-mono-tabular text-xs font-bold text-[#0066FF] md:col-span-2">
+                <span className="font-mono-tabular text-xs font-bold text-[#0F172A] md:col-span-2">
                   MANDATE {r.num}
                 </span>
                 <h3 className="font-editorial text-2xl font-bold text-[#0F172A] md:col-span-4">
@@ -108,10 +108,10 @@ export default function ScavexCeoPage() {
             ))}
           </div>
 
-          <div className="mt-14 border border-[#E2E8F0] bg-[#F1F5F9] p-8 sm:p-10">
+          <div className="mt-14 border border-[#E2E8F0] bg-[#F3F4F6] p-8 sm:p-10">
             <div className="grid items-center gap-6 lg:grid-cols-12">
               <div className="lg:col-span-8">
-                <p className="font-mono-tabular text-xs font-semibold uppercase tracking-wider text-[#0066FF]">
+                <p className="font-mono-tabular text-xs font-semibold uppercase tracking-wider text-[#0F172A]">
                   Decision-Making Approach
                 </p>
                 <h2 className="font-editorial mt-2 text-2xl font-bold text-[#0F172A] sm:text-3xl">

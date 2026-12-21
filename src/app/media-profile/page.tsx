@@ -53,18 +53,18 @@ export default function MediaProfilePage() {
                 <p className="badge-pill !text-[0.65rem]">
                   Official Media &amp; Press Desk
                 </p>
-                <div className="mt-3 space-y-2 text-sm text-[#0066FF]">
+                <div className="mt-3 space-y-2 text-sm text-[#0F172A]">
                   <p className="flex items-center gap-2">
-                    <Mail className="h-4 w-4 text-[#0066FF]" aria-hidden="true" />
+                    <Mail className="h-4 w-4 text-[#0F172A]" aria-hidden="true" />
                     <a
                       href={`mailto:${SITE_CONFIG.verifiedContact.primaryEmail}?subject=Media%20Enquiry%20-%20Senthilbalaji%20P.`}
-                      className="underline decoration-[#38BDF8] underline-offset-4"
+                      className="underline decoration-[#B89860] underline-offset-4"
                     >
                       {SITE_CONFIG.verifiedContact.primaryEmail}
                     </a>
                   </p>
                   <p className="flex items-center gap-2">
-                    <Phone className="h-4 w-4 text-[#0066FF]" aria-hidden="true" />
+                    <Phone className="h-4 w-4 text-[#0F172A]" aria-hidden="true" />
                     <a href={SITE_CONFIG.verifiedContact.phoneHref}>
                       {SITE_CONFIG.verifiedContact.phoneDisplay}
                     </a>
@@ -100,7 +100,7 @@ export default function MediaProfilePage() {
             </div>
           </div>
 
-          <div className="mt-12 border border-[#E2E8F0] bg-[#F8FAFC] p-6 text-sm text-[#475569]">
+          <div className="mt-12 border border-[#E2E8F0] bg-[#F9FAFB] p-6 text-sm text-[#475569]">
             Editorial Integrity Notice: Only confirmed biography statements and official references
             are published here. Third-party press mentions or interviews are listed only after
             public verification.

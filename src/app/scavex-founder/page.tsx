@@ -100,7 +100,7 @@ export default function ScavexFounderPage() {
               },
             ].map((item) => (
               <EditorialReveal key={item.num}>
-                <span className="font-mono-tabular text-xs font-bold text-[#0066FF]">
+                <span className="font-mono-tabular text-xs font-bold text-[#0F172A]">
                   {item.num}
                 </span>
                 <h3 className="font-editorial mt-2 text-2xl font-bold text-[#0F172A]">

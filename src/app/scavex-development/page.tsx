@@ -40,7 +40,7 @@ export default function ScavexDevelopmentPage() {
                   organisational planning, specialist divisions, and statutory operational processes
                   under Founder &amp; CEO <strong>Senthilbalaji P.</strong>
                 </p>
-                <p className="mt-4 border-l-2 border-[#38BDF8] pl-4 text-xs leading-relaxed text-[#475569]">
+                <p className="mt-4 border-l-2 border-[#B89860] pl-4 text-xs leading-relaxed text-[#475569]">
                   Disclosure Standard: Unverified headcount, revenue figures, contract values, or
                   growth percentages are intentionally excluded in favour of documented corporate
                   architecture.
@@ -55,7 +55,7 @@ export default function ScavexDevelopmentPage() {
       </section>
 
       {/* Organisational Design Architecture */}
-      <section className="bg-[#F8FAFC] py-20">
+      <section className="bg-[#F9FAFB] py-20">
         <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
           <ExecutiveSectionHeader
             index="Organisational Structure"
@@ -106,10 +106,10 @@ export default function ScavexDevelopmentPage() {
             <div className="mt-6 grid gap-6 md:grid-cols-4">
               {SCAVEX_GOVERNANCE_PILLARS.slice(-4).map((g) => (
                 <div key={g.section} className="border-t border-[#E2E8F0] pt-4">
-                  <span className="font-mono-tabular text-xs font-semibold text-[#0066FF]">
+                  <span className="font-mono-tabular text-xs font-semibold text-[#0F172A]">
                     Sec. {g.section} · {g.topicsCount} Topics
                   </span>
-                  <p className="mt-1 text-sm font-medium text-[#0066FF]">{g.title}</p>
+                  <p className="mt-1 text-sm font-medium text-[#0F172A]">{g.title}</p>
                 </div>
               ))}
             </div>

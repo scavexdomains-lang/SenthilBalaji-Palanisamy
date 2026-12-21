@@ -68,7 +68,7 @@ export default function ScavexCompanyAssociationPage() {
                     href={SITE_CONFIG.officialExternalLinks.scavexHome}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="underline decoration-[#38BDF8] underline-offset-4 hover:text-[#0066FF]"
+                    className="underline decoration-[#B89860] underline-offset-4 hover:text-[#0F172A]"
                   >
                     scavex.in
                   </a>
@@ -87,11 +87,11 @@ export default function ScavexCompanyAssociationPage() {
                   className="h-14 w-14 shrink-0 object-contain"
                 />
                 <div>
-                  <span className="inline-flex items-center gap-1 font-mono-tabular text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-[#0066FF]">
+                  <span className="inline-flex items-center gap-1 font-mono-tabular text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-[#0F172A]">
                     <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
                     Verified Corporate Entity
                   </span>
-                  <p className="mt-1 font-editorial text-lg font-medium text-[#0066FF]">
+                  <p className="mt-1 font-editorial text-lg font-medium text-[#0F172A]">
                     {SCAVEX_SUMMARY.legalName}
                   </p>
                 </div>
@@ -112,7 +112,7 @@ export default function ScavexCompanyAssociationPage() {
           <div className="mt-10 overflow-x-auto border border-[#E2E8F0]">
             <table className="w-full min-w-[680px] border-collapse text-left text-sm">
               <thead>
-                <tr className="border-b border-[#E2E8F0] bg-[#F8FAFC]">
+                <tr className="border-b border-[#E2E8F0] bg-[#F9FAFB]">
                   <th className="p-4 font-mono-tabular text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-[#475569]">
                     Principal / Entity
                   </th>
@@ -129,11 +129,11 @@ export default function ScavexCompanyAssociationPage() {
               </thead>
               <tbody className="divide-y divide-[#E2E8F0]">
                 {ENTITY_RELATIONS.map((rel) => (
-                  <tr key={rel.target} className="bg-white hover:bg-[#F8FAFC]/60">
-                    <td className="p-5 font-medium text-[#0066FF]">{rel.subject}</td>
+                  <tr key={rel.target} className="bg-white hover:bg-[#F9FAFB]/60">
+                    <td className="p-5 font-medium text-[#0F172A]">{rel.subject}</td>
                     <td className="p-5 text-[#0F172A]">{rel.relation}</td>
                     <td className="p-5">
-                      <p className="font-medium text-[#0066FF]">{rel.target}</p>
+                      <p className="font-medium text-[#0F172A]">{rel.target}</p>
                       <p className="mt-1 text-xs text-[#475569]">{rel.evidence}</p>
                     </td>
                     <td className="p-5">
@@ -155,20 +155,20 @@ export default function ScavexCompanyAssociationPage() {
 
           {/* Official External URL Directory & Corporate Particulars */}
           <div className="mt-14 grid gap-10 lg:grid-cols-12">
-            <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-8 lg:col-span-6">
+            <div className="rounded-2xl border border-[#E2E8F0] bg-[#F9FAFB] p-8 lg:col-span-6">
               <h2 className="font-editorial text-2xl font-bold text-[#0F172A]">
                 Registered Corporate Particulars
               </h2>
               <dl className="mt-6 space-y-3 text-sm">
                 <div className="flex justify-between gap-4 border-b border-[#E2E8F0] pb-2.5">
                   <dt className="text-[#475569]">Legal Name</dt>
-                  <dd className="text-right font-medium text-[#0066FF]">
+                  <dd className="text-right font-medium text-[#0F172A]">
                     {SITE_CONFIG.verifiedContact.corporateName}
                   </dd>
                 </div>
                 <div className="flex justify-between gap-4 border-b border-[#E2E8F0] pb-2.5">
                   <dt className="text-[#475569]">CIN</dt>
-                  <dd className="font-mono-tabular font-medium text-[#0066FF]">
+                  <dd className="font-mono-tabular font-medium text-[#0F172A]">
                     {SITE_CONFIG.corporateRecord.cin}
                   </dd>
                 </div>
@@ -203,10 +203,10 @@ export default function ScavexCompanyAssociationPage() {
                     href={ext.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-between border border-[#E2E8F0] px-4 py-3 text-xs font-semibold uppercase tracking-wider text-[#0066FF] transition-colors hover:border-[#0066FF] hover:bg-[#F8FAFC]"
+                    className="flex items-center justify-between border border-[#E2E8F0] px-4 py-3 text-xs font-semibold uppercase tracking-wider text-[#0F172A] transition-colors hover:border-[#0F172A] hover:bg-[#F9FAFB]"
                   >
                     <span>{ext.label}</span>
-                    <ArrowUpRight className="h-3.5 w-3.5 text-[#0066FF]" aria-hidden="true" />
+                    <ArrowUpRight className="h-3.5 w-3.5 text-[#0F172A]" aria-hidden="true" />
                   </a>
                 ))}
               </div>

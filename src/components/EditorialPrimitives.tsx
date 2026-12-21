@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronRight, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronRight, Layers } from "lucide-react";
 import { SITE_CONFIG } from "@/content/site-config";
 import { getPageEntry, getRelatedPages, PAGES_REGISTRY } from "@/content/pages-registry";
 
@@ -12,22 +12,22 @@ export function Breadcrumbs({ slug }: { slug: string }) {
   return (
     <div className="bento-meta-bar mb-8 flex flex-wrap items-center justify-between gap-4">
       <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs text-[#64748B]">
-        <Link href="/" className="font-bold text-[#0F172A] hover:text-[#0066FF]">
+        <Link href="/" className="font-bold text-[#0F172A] hover:text-[#8A6D3B]">
           Home
         </Link>
         <ChevronRight className="h-3.5 w-3.5 opacity-60" aria-hidden="true" />
         <span>{page.group}</span>
         <ChevronRight className="h-3.5 w-3.5 opacity-60" aria-hidden="true" />
-        <span aria-current="page" className="font-bold text-[#0066FF]">
+        <span aria-current="page" className="font-bold text-[#8A6D3B]">
           {page.shortLabel}
         </span>
       </nav>
 
       <Link
         href="/"
-        className="inline-flex items-center gap-1.5 rounded-full border border-[#E2E8F0] bg-white px-3.5 py-1.5 text-[0.72rem] font-bold tracking-tight text-[#0F172A] transition-colors hover:border-[#0066FF]/40 hover:text-[#0066FF]"
+        className="inline-flex items-center gap-1.5 rounded-full border border-[#E2E8F0] bg-white px-3.5 py-1.5 text-[0.72rem] font-bold tracking-tight text-[#0F172A] transition-colors hover:border-[#B89860] hover:text-[#8A6D3B]"
       >
-        <ArrowLeft className="h-3.5 w-3.5 text-[#0066FF]" aria-hidden="true" />
+        <ArrowLeft className="h-3.5 w-3.5 text-[#8A6D3B]" aria-hidden="true" />
         <span>Executive Home</span>
       </Link>
     </div>
@@ -50,7 +50,7 @@ export function ExecutiveSectionHeader({
           {title}
         </h2>
         <span className="section-pill-badge">
-          <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+          <Layers className="h-3.5 w-3.5 text-[#D4BA8B]" aria-hidden="true" />
           <span>{index}</span>
         </span>
       </div>
@@ -73,17 +73,17 @@ export function ExecutivePortrait({
   aspect?: "portrait" | "tall";
 }) {
   return (
-    <figure className="relative rounded-2xl border border-[#E2E8F0] bg-white p-3 shadow-[0_16px_44px_-14px_rgba(0,102,255,0.14),0_10px_24px_-12px_rgba(15,23,42,0.08)]">
+    <figure className="relative rounded-2xl border border-[#E2E8F0] bg-white p-3 shadow-[0_18px_46px_-14px_rgba(15,23,42,0.12)]">
       <div
-        className={`relative w-full overflow-hidden rounded-xl bg-[#F1F5F9] ${
-          aspect === "tall" ? "aspect-[4/4.35]" : "aspect-[907/920]"
+        className={`relative w-full overflow-hidden rounded-xl bg-[#F3F4F6] ${
+          aspect === "tall" ? "aspect-[4/4.35]" : "aspect-[1080/1096]"
         }`}
       >
         <Image
           src={SITE_CONFIG.portraitPath}
           alt={SITE_CONFIG.portraitAlt}
-          width={907}
-          height={920}
+          width={1080}
+          height={1096}
           priority={priority}
           fetchPriority={priority ? "high" : undefined}
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 42vw, 460px"
@@ -95,12 +95,12 @@ export function ExecutivePortrait({
           <p className="font-editorial text-lg font-bold text-[#0F172A]">
             {SITE_CONFIG.brandName}
           </p>
-          <p className="font-mono-tabular text-[0.68rem] font-bold tracking-[0.06em] uppercase text-[#0066FF]">
+          <p className="font-mono-tabular text-[0.68rem] font-bold tracking-[0.06em] uppercase text-[#8A6D3B]">
             {caption || "Founder & Chief Executive Officer · Scavex"}
           </p>
         </div>
         <span className="badge-pill badge-live !px-2.5 !py-1 !text-[0.65rem]">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#16A34A]" aria-hidden="true" />
+          <span className="h-1.5 w-1.5 rounded-full bg-[#15803D]" aria-hidden="true" />
           Verified
         </span>
       </figcaption>
@@ -129,7 +129,7 @@ export function PageTailCrossLinks({ slug }: { slug: string }) {
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
         <div className="section-pill-header">
           <div>
-            <span className="font-mono-tabular text-[0.7rem] font-bold tracking-[0.12em] uppercase text-[#0066FF]">
+            <span className="font-mono-tabular text-[0.7rem] font-bold tracking-[0.12em] uppercase text-[#8A6D3B]">
               Continue Exploring
             </span>
             <h2 className="font-editorial mt-1 text-2xl font-extrabold text-[#0F172A] sm:text-3xl">
@@ -143,11 +143,10 @@ export function PageTailCrossLinks({ slug }: { slug: string }) {
             className="section-pill-badge"
           >
             <span>Scavex.in Official</span>
-            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            <ArrowUpRight className="h-3.5 w-3.5 text-[#D4BA8B]" aria-hidden="true" />
           </a>
         </div>
 
-        {/* Clean Modern Related Grid */}
         <div className="mt-8 grid gap-4 md:grid-cols-2">
           {related.map((item) => (
             <Link
@@ -156,35 +155,34 @@ export function PageTailCrossLinks({ slug }: { slug: string }) {
               className="coral-card group flex items-center justify-between gap-4 p-5 hover:-translate-y-0.5"
             >
               <div className="min-w-0">
-                <span className="font-mono-tabular text-[0.68rem] font-bold uppercase tracking-wider text-[#0066FF]">
+                <span className="font-mono-tabular text-[0.68rem] font-bold uppercase tracking-wider text-[#8A6D3B]">
                   {String(item.index).padStart(2, "0")} · {item.group}
                 </span>
-                <p className="font-editorial mt-1 text-lg font-bold text-[#0F172A] group-hover:text-[#0066FF]">
+                <p className="font-editorial mt-1 text-lg font-bold text-[#0F172A] group-hover:text-[#8A6D3B]">
                   {item.shortLabel}
                 </p>
                 <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[#64748B]">
                   {item.metaDescription}
                 </p>
               </div>
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EFF6FF] text-[#0066FF] transition-colors group-hover:bg-[#0066FF] group-hover:text-white">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#FAF7F2] text-[#0F172A] ring-1 ring-[#E7DEC8] transition-colors group-hover:bg-[#0F172A] group-hover:text-white">
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </span>
             </Link>
           ))}
         </div>
 
-        {/* Sequential Back / Forward Controls */}
         <div className="mt-10 flex flex-col justify-between gap-3 border-t border-[#E2E8F0] pt-6 sm:flex-row sm:items-center">
           {prevPage && (
             <Link href={prevPage.slug} className="btn-light-secondary !min-h-[42px] !text-xs">
-              <ArrowLeft className="h-3.5 w-3.5 text-[#0066FF]" aria-hidden="true" />
+              <ArrowLeft className="h-3.5 w-3.5 text-[#8A6D3B]" aria-hidden="true" />
               <span>Previous: {prevPage.shortLabel}</span>
             </Link>
           )}
           {nextPage && (
             <Link href={nextPage.slug} className="btn-light-primary !min-h-[42px] !text-xs">
               <span>Next: {nextPage.shortLabel}</span>
-              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              <ArrowRight className="h-3.5 w-3.5 text-[#D4BA8B]" aria-hidden="true" />
             </Link>
           )}
         </div>

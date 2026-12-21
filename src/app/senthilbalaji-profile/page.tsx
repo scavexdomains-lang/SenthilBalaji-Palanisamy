@@ -63,7 +63,7 @@ export default function SenthilbalajiProfilePage() {
           <div className="grid gap-12 lg:grid-cols-12">
             {/* Sticky Left Table of Contents */}
             <aside className="lg:col-span-4">
-              <div className="lg:sticky lg:top-24 border border-[#E2E8F0] bg-[#F8FAFC] p-6">
+              <div className="lg:sticky lg:top-24 border border-[#E2E8F0] bg-[#F9FAFB] p-6">
                 <p className="badge-pill !text-[0.65rem]">
                   Monograph Contents
                 </p>
@@ -73,12 +73,12 @@ export default function SenthilbalajiProfilePage() {
                       <li key={chap.id}>
                         <a
                           href={`#${chap.id}`}
-                          className="flex items-baseline gap-2.5 text-[#0F172A] transition-colors hover:text-[#0066FF]"
+                          className="flex items-baseline gap-2.5 text-[#0F172A] transition-colors hover:text-[#0F172A]"
                         >
-                          <span className="font-mono-tabular text-[0.68rem] font-semibold text-[#0066FF]">
+                          <span className="font-mono-tabular text-[0.68rem] font-semibold text-[#0F172A]">
                             {chap.number}
                           </span>
-                          <span className="font-medium hover:underline decoration-[#38BDF8] underline-offset-4">
+                          <span className="font-medium hover:underline decoration-[#B89860] underline-offset-4">
                             {chap.title}
                           </span>
                         </a>
@@ -100,7 +100,7 @@ export default function SenthilbalajiProfilePage() {
                     id={chap.id}
                     className="scroll-mt-28 border-t border-[#E2E8F0] pt-8 first:border-t-0 first:pt-0"
                   >
-                    <span className="font-mono-tabular text-xs font-semibold uppercase tracking-[0.18em] text-[#0066FF]">
+                    <span className="font-mono-tabular text-xs font-semibold uppercase tracking-[0.18em] text-[#0F172A]">
                       Chapter {chap.number}
                     </span>
                     <h2 className="font-editorial mt-2 text-3xl font-extrabold text-[#0F172A]">
@@ -124,7 +124,7 @@ export default function SenthilbalajiProfilePage() {
               ))}
 
               {/* Verified Milestones Structured Summary */}
-              <div className="rounded-2xl border border-[#E2E8F0] border-t-4 border-t-[#0066FF] pt-10">
+              <div className="rounded-2xl border border-[#E2E8F0] border-t-4 border-t-[#0F172A] pt-10">
                 <ExecutiveSectionHeader
                   index="Chronological Verification"
                   title="Documented Career &amp; Leadership Milestones"
@@ -133,7 +133,7 @@ export default function SenthilbalajiProfilePage() {
                   {VERIFIED_MILESTONES.map((m) => (
                     <div key={m.id} className="grid gap-3 py-5 sm:grid-cols-12">
                       <div className="sm:col-span-3">
-                        <p className="font-mono-tabular text-xs font-semibold text-[#0066FF]">
+                        <p className="font-mono-tabular text-xs font-semibold text-[#0F172A]">
                           {m.period}
                         </p>
                         <p className="mt-0.5 text-[0.7rem] text-[#475569]">{m.category}</p>

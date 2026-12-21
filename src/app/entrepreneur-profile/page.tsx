@@ -79,7 +79,7 @@ export default function EntrepreneurProfilePage() {
               </HeroStagger>
             </div>
             <div className="lg:col-span-4">
-              <div className="border-l-2 border-[#38BDF8] pl-5 text-xs leading-relaxed text-[#475569]">
+              <div className="border-l-2 border-[#B89860] pl-5 text-xs leading-relaxed text-[#475569]">
                 Editorial Disclosure: This dossier records only confirmed entities and registered
                 positions. No unverified external investments, venture exits, or valuation figures are
                 claimed.
@@ -90,19 +90,19 @@ export default function EntrepreneurProfilePage() {
       </section>
 
       {/* Ruled Venture Ledger */}
-      <section className="border-b border-[#E2E8F0] bg-[#F8FAFC] py-20">
+      <section className="border-b border-[#E2E8F0] bg-[#F9FAFB] py-20">
         <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
           <ExecutiveSectionHeader
             index="Verified Chronology"
             title="Confirmed Venture &amp; Operational Record"
           />
 
-          <div className="mt-10 border-t border-[#0066FF] bg-white">
+          <div className="mt-10 border-t border-[#0F172A] bg-white">
             {CONFIRMED_VENTURE_LEDGER.map((row, idx) => (
               <EditorialReveal key={row.entity} delay={idx * 0.05}>
                 <div className="grid gap-6 border-b border-[#E2E8F0] p-6 sm:p-8 lg:grid-cols-12 lg:items-start">
                   <div className="lg:col-span-3">
-                    <span className="font-mono-tabular text-xs font-semibold uppercase tracking-[0.16em] text-[#0066FF]">
+                    <span className="font-mono-tabular text-xs font-semibold uppercase tracking-[0.16em] text-[#0F172A]">
                       {row.year}
                     </span>
                     <p className="mt-1 text-xs font-medium text-[#475569]">{row.status}</p>
@@ -136,7 +136,7 @@ export default function EntrepreneurProfilePage() {
 
           <div className="mt-10 grid gap-8 lg:grid-cols-2">
             {ASSOCIATED_INITIATIVES.map((init) => (
-              <div key={init.name} className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-8">
+              <div key={init.name} className="rounded-2xl border border-[#E2E8F0] bg-[#F9FAFB] p-8">
                 <span className="badge-pill !text-[0.65rem]">
                   {init.category}
                 </span>

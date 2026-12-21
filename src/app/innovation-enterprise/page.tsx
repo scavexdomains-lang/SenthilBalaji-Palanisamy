@@ -60,7 +60,7 @@ export default function InnovationEnterprisePage() {
                   interdisciplinary system design, and structured enterprise development across{" "}
                   <strong>Scavex</strong>—anchored in engineering realism.
                 </p>
-                <p className="mt-4 border-l-2 border-[#38BDF8] pl-4 text-xs leading-relaxed text-[#475569]">
+                <p className="mt-4 border-l-2 border-[#B89860] pl-4 text-xs leading-relaxed text-[#475569]">
                   Factual Note: This page documents philosophy and published divisional consultancy
                   areas. No unverified patents, proprietary software claims, or undisclosed R&amp;D
                   breakthroughs are asserted.
@@ -74,7 +74,7 @@ export default function InnovationEnterprisePage() {
         </div>
       </section>
 
-      <section className="bg-[#F8FAFC] py-20">
+      <section className="bg-[#F9FAFB] py-20">
         <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
           <ExecutiveSectionHeader
             index="Modern Practice Areas"
@@ -87,7 +87,7 @@ export default function InnovationEnterprisePage() {
               return (
                 <EditorialReveal key={item.title} delay={i * 0.06}>
                   <div className="h-full coral-card p-8">
-                    <Icon className="h-6 w-6 text-[#0066FF]" aria-hidden="true" />
+                    <Icon className="h-6 w-6 text-[#0F172A]" aria-hidden="true" />
                     <p className="mt-5 badge-pill !text-[0.65rem]">
                       {item.kicker}
                     </p>

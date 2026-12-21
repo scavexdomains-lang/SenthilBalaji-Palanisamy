@@ -2,28 +2,24 @@
 
 :root {
   color-scheme: light;
-  --bg-light-base: #f8fafc;
+  --bg-light-base: #f9fafb;
   --bg-light-surface: #ffffff;
-  --bg-light-elevated: #f1f5f9;
+  --bg-light-elevated: #f3f4f6;
   --bg-light-card: #ffffff;
-  --color-primary: #0066ff;
-  --color-primary-bright: #0055fe;
-  --color-primary-hover: #005ce6;
-  --color-cyan: #0088cc;
-  --color-cyan-sky: #38bdf8;
-  --color-teal: #0d9488;
-  --color-orange: #ea580c;
+  --color-primary: #1e293b;
+  --color-primary-bright: #0f172a;
+  --color-bronze: #8a6d3b;
+  --color-bronze-soft: #b89860;
+  --color-bronze-tint: #faf7f2;
+  --color-bronze-border: #e7dec8;
   --text-dark: #0f172a;
   --text-muted: #475569;
   --text-dim: #64748b;
   --border-light: #e2e8f0;
   --border-strong: #cbd5e1;
-  --border-glass: rgba(0, 0, 0, 0.08);
-  --border-glass-hover: rgba(0, 102, 255, 0.25);
-  --shadow-subtle: 0 4px 20px rgba(0, 0, 0, 0.06);
-  --shadow-card: 0 10px 30px -10px rgba(15, 23, 42, 0.08);
-  --shadow-glow-blue: 0 0 35px -5px rgba(0, 102, 255, 0.16);
-  --header-height: 70px;
+  --shadow-subtle: 0 4px 20px rgba(15, 23, 42, 0.05);
+  --shadow-card: 0 12px 32px -12px rgba(15, 23, 42, 0.08);
+  --header-height: 72px;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -59,7 +55,7 @@
 
   body {
     min-height: 100dvh;
-    background: radial-gradient(at 50% -10%, #ebf3ff 0%, #f8fafc 70%);
+    background: radial-gradient(at 50% -10%, #edf0f5 0%, #f9fafb 68%);
     color: var(--text-dark);
     font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     line-height: 1.65;
@@ -76,9 +72,9 @@
   }
 
   :where(a:any-link, button, input, select, textarea, summary, [tabindex]):focus-visible {
-    outline: 2.5px solid var(--color-primary);
+    outline: 2.5px solid var(--color-primary-bright);
     outline-offset: 3px;
-    border-radius: 6px;
+    border-radius: 8px;
   }
 }
 
@@ -113,13 +109,14 @@
   top: -120px;
   left: 1.25rem;
   z-index: 9999;
-  background: var(--color-primary);
+  background: #0f172a;
   color: #ffffff;
+  border: 1px solid #b89860;
   border-radius: 10px;
   padding: 0.75rem 1.25rem;
   font-size: 0.85rem;
   font-weight: 700;
-  box-shadow: 0 6px 20px -4px rgba(0, 102, 255, 0.45);
+  box-shadow: 0 8px 24px -6px rgba(15, 23, 42, 0.35);
 }
 
 .skip-link:focus {
@@ -131,25 +128,25 @@
 }
 
 /* =====================================================================
-   CORALGENZ.NET SIGNATURE DESIGN COMPONENTS
+   EXECUTIVE SOVEREIGN SLATE & BRONZE DESIGN SYSTEM
    ===================================================================== */
 
-@keyframes floatLightGlow {
+@keyframes floatSubtleAura {
   0% {
     transform: translate(0, 0) scale(1);
   }
   100% {
-    transform: translate(-36px, 24px) scale(1.06);
+    transform: translate(-28px, 18px) scale(1.04);
   }
 }
 
-@keyframes pulseCobalt {
+@keyframes pulseBronze {
   0%,
   100% {
-    box-shadow: 0 0 0 0 rgba(0, 102, 255, 0.45);
+    box-shadow: 0 0 0 0 rgba(138, 109, 59, 0.4);
   }
   50% {
-    box-shadow: 0 0 0 6px rgba(0, 102, 255, 0);
+    box-shadow: 0 0 0 6px rgba(138, 109, 59, 0);
   }
 }
 
@@ -157,7 +154,7 @@
   position: relative;
   overflow: hidden;
   background-color: #ffffff;
-  border-bottom: 1px solid #f1f5f9;
+  border-bottom: 1px solid #e5e7eb;
 }
 
 .hero-light-bg {
@@ -169,14 +166,19 @@
 
 .hero-light-glow {
   position: absolute;
-  top: -20%;
-  right: -10%;
-  width: 680px;
-  height: 680px;
+  top: -22%;
+  right: -8%;
+  width: 640px;
+  height: 640px;
   border-radius: 9999px;
-  filter: blur(60px);
-  background: radial-gradient(circle, rgba(0, 102, 255, 0.09) 0%, rgba(56, 189, 248, 0.05) 45%, transparent 72%);
-  animation: 15s ease-in-out infinite alternate floatLightGlow;
+  filter: blur(72px);
+  background: radial-gradient(
+    circle,
+    rgba(184, 152, 96, 0.12) 0%,
+    rgba(30, 41, 59, 0.05) 48%,
+    transparent 74%
+  );
+  animation: 16s ease-in-out infinite alternate floatSubtleAura;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -189,15 +191,15 @@
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(90deg, rgba(15, 23, 42, 0.03) 1px, transparent 1px),
-    linear-gradient(rgba(15, 23, 42, 0.03) 1px, transparent 1px);
-  background-size: 40px 40px;
+    linear-gradient(90deg, rgba(15, 23, 42, 0.028) 1px, transparent 1px),
+    linear-gradient(rgba(15, 23, 42, 0.028) 1px, transparent 1px);
+  background-size: 44px 44px;
   -webkit-mask-image: linear-gradient(#000 0%, transparent 100%);
   mask-image: linear-gradient(#000 0%, transparent 100%);
 }
 
 .hero-light-gradient {
-  background: linear-gradient(135deg, #0066ff 0%, #38bdf8 100%);
+  background: linear-gradient(135deg, #0f172a 0%, #334155 48%, #8a6d3b 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -209,9 +211,9 @@
   gap: 8px;
   width: fit-content;
   border-radius: 9999px;
-  background: #eff6ff;
-  border: 1px solid #bfdbfe;
-  color: #0055fe;
+  background: #faf7f2;
+  border: 1px solid #e7dec8;
+  color: #7c6036;
   padding: 6px 14px;
   font-size: 12px;
   font-weight: 700;
@@ -222,21 +224,21 @@
 .badge-pill.badge-live {
   background: #f0fdf4;
   border-color: #bbf7d0;
-  color: #16a34a;
+  color: #15803d;
 }
 
-.badge-pill.badge-orange {
-  background: #fff7ed;
-  border-color: #ffedd5;
-  color: #ea580c;
+.badge-pill.badge-slate {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #1e293b;
 }
 
 .badge-dot-pulse {
   width: 7px;
   height: 7px;
   border-radius: 9999px;
-  background-color: #0066ff;
-  animation: pulseCobalt 2.2s infinite;
+  background-color: #8a6d3b;
+  animation: pulseBronze 2.4s infinite;
 }
 
 .btn-light-primary {
@@ -245,21 +247,21 @@
   justify-content: center;
   gap: 8px;
   border-radius: 12px;
-  background: #0066ff;
+  background: #0f172a;
   color: #ffffff;
   font-family: var(--font-inter), sans-serif;
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 600;
   padding: 13px 26px;
   min-height: 46px;
-  box-shadow: 0 6px 20px -4px rgba(0, 102, 255, 0.42), inset 0 1px rgba(255, 255, 255, 0.22);
+  box-shadow: 0 8px 20px -6px rgba(15, 23, 42, 0.3), inset 0 1px rgba(255, 255, 255, 0.14);
   transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s, box-shadow 0.25s;
 }
 
 .btn-light-primary:hover {
-  background: #005ce6;
+  background: #1e293b;
   transform: translateY(-2px);
-  box-shadow: 0 10px 24px -4px rgba(0, 102, 255, 0.5), inset 0 1px rgba(255, 255, 255, 0.3);
+  box-shadow: 0 12px 26px -6px rgba(15, 23, 42, 0.38), inset 0 1px rgba(255, 255, 255, 0.2);
 }
 
 .btn-light-secondary {
@@ -273,7 +275,7 @@
   border: 1.5px solid #cbd5e1;
   font-family: var(--font-inter), sans-serif;
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 600;
   padding: 13px 24px;
   min-height: 46px;
   box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
@@ -281,13 +283,13 @@
 }
 
 .btn-light-secondary:hover {
-  background: #f8fafc;
-  border-color: #94a3b8;
+  background: #faf7f2;
+  border-color: #b89860;
   transform: translateY(-2px);
   box-shadow: 0 6px 16px rgba(15, 23, 42, 0.07);
 }
 
-/* Signature Section Pill Header & Cobalt Gradient Pill */
+/* Signature Section Pill Header */
 .section-pill-header {
   display: flex;
   flex-wrap: wrap;
@@ -304,33 +306,34 @@
   gap: 8px;
   border-radius: 9999px;
   color: #ffffff;
-  background: linear-gradient(135deg, #0066ff 0%, #38bdf8 100%);
+  background: linear-gradient(135deg, #0f172a 0%, #334155 100%);
+  border: 1px solid rgba(184, 152, 96, 0.35);
   padding: 8px 18px;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  box-shadow: 0 4px 12px rgba(0, 102, 255, 0.28);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.16);
   transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s;
 }
 
 .section-pill-badge:hover {
-  transform: translateY(-1px) scale(1.02);
-  box-shadow: 0 6px 16px rgba(0, 102, 255, 0.36);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.22);
 }
 
-/* Coralgenz Surface Card & Bento Meta Bar */
+/* Sovereign Surface Card & Bento Meta Bar */
 .coral-card {
   background: #ffffff;
   border: 1px solid #e2e8f0;
   border-radius: 16px;
-  box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.06);
+  box-shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.06);
   transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s, box-shadow 0.28s;
 }
 
 .coral-card:hover {
-  border-color: rgba(0, 102, 255, 0.3);
-  box-shadow: 0 16px 36px -12px rgba(0, 102, 255, 0.12);
+  border-color: #cbd5e1;
+  box-shadow: 0 16px 38px -12px rgba(15, 23, 42, 0.11);
 }
 
 .bento-meta-bar {
@@ -348,7 +351,7 @@
   line-height: 0.85;
   padding-inline-end: 0.65rem;
   padding-top: 0.15rem;
-  color: #0066ff;
+  color: #0f172a;
 }
 
 .editorial-link {
@@ -357,12 +360,12 @@
   align-items: center;
   gap: 0.45rem;
   font-weight: 700;
-  color: #0066ff;
+  color: #0f172a;
   transition: color 0.2s, transform 0.2s;
 }
 
 .editorial-link:hover {
-  color: #0055fe;
+  color: #8a6d3b;
 }
 
 .editorial-link::after {
@@ -372,8 +375,8 @@
   right: 0;
   bottom: -2px;
   height: 1.5px;
-  background: linear-gradient(90deg, #0066ff, #38bdf8);
-  transform: scaleX(0.45);
+  background: linear-gradient(90deg, #0f172a, #b89860);
+  transform: scaleX(0.5);
   transform-origin: left center;
   transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
 }
