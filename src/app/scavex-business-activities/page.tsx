@@ -19,12 +19,8 @@ export default function ScavexBusinessActivitiesPage() {
     <>
       <StructuredData slug="/scavex-business-activities" />
 
-      <section className="hero-light-modern pt-10 pb-16">
-        <div className="hero-light-bg">
-          <div className="hero-light-glow" />
-          <div className="hero-light-grid" />
-        </div>
-        <div className="relative z-10 mx-auto max-w-[1200px] px-4 sm:px-6">
+      <section className="border-b border-[#E2E8F0] bg-[#F3F4F6]/65 pt-8 pb-12">
+        <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
           <Breadcrumbs slug="/scavex-business-activities" />
           <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-8">

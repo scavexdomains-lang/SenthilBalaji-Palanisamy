@@ -10,7 +10,7 @@ export function Breadcrumbs({ slug }: { slug: string }) {
   if (slug === "/") return null;
 
   return (
-    <div className="bento-meta-bar mb-8 flex flex-wrap items-center justify-between gap-4">
+    <div className="bento-meta-bar mb-6 flex flex-wrap items-center justify-between gap-4">
       <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs text-[#64748B]">
         <Link href="/" className="font-bold text-[#0F172A] hover:text-[#8A6D3B]">
           Home
@@ -28,7 +28,7 @@ export function Breadcrumbs({ slug }: { slug: string }) {
         className="inline-flex items-center gap-1.5 rounded-full border border-[#E2E8F0] bg-white px-3.5 py-1.5 text-[0.72rem] font-bold tracking-tight text-[#0F172A] transition-colors hover:border-[#B89860] hover:text-[#8A6D3B]"
       >
         <ArrowLeft className="h-3.5 w-3.5 text-[#8A6D3B]" aria-hidden="true" />
-        <span>Executive Home</span>
+        <span>Back to Overview</span>
       </Link>
     </div>
   );
@@ -46,7 +46,7 @@ export function ExecutiveSectionHeader({
   return (
     <div>
       <div className="section-pill-header">
-        <h2 className="font-editorial text-2xl font-extrabold tracking-tight text-[#0F172A] sm:text-4xl">
+        <h2 className="font-editorial text-2xl font-extrabold tracking-tight text-[#0F172A] sm:text-3xl">
           {title}
         </h2>
         <span className="section-pill-badge">
@@ -55,7 +55,7 @@ export function ExecutiveSectionHeader({
         </span>
       </div>
       {subtitle && (
-        <p className="mt-3.5 max-w-2xl text-sm leading-relaxed text-[#475569] sm:text-base">
+        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#475569] sm:text-base">
           {subtitle}
         </p>
       )}
@@ -108,9 +108,10 @@ export function ExecutivePortrait({
   );
 }
 
+/* Streamlined Page Navigation Footer — concise & non-repetitive */
 export function PageTailCrossLinks({ slug }: { slug: string }) {
   const current = getPageEntry(slug);
-  const related = getRelatedPages(slug);
+  const related = getRelatedPages(slug).slice(0, 3);
 
   const prevPage =
     current.index > 1
@@ -123,64 +124,49 @@ export function PageTailCrossLinks({ slug }: { slug: string }) {
 
   return (
     <section
-      aria-label="Related Executive Pages"
-      className="border-t border-[#E2E8F0] bg-[#FFFFFF] py-16"
+      aria-label="Page Navigation"
+      className="mt-12 border-t border-[#E2E8F0] bg-white py-12"
     >
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
-        <div className="section-pill-header">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#F1F5F9] pb-5">
           <div>
-            <span className="font-mono-tabular text-[0.7rem] font-bold tracking-[0.12em] uppercase text-[#8A6D3B]">
-              Continue Exploring
+            <span className="font-mono-tabular text-[0.68rem] font-bold uppercase tracking-wider text-[#8A6D3B]">
+              Related Sections
             </span>
-            <h2 className="font-editorial mt-1 text-2xl font-extrabold text-[#0F172A] sm:text-3xl">
-              Related Executive Profiles &amp; Briefings
-            </h2>
+            <div className="mt-2 flex flex-wrap gap-2">
+              {related.map((item) => (
+                <Link
+                  key={item.slug}
+                  href={item.slug}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#E2E8F0] bg-[#F9FAFB] px-3.5 py-1.5 text-xs font-bold text-[#0F172A] transition-colors hover:border-[#B89860] hover:bg-[#FAF7F2]"
+                >
+                  <span>{item.shortLabel}</span>
+                  <ArrowRight className="h-3 w-3 text-[#8A6D3B]" aria-hidden="true" />
+                </Link>
+              ))}
+            </div>
           </div>
+
           <a
             href={SITE_CONFIG.officialExternalLinks.scavexHome}
             target="_blank"
             rel="noopener noreferrer"
-            className="section-pill-badge"
+            className="btn-light-secondary !min-h-[38px] !rounded-full !px-4 !py-1.5 !text-xs"
           >
             <span>Scavex.in Official</span>
-            <ArrowUpRight className="h-3.5 w-3.5 text-[#D4BA8B]" aria-hidden="true" />
+            <ArrowUpRight className="h-3.5 w-3.5 text-[#8A6D3B]" aria-hidden="true" />
           </a>
         </div>
 
-        <div className="mt-8 grid gap-4 md:grid-cols-2">
-          {related.map((item) => (
-            <Link
-              key={item.slug}
-              href={item.slug}
-              className="coral-card group flex items-center justify-between gap-4 p-5 hover:-translate-y-0.5"
-            >
-              <div className="min-w-0">
-                <span className="font-mono-tabular text-[0.68rem] font-bold uppercase tracking-wider text-[#8A6D3B]">
-                  {String(item.index).padStart(2, "0")} · {item.group}
-                </span>
-                <p className="font-editorial mt-1 text-lg font-bold text-[#0F172A] group-hover:text-[#8A6D3B]">
-                  {item.shortLabel}
-                </p>
-                <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[#64748B]">
-                  {item.metaDescription}
-                </p>
-              </div>
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#FAF7F2] text-[#0F172A] ring-1 ring-[#E7DEC8] transition-colors group-hover:bg-[#0F172A] group-hover:text-white">
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </span>
-            </Link>
-          ))}
-        </div>
-
-        <div className="mt-10 flex flex-col justify-between gap-3 border-t border-[#E2E8F0] pt-6 sm:flex-row sm:items-center">
+        <div className="mt-6 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
           {prevPage && (
-            <Link href={prevPage.slug} className="btn-light-secondary !min-h-[42px] !text-xs">
+            <Link href={prevPage.slug} className="btn-light-secondary !min-h-[40px] !text-xs">
               <ArrowLeft className="h-3.5 w-3.5 text-[#8A6D3B]" aria-hidden="true" />
               <span>Previous: {prevPage.shortLabel}</span>
             </Link>
           )}
           {nextPage && (
-            <Link href={nextPage.slug} className="btn-light-primary !min-h-[42px] !text-xs">
+            <Link href={nextPage.slug} className="btn-light-primary !min-h-[40px] !text-xs">
               <span>Next: {nextPage.shortLabel}</span>
               <ArrowRight className="h-3.5 w-3.5 text-[#D4BA8B]" aria-hidden="true" />
             </Link>

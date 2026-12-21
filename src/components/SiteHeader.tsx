@@ -48,7 +48,7 @@ export function SiteHeader() {
     return () => el.removeEventListener("toggle", onToggle);
   }, []);
 
-  useEffect(() => {
+  const closeAllOverlays = () => {
     const el = megaRef.current as (HTMLDivElement & { hidePopover?: () => void }) | null;
     if (el && typeof el.hidePopover === "function" && el.matches(":popover-open")) {
       try {
@@ -60,6 +60,14 @@ export function SiteHeader() {
     if (searchDialogRef.current?.open) {
       searchDialogRef.current.close();
     }
+    if (drawerRef.current?.open) {
+      drawerRef.current.close();
+      setDrawerOpen(false);
+    }
+  };
+
+  useEffect(() => {
+    closeAllOverlays();
   }, [pathname]);
 
   useEffect(() => {
@@ -281,6 +289,7 @@ export function SiteHeader() {
                     <li key={item.href}>
                       <Link
                         href={item.href}
+                        onClick={closeAllOverlays}
                         aria-current={isCurrent ? "page" : undefined}
                         className={`block rounded-lg px-2.5 py-2 transition-colors ${
                           isCurrent

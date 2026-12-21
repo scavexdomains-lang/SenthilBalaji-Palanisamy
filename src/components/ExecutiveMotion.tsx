@@ -1,11 +1,21 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 import { MotionConfig, motion, useScroll, useSpring, useTransform } from "framer-motion";
 
 const EXEC_EASE = [0.16, 1, 0.3, 1] as const;
 
 export function ExecutiveMotionProvider({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
+
+  // Ensure every separate page navigation opens cleanly at the top of the new page
+  useEffect(() => {
+    if (typeof window !== "undefined" && !window.location.hash) {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
+    }
+  }, [pathname]);
+
   return <MotionConfig reducedMotion="user">{children}</MotionConfig>;
 }
 
@@ -37,9 +47,9 @@ export function HeroStagger({
 }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 14 }}
+      initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5, delay, ease: EXEC_EASE }}
+      transition={{ duration: 0.45, delay, ease: EXEC_EASE }}
       className={className}
     >
       {children}
@@ -60,7 +70,7 @@ export function RuleReveal({
       initial={{ scaleX: 0, opacity: 0.35 }}
       whileInView={{ scaleX: 1, opacity: 1 }}
       viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.6, delay, ease: EXEC_EASE }}
+      transition={{ duration: 0.55, delay, ease: EXEC_EASE }}
       style={{ transformOrigin: "left center" }}
       className={`h-[2.5px] rounded-full bg-gradient-to-r from-[#0F172A] to-[#B89860] ${className}`}
     />
@@ -78,10 +88,10 @@ export function EditorialReveal({
 }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 14 }}
+      initial={{ opacity: 0, y: 12 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.1 }}
-      transition={{ duration: 0.5, delay, ease: EXEC_EASE }}
+      viewport={{ once: true, amount: 0.08 }}
+      transition={{ duration: 0.45, delay, ease: EXEC_EASE }}
       className={className}
     >
       {children}
@@ -101,7 +111,7 @@ export function ParallaxPortraitFrame({
     target: ref,
     offset: ["start end", "end start"],
   });
-  const y = useTransform(scrollYProgress, [0, 1], [-10, 10]);
+  const y = useTransform(scrollYProgress, [0, 1], [-8, 8]);
 
   return (
     <div ref={ref} className={className}>

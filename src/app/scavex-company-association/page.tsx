@@ -43,12 +43,8 @@ export default function ScavexCompanyAssociationPage() {
     <>
       <StructuredData slug="/scavex-company-association" />
 
-      <section className="hero-light-modern pt-10 pb-16">
-        <div className="hero-light-bg">
-          <div className="hero-light-glow" />
-          <div className="hero-light-grid" />
-        </div>
-        <div className="relative z-10 mx-auto max-w-[1200px] px-4 sm:px-6">
+      <section className="border-b border-[#E2E8F0] bg-[#F3F4F6]/65 pt-8 pb-12">
+        <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
           <Breadcrumbs slug="/scavex-company-association" />
           <div className="grid items-center gap-10 lg:grid-cols-12">
             <div className="lg:col-span-8">

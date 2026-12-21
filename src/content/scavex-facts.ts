@@ -35,7 +35,7 @@ export const SCAVEX_SUMMARY = {
   headquarters: "Udumalpet, Tirupur District, Tamil Nadu, India",
   divisionsCount: 26,
   subcategoriesCount: 116,
-  servicesCount: 313,
+  servicesCount: 312,
   governancePillarsCount: 11,
   governanceTopicsCount: 84,
   mission:
@@ -103,7 +103,29 @@ export const ASSOCIATED_INITIATIVES: AssociatedInitiative[] = [
       "Focused on entrepreneurship development, social welfare programmes, community initiatives, and awareness or documentation facilitation for eligible state and central government schemes.",
     disclaimer:
       "Operates distinctly from Scavex commercial divisions. Not a government agency and does not guarantee grant or scheme approval.",
-    url: "https://scavex.in/initiatives",
-    urlLabel: "View Initiative on Scavex.in",
+    url: "https://www.scavexfoundation.org/",
+    urlLabel: "Visit ScavexFoundation.org",
   },
+];
+
+export const JOSIYAR_SERVICES: string[] = [
+  "Vedic Numerology",
+  "Prasanna Astrology",
+  "Gemology",
+  "Psychology & Holistic Guidance",
+  "Face Reading Prasannam",
+  "Marriage Consultation",
+  "Career & Business",
+  "Love & Relationships",
+  "Wealth & Property",
+  "Health Astrology",
+  "Horoscope & Birth Chart",
+  "Health & Longevity",
+  "Education & Children",
+  "Financial & Property Timing",
+  "Muhurtham & Timing",
+  "Specialised Vedic",
+  "Dosha & Remedies",
+  "Horoscope & Child Birth Chart",
+  "Planetary Transit Consultation",
 ];

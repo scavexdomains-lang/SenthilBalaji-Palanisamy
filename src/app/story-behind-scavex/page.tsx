@@ -19,12 +19,8 @@ export default function StoryBehindScavexPage() {
     <>
       <StructuredData slug="/story-behind-scavex" />
 
-      <section className="hero-light-modern pt-10 pb-16">
-        <div className="hero-light-bg">
-          <div className="hero-light-glow" />
-          <div className="hero-light-grid" />
-        </div>
-        <div className="relative z-10 mx-auto max-w-[1200px] px-4 sm:px-6">
+      <section className="border-b border-[#E2E8F0] bg-[#F3F4F6]/65 pt-8 pb-12">
+        <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
           <Breadcrumbs slug="/story-behind-scavex" />
           <div className="max-w-3xl">
             <HeroStagger>
@@ -168,7 +164,7 @@ export default function StoryBehindScavexPage() {
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-[#0F172A]">
                   Organisational capabilities were codified across 26 commercial divisions, 116
-                  subcategories, and 313 published service streams spanning Astrology to Artificial
+                  subcategories, and 312 published service streams spanning Astrology to Artificial
                   Intelligence.
                 </p>
               </div>

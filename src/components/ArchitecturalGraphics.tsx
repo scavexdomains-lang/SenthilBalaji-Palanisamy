@@ -67,23 +67,23 @@ export function OrgArchitectureDiagram() {
           26 Business Divisions
         </text>
         <text x="48" y="220" fill="#475569" fontSize="11.5">
-          116 subcategories &amp; 313 services
+          116 subcategories &amp; 312 services
         </text>
         <text x="48" y="238" fill="#64748B" fontSize="11.5">
           Includes Josiyar.in digital brand
         </text>
 
         <rect x="295" y="148" width="230" height="122" rx="12" fill="#FFFFFF" stroke="#E2E8F0" strokeWidth="1.4" />
-        <text x="313" y="176" fill="#8A6D3B" fontSize="10" fontWeight="700" letterSpacing="1.5">
+        <text x="312" y="176" fill="#8A6D3B" fontSize="10" fontWeight="700" letterSpacing="1.5">
           TIER 02 · GOVERNANCE
         </text>
-        <text x="313" y="198" fill="#0F172A" fontSize="15" fontWeight="700">
+        <text x="312" y="198" fill="#0F172A" fontSize="15" fontWeight="700">
           11 MOA Pillars (27–37)
         </text>
-        <text x="313" y="220" fill="#475569" fontSize="11.5">
+        <text x="312" y="220" fill="#475569" fontSize="11.5">
           84 statutory governance topics
         </text>
-        <text x="313" y="238" fill="#64748B" fontSize="11.5">
+        <text x="312" y="238" fill="#64748B" fontSize="11.5">
           Board, IP, treasury &amp; compliance
         </text>
 
