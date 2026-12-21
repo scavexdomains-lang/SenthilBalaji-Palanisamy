@@ -59,20 +59,32 @@ const server = http.createServer(async (req, res) => {
   const filePath = await resolveFile(reqUrl.pathname);
 
   if (!filePath) {
-    res.writeHead(404, { "Content-Type": "text/html; charset=utf-8" });
+    res.writeHead(404, {
+      "Content-Type": "text/html; charset=utf-8",
+      "X-Content-Type-Options": "nosniff",
+    });
     res.end(
-      '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>404 Not Found | Senthilbalaji P.</title><link rel="stylesheet" href="/assets/css/styles.css"></head><body><main class="container section"><h1>Page Not Found</h1><p style="margin-top:1rem;"><a class="btn btn-dark" href="/">Return to Official Portfolio</a></p></main></body></html>'
+      '<!DOCTYPE html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>404 Page Not Found | Senthilbalaji P.</title><link rel="stylesheet" href="/assets/css/styles.css"></head><body><main class="container section"><span class="verified-pill">404 · Route Not Found</span><h1 class="hero-title" style="margin-top:1rem;">Page Not Found</h1><p class="hero-lead">The requested profile route could not be located. Return to the official executive portfolio index.</p><div class="btn-row"><a class="btn btn-primary" href="/">Official Portfolio Home</a><a class="btn btn-outline" href="/contact-senthilbalaji">Contact Desk</a></div></main></body></html>'
     );
     return;
   }
 
   const ext = path.extname(filePath).toLowerCase();
   const contentType = MIME_TYPES[ext] || "application/octet-stream";
+  const isAsset = filePath.includes(`${path.sep}assets${path.sep}`);
+  const cacheControl = isAsset
+    ? "public, max-age=31536000, immutable"
+    : "public, max-age=0, must-revalidate";
+
   const data = await fs.readFile(filePath);
 
   res.writeHead(200, {
     "Content-Type": contentType,
+    "Cache-Control": cacheControl,
     "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "SAMEORIGIN",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
   });
   res.end(data);
 });

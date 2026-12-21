@@ -1,0 +1,32 @@
+{
+  "@context": "https://schema.org",
+  "@id": "https://senthilbalajip.in/#person",
+  "@type": "Person",
+  "name": "Senthilbalaji P.",
+  "alternateName": [
+    "Senthilbalaji Palanisamy",
+    "Mr. P. SenthilBalaji",
+    "P. SenthilBalaji"
+  ],
+  "jobTitle": "Founder & Chief Executive Officer (Managing Director)",
+  "worksFor": {
+    "@type": "Organization",
+    "@id": "https://scavex.in/#organization",
+    "name": "Scavex Ventures India Private Limited",
+    "identifier": "U24290TZ2020PTC035201",
+    "foundingDate": "2020-12-16",
+    "url": "https://scavex.in/"
+  },
+  "sameAs": [
+    "https://scavex.in/",
+    "https://scavex.in/founder",
+    "https://josiyar.in/"
+  ],
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Udumalpet",
+    "addressRegion": "Tamil Nadu",
+    "postalCode": "642126",
+    "addressCountry": "IN"
+  }
+}

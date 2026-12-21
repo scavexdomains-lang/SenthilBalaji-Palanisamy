@@ -1,24 +1,25 @@
 /* ==========================================================================
-   SENTHILBALAJI P. — ACCESSIBLE PROGRESSIVE ENHANCEMENTS
+   SENTHILBALAJI P. — ACCESSIBLE PROGRESSIVE ENHANCEMENTS & INTERACTIVE INDEX
    ========================================================================== */
 
 document.documentElement.classList.add("js-enabled");
 
-// 1. Conditional Popover API Polyfill (Modern Web Guidance)
+// 1. Conditional Popover API Polyfill
 if (!Object.hasOwn(HTMLElement.prototype, "popover")) {
   import("https://unpkg.com/@oddbird/popover-polyfill@latest/dist/popover.min.js").catch(
     () => {}
   );
 }
 
-// 2. Scroll progress bar fallback when CSS animation-timeline: scroll() is unsupported
+// 2. Scroll progress bar fallback
 if (!CSS.supports("animation-timeline: scroll()")) {
   const bar = document.querySelector(".scroll-progress");
   if (bar) {
     const updateBar = () => {
       const maxScroll =
         document.documentElement.scrollHeight - window.innerHeight;
-      const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+      const ratio =
+        maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
       bar.style.setProperty("--scroll-progress", String(ratio));
     };
     window.addEventListener("scroll", updateBar, { passive: true });
@@ -26,7 +27,7 @@ if (!CSS.supports("animation-timeline: scroll()")) {
   }
 }
 
-// 3. Mega-Menu Popover aria-expanded synchronization
+// 3. Mega-menu popover aria-expanded sync
 const megaPopover = document.getElementById("executive-directory");
 const megaTrigger = document.querySelector('[popovertarget="executive-directory"]');
 if (megaPopover && megaTrigger) {
@@ -135,7 +136,7 @@ if (revealNodes.length > 0 && "IntersectionObserver" in window) {
   revealNodes.forEach((node) => node.classList.add("is-visible"));
 }
 
-// 6. Back-to-top button
+// 6. Back-to-top & Print Dossier Buttons
 const backToTopBtn = document.getElementById("back-to-top");
 if (backToTopBtn) {
   backToTopBtn.addEventListener("click", () => {
@@ -143,7 +144,48 @@ if (backToTopBtn) {
   });
 }
 
-// 7. Press Kit Copy-to-Clipboard (media-profile.html)
+document.querySelectorAll("[data-print-dossier]").forEach((btn) => {
+  btn.addEventListener("click", () => window.print());
+});
+
+// 7. Interactive Knowledge / Credentials Filter (Index & Career pages)
+const filterRoot = document.querySelector("[data-filter-root]");
+if (filterRoot) {
+  const buttons = filterRoot.querySelectorAll("[data-filter-btn]");
+  const searchInput = filterRoot.querySelector("[data-filter-search]");
+  const items = filterRoot.querySelectorAll("[data-filter-item]");
+  const countLive = filterRoot.querySelector("[data-filter-count]");
+  let activeCat = "all";
+
+  const applyFilter = () => {
+    const q = (searchInput?.value || "").trim().toLowerCase();
+    let visible = 0;
+    items.forEach((el) => {
+      const cat = el.getAttribute("data-category") || "";
+      const txt = el.textContent.toLowerCase();
+      const show = (activeCat === "all" || cat === activeCat) && (!q || txt.includes(q));
+      el.hidden = !show;
+      if (show) visible += 1;
+    });
+    if (countLive) {
+      countLive.textContent = `Showing ${visible} of ${items.length} verified entries`;
+    }
+  };
+
+  buttons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeCat = btn.getAttribute("data-filter-btn") || "all";
+      buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+      applyFilter();
+    });
+  });
+
+  if (searchInput) {
+    searchInput.addEventListener("input", applyFilter);
+  }
+}
+
+// 8. Press Kit Copy-to-Clipboard
 const copyButtons = document.querySelectorAll("[data-copy-target]");
 const copyLive = document.getElementById("copy-status-live");
 copyButtons.forEach((btn) => {
@@ -165,7 +207,7 @@ copyButtons.forEach((btn) => {
   });
 });
 
-// 8. Accessible Enquiry Form Validation (contact-senthilbalaji.html)
+// 9. Accessible Enquiry Form Validation
 const contactForm = document.getElementById("executive-contact-form");
 if (contactForm) {
   const nameInput = document.getElementById("contact-name");
@@ -235,18 +277,9 @@ if (contactForm) {
     const okEmail = validateEmail();
     const okMsg = validateMsg();
 
-    if (!okName) {
-      nameInput?.focus();
-      return;
-    }
-    if (!okEmail) {
-      emailInput?.focus();
-      return;
-    }
-    if (!okMsg) {
-      msgInput?.focus();
-      return;
-    }
+    if (!okName) { nameInput?.focus(); return; }
+    if (!okEmail) { emailInput?.focus(); return; }
+    if (!okMsg) { msgInput?.focus(); return; }
 
     const subject = `[Executive Enquiry] ${categoryInput?.value || "General"} — ${nameInput.value.trim()}`;
     const body = [
@@ -258,9 +291,7 @@ if (contactForm) {
       msgInput.value.trim(),
     ].join("\n");
 
-    const mailtoUrl = `mailto:contact@scavex.in?subject=${encodeURIComponent(
-      subject
-    )}&body=${encodeURIComponent(body)}`;
+    const mailtoUrl = `mailto:contact@scavex.in?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
     if (statusRegion) {
       statusRegion.innerHTML = "";
@@ -270,13 +301,12 @@ if (contactForm) {
       title.textContent = "Enquiry Brief Prepared — Ready for Dispatch";
       const desc = document.createElement("p");
       desc.style.marginTop = "0.35rem";
-      desc.textContent =
-        "Your structured brief is ready to send to contact@scavex.in using your mail client.";
+      desc.textContent = "Your structured brief is ready to send to contact@scavex.in using your mail client.";
       const actions = document.createElement("div");
       actions.style.marginTop = "0.75rem";
       const mailLink = document.createElement("a");
       mailLink.href = mailtoUrl;
-      mailLink.className = "btn btn-emerald";
+      mailLink.className = "btn btn-primary";
       mailLink.textContent = "Open in Mail Client";
       actions.appendChild(mailLink);
       box.appendChild(title);
