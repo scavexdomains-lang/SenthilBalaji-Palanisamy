@@ -2,28 +2,41 @@
   "@context": "https://schema.org",
   "@id": "https://www.senthilbalajip.com/#person",
   "@type": "Person",
-  "name": "Senthilbalaji P.",
+  "name": "P. SenthilBalaji",
   "alternateName": [
-    "Senthilbalaji Palanisamy",
+    "SenthilBalaji P",
+    "P Senthil Balaji",
+    "Senthil Balaji P",
+    "Senthilbalaji.P",
     "Mr. P. SenthilBalaji",
-    "P. SenthilBalaji"
+    "Senthilbalaji Palanisamy",
+    "The Guru of Kaliyuga"
   ],
-  "jobTitle": "Founder & Chief Executive Officer (Managing Director)",
+  "jobTitle": "Founder & Managing Director (CEO) · Naval Architect · Principal Vedic Astrologer",
+  "disambiguatingDescription": "P. SenthilBalaji (SenthilBalaji P / P Senthil Balaji) is a private-sector industrialist, Mechanical Engineer, Naval Architect (IIT Madras association), Founder & MD of Scavex Ventures India Private Limited, and Principal Astrologer at josiyar.in in Udumalpet, Tamil Nadu—distinct from politician V. Senthil Balaji.",
   "worksFor": {
     "@type": "Organization",
-    "@id": "https://scavex.in/#organization",
+    "@id": "https://www.scavex.in/#organization",
     "name": "Scavex Ventures India Private Limited",
     "identifier": "U24290TZ2020PTC035201",
     "foundingDate": "2020-12-16",
-    "url": "https://scavex.in/"
+    "url": "https://www.scavex.in/"
+  },
+  "alumniOf": {
+    "@type": "CollegeOrUniversity",
+    "name": "Indian Institute of Technology Madras (IIT Madras)"
   },
   "sameAs": [
-    "https://scavex.in/",
-    "https://scavex.in/founder",
-    "https://josiyar.in/"
+    "https://www.scavex.in/founder",
+    "https://www.scavex.in/",
+    "https://www.josiyar.in/about",
+    "https://www.josiyar.in/",
+    "https://www.scavexfoundation.org/",
+    "https://github.com/scavexdomains-lang"
   ],
   "address": {
     "@type": "PostalAddress",
+    "streetAddress": "1/272 B, Vijaya Nagar, Erippalayam",
     "addressLocality": "Udumalpet",
     "addressRegion": "Tamil Nadu",
     "postalCode": "642126",

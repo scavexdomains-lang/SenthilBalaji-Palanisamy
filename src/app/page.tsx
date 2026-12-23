@@ -4,11 +4,12 @@ import {
   ArrowUpRight,
   Award,
   Building2,
-  Camera,
   CheckCircle2,
+  ChevronDown,
   Clock,
   Compass,
   GraduationCap,
+  HelpCircle,
   Mail,
   MapPin,
   Phone,
@@ -18,7 +19,7 @@ import {
 } from "lucide-react";
 import { buildPageMetadata } from "@/lib/seo";
 import { StructuredData } from "@/components/StructuredData";
-import { SITE_CONFIG } from "@/content/site-config";
+import { ENTITY_FAQ_ITEMS, SITE_CONFIG } from "@/content/site-config";
 import { EXECUTIVE_BIOGRAPHY_CHAPTERS } from "@/content/biography";
 import {
   ASSOCIATED_INITIATIVES,
@@ -56,7 +57,7 @@ export default function HomePage() {
       <StructuredData slug="/" />
 
       {/* =========================================================
-          01 · CLEAN SINGLE-PAGE EXECUTIVE COVER (NO NAVBAR)
+          01 · EXECUTIVE COVER — SINGLE H1 & PRIMARY ENTITIES
           ========================================================= */}
       <section id="cover" className="hero-light-modern py-14 sm:py-20 lg:py-24">
         <div className="hero-light-bg">
@@ -65,13 +66,13 @@ export default function HomePage() {
         </div>
 
         <div className="relative z-10 mx-auto max-w-[1200px] px-4 sm:px-6">
-          {/* Subtle Top Brand Identity Pill (Non-Navigational) */}
+          {/* Top Brand Crest (Non-Navigational) */}
           <HeroStagger>
             <div className="mb-10 flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E7EB]/80 pb-5">
               <div className="flex items-center gap-3">
                 <Image
                   src="/images/scavex-icon.png"
-                  alt="Scavex Official Icon"
+                  alt="P. SenthilBalaji Scavex Ventures official corporate mark"
                   width={34}
                   height={34}
                   priority
@@ -79,17 +80,17 @@ export default function HomePage() {
                 />
                 <div>
                   <p className="font-editorial text-sm font-extrabold text-[#0F172A]">
-                    Senthilbalaji P.
+                    senthilbalajip.com
                   </p>
                   <p className="font-mono-tabular text-[0.62rem] font-bold uppercase tracking-wider text-[#8A6D3B]">
-                    Official Executive Portfolio · India
+                    Udumalpet · Tiruppur · Coimbatore Region, Tamil Nadu
                   </p>
                 </div>
               </div>
 
               <span className="badge-pill">
                 <span className="badge-dot-pulse" aria-hidden="true" />
-                <span>Founder &amp; CEO · Scavex Ventures</span>
+                <span>Verified Executive Identity · Non-Political</span>
               </span>
             </div>
           </HeroStagger>
@@ -97,43 +98,57 @@ export default function HomePage() {
           <div className="grid items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <HeroStagger delay={0.05}>
-                <h1 className="font-editorial text-5xl font-black tracking-[-0.04em] text-[#0F172A] sm:text-6xl lg:text-[4.15rem] lg:leading-[1.04]">
-                  Senthilbalaji{" "}
-                  <span className="hero-light-gradient">Palanisamy</span>
+                <h1 className="font-editorial text-4xl font-black tracking-[-0.035em] text-[#0F172A] sm:text-5xl lg:text-[3.5rem] lg:leading-[1.06]">
+                  P. SenthilBalaji{" "}
+                  <span className="hero-light-gradient">(SenthilBalaji P)</span>
                 </h1>
               </HeroStagger>
 
               <HeroStagger delay={0.1}>
-                <p className="font-editorial mt-4 text-xl font-bold tracking-tight text-[#8A6D3B] sm:text-2xl">
-                  Founder &amp; Chief Executive Officer · Scavex
+                <p className="font-editorial mt-4 text-lg font-bold tracking-tight text-[#8A6D3B] sm:text-2xl">
+                  Founder &amp; Managing Director of Scavex Ventures · Naval Architect ·
+                  Principal Astrologer at josiyar.in
                 </p>
-                <p className="mt-4 max-w-xl text-base leading-relaxed text-[#475569] sm:text-[1.0625rem]">
-                  Indian corporate leader, Mechanical Engineer &amp; Naval Architect, and
-                  practising Vedic Astrologer leading{" "}
-                  <strong className="text-[#0F172A]">{SCAVEX_SUMMARY.legalName}</strong> and{" "}
-                  <strong className="text-[#0F172A]">Josiyar.in</strong> from Udumalpet, Tamil
-                  Nadu.
+                <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#475569] sm:text-[1.0625rem]">
+                  Welcome to the official digital headquarters of{" "}
+                  <strong className="text-[#0F172A]">P. SenthilBalaji</strong> (also written{" "}
+                  <strong className="text-[#0F172A]">SenthilBalaji P</strong>,{" "}
+                  <strong className="text-[#0F172A]">P Senthil Balaji</strong>, and{" "}
+                  <strong className="text-[#0F172A]">Senthil Balaji P</strong>). Trained in
+                  Mechanical Engineering and Shipbuilding &amp; Naval Architecture associated with{" "}
+                  <strong className="text-[#0F172A]">IIT Madras</strong>, he serves as Founder &amp;
+                  MD of <strong className="text-[#0F172A]">{SCAVEX_SUMMARY.legalName}</strong> and
+                  Principal Vedic Scientific Astrologer (<em>Senthilbalaji.P — The Guru of Kaliyuga</em>)
+                  at <strong className="text-[#0F172A]">josiyar.in</strong> in Udumalpet, Tamil Nadu.
                 </p>
               </HeroStagger>
 
-              {/* Smooth On-Page Anchor Actions */}
+              {/* Smooth On-Page Anchor Actions & Verified Official Links */}
               <HeroStagger delay={0.15}>
                 <div className="mt-8 flex flex-wrap items-center gap-3.5">
                   <a href="#about" className="btn-light-primary">
-                    <span>Read Executive Profile</span>
+                    <span>Executive Profile &amp; Career</span>
                     <ArrowDown className="h-4 w-4 text-[#D4BA8B]" aria-hidden="true" />
                   </a>
-                  <a href="#scavex" className="btn-light-secondary">
+                  <a
+                    href={SITE_CONFIG.officialExternalLinks.scavexFounder}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-light-secondary"
+                  >
                     <Building2 className="h-4 w-4 text-[#8A6D3B]" aria-hidden="true" />
-                    <span>About Scavex</span>
+                    <span>Founder Profile on Scavex.in</span>
+                    <ArrowUpRight className="h-3.5 w-3.5 text-[#8A6D3B]" aria-hidden="true" />
                   </a>
-                  <a href="#gallery" className="btn-light-secondary">
-                    <Camera className="h-4 w-4 text-[#8A6D3B]" aria-hidden="true" />
-                    <span>Gallery</span>
-                  </a>
-                  <a href="#contact" className="btn-light-secondary">
-                    <Mail className="h-4 w-4 text-[#8A6D3B]" aria-hidden="true" />
-                    <span>Contact</span>
+                  <a
+                    href={SITE_CONFIG.officialExternalLinks.josiyar}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-light-secondary"
+                  >
+                    <Sparkles className="h-4 w-4 text-[#8A6D3B]" aria-hidden="true" />
+                    <span>Josiyar.in Astrology Portal</span>
+                    <ArrowUpRight className="h-3.5 w-3.5 text-[#8A6D3B]" aria-hidden="true" />
                   </a>
                 </div>
               </HeroStagger>
@@ -149,7 +164,7 @@ export default function HomePage() {
                       <p className="font-editorial text-sm font-extrabold text-[#0F172A]">
                         Dec 16, 2020
                       </p>
-                      <p className="text-[11px] font-semibold text-[#64748B]">Scavex Founded</p>
+                      <p className="text-[11px] font-semibold text-[#64748B]">Scavex Ventures MD</p>
                     </div>
                   </div>
                   <div className="flex items-center gap-3">
@@ -158,10 +173,10 @@ export default function HomePage() {
                     </div>
                     <div>
                       <p className="font-editorial text-sm font-extrabold text-[#0F172A]">
-                        {SCAVEX_SUMMARY.divisionsCount} Divisions
+                        26 Divisions
                       </p>
                       <p className="text-[11px] font-semibold text-[#64748B]">
-                        {SCAVEX_SUMMARY.servicesCount} Services
+                        {SCAVEX_SUMMARY.servicesCount} Services · 11 Pillars
                       </p>
                     </div>
                   </div>
@@ -171,9 +186,9 @@ export default function HomePage() {
                     </div>
                     <div>
                       <p className="font-editorial text-sm font-extrabold text-[#0F172A]">
-                        Vik-Sandvik
+                        IIT Madras · Wärtsilä
                       </p>
-                      <p className="text-[11px] font-semibold text-[#64748B]">Naval Architecture</p>
+                      <p className="text-[11px] font-semibold text-[#64748B]">Vik-Sandvik Design</p>
                     </div>
                   </div>
                   <div className="flex items-center gap-3">
@@ -196,7 +211,7 @@ export default function HomePage() {
                 <ExecutivePortrait
                   priority
                   aspect="tall"
-                  caption="Founder & Chief Executive Officer · Scavex"
+                  caption="P. SenthilBalaji · Founder & MD, Scavex Ventures"
                 />
               </ParallaxPortraitFrame>
             </div>
@@ -205,115 +220,181 @@ export default function HomePage() {
       </section>
 
       {/* =========================================================
-          02 · EXECUTIVE BIOGRAPHY, ENGINEERING & VEDIC ADVISORY
+          02 · ENTITY DISAMBIGUATION & MARITIME / VEDIC CAREER PILLARS
           ========================================================= */}
       <section id="about" className="py-16 lg:py-22">
         <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
           <ExecutiveSectionHeader
-            index="01 · Profile"
-            title="Executive Profile &amp; Verified Heritage"
-            subtitle="Analytical engineering discipline paired with classical Indian advisory stewardship."
+            index="01 · Identity & Maritime Career"
+            title="Executive Profile &amp; Entity Disambiguation"
+            subtitle="Clarifying the corporate, naval architectural, and astrological record of P. SenthilBalaji (SenthilBalaji P) — Founder &amp; MD in Udumalpet, Tamil Nadu."
           />
 
+          {/* Clear Public Entity Disambiguation Notice */}
+          <div className="mt-8 rounded-2xl border border-[#E7DEC8] bg-[#FAF7F2] p-6 sm:p-8">
+            <div className="grid gap-6 lg:grid-cols-12 lg:items-center">
+              <div className="lg:col-span-8">
+                <span className="font-mono-tabular text-[0.68rem] font-bold uppercase tracking-wider text-[#8A6D3B]">
+                  Public Search &amp; Name Clarification
+                </span>
+                <h3 className="font-editorial mt-1.5 text-2xl font-bold text-[#0F172A]">
+                  Distinct Private-Sector Executive — Not Politician V. Senthil Balaji
+                </h3>
+                <p className="mt-2.5 text-sm leading-relaxed text-[#334155]">
+                  In regional web searches across Tamil Nadu and India,{" "}
+                  <strong>P. SenthilBalaji</strong> (also queried as{" "}
+                  <strong>SenthilBalaji P</strong>, <strong>P Senthil Balaji</strong>,{" "}
+                  <strong>Senthil Balaji P</strong>, and <strong>Senthilbalaji.P</strong>) is an
+                  independent entrepreneur, Mechanical Engineer, Naval Architect, and Vedic
+                  Scientific Astrologer operating from Udumalpet (Tiruppur District, Tamil Nadu). He
+                  is a separate individual and private corporate director with no affiliation to
+                  Tamil Nadu politician V. Senthil Balaji.
+                </p>
+              </div>
+              <div className="space-y-2 border-t border-[#E7DEC8] pt-4 text-xs lg:col-span-4 lg:border-t-0 lg:border-s lg:pt-0 lg:ps-6">
+                <p className="font-bold text-[#0F172A]">Verified Official Digital Footprint:</p>
+                <p className="text-[#475569]">• Official Portfolio: senthilbalajip.com</p>
+                <p className="text-[#475569]">
+                  •{" "}
+                  <a
+                    href={SITE_CONFIG.officialExternalLinks.scavexFounder}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold text-[#0F172A] underline decoration-[#B89860]"
+                  >
+                    Founder Dossier on scavex.in/founder
+                  </a>
+                </p>
+                <p className="text-[#475569]">
+                  •{" "}
+                  <a
+                    href={SITE_CONFIG.officialExternalLinks.josiyarAbout}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold text-[#0F172A] underline decoration-[#B89860]"
+                  >
+                    Principal Astrologer on josiyar.in/about
+                  </a>
+                </p>
+              </div>
+            </div>
+          </div>
+
           <div className="mt-10 grid gap-10 lg:grid-cols-12">
-            {/* Verified Identity & Engineering Dossier Card */}
+            {/* Verified Identity Ledger */}
             <div className="lg:col-span-4">
               <div className="coral-card p-6 sm:p-7">
                 <p className="font-mono-tabular text-[0.68rem] font-bold tracking-[0.14em] uppercase text-[#8A6D3B]">
-                  Verified Identity Ledger
+                  Verified Credentials Summary
                 </p>
                 <dl className="mt-4 divide-y divide-[#F1F5F9] text-sm">
                   <div className="py-2.5">
-                    <dt className="text-xs text-[#64748B]">Official Name</dt>
+                    <dt className="text-xs text-[#64748B]">Name Variations</dt>
                     <dd className="font-bold text-[#0F172A]">
-                      Senthilbalaji P. (Senthilbalaji Palanisamy)
+                      P. SenthilBalaji · SenthilBalaji P · P Senthil Balaji · Senthil Balaji P
                     </dd>
                   </div>
                   <div className="py-2.5">
-                    <dt className="text-xs text-[#64748B]">Corporate Designation</dt>
+                    <dt className="text-xs text-[#64748B]">Corporate Position</dt>
                     <dd className="font-semibold text-[#0F172A]">
-                      Founder &amp; Managing Director / CEO
+                      Founder &amp; Managing Director (CEO), Scavex Ventures India Pvt. Ltd.
                     </dd>
                   </div>
                   <div className="py-2.5">
-                    <dt className="text-xs text-[#64748B]">Engineering Education</dt>
+                    <dt className="text-xs text-[#64748B]">Engineering &amp; Alumni Record</dt>
                     <dd className="text-[#334155]">
-                      Mechanical Engg · Shipbuilding &amp; Naval Architecture (IIT Madras assoc.)
+                      B.E. Mechanical Engineering · Naval Architecture (IIT Madras coursework)
                     </dd>
                   </div>
                   <div className="py-2.5">
-                    <dt className="text-xs text-[#64748B]">Maritime Design Tenure</dt>
+                    <dt className="text-xs text-[#64748B]">Marine Design Tenure</dt>
                     <dd className="text-[#334155]">Vik-Sandvik Ship Design Consultant (Wärtsilä)</dd>
                   </div>
                   <div className="py-2.5">
-                    <dt className="text-xs text-[#64748B]">Research Vessel Supervision</dt>
+                    <dt className="text-xs text-[#64748B]">National Vessel Supervision</dt>
                     <dd className="text-[#334155]">
                       Owner&apos;s Rep · RV Sindhu Sadhana (IMO 9608855, CSIR–NIO Goa)
                     </dd>
                   </div>
                   <div className="py-2.5">
-                    <dt className="text-xs text-[#64748B]">Headquarters</dt>
-                    <dd className="text-[#334155]">Udumalpet, Tirupur District, Tamil Nadu</dd>
+                    <dt className="text-xs text-[#64748B]">Traditional Title</dt>
+                    <dd className="text-[#334155]">
+                      Principal Astrologer at josiyar.in (The Guru of Kaliyuga)
+                    </dd>
+                  </div>
+                  <div className="py-2.5">
+                    <dt className="text-xs text-[#64748B]">Corporate Headquarters</dt>
+                    <dd className="text-[#334155]">Udumalpet, Tiruppur District, Tamil Nadu</dd>
                   </div>
                 </dl>
               </div>
             </div>
 
-            {/* Narrative + Engineering Cards + Josiyar.in 19 Services */}
+            {/* Pillar 1: Maritime Engineering + Pillar 2: Vedic Scientific Astrology */}
             <div className="space-y-6 lg:col-span-8">
               <EditorialReveal>
                 <div className="coral-card p-7 sm:p-9">
-                  <span className="badge-pill">Maritime &amp; Mechanical Foundation</span>
-                  <h3 className="font-editorial mt-3 text-2xl font-bold text-[#0F172A]">
-                    From Naval Architecture to Institutional Entrepreneurship
-                  </h3>
+                  <span className="badge-pill">Maritime Engineering Career</span>
+                  <h2 className="font-editorial mt-3 text-2xl font-extrabold text-[#0F172A] sm:text-3xl">
+                    IIT Madras Naval Architecture, Vik-Sandvik (Wärtsilä) &amp; RV Sindhu Sadhana
+                  </h2>
                   <div className="mt-4 space-y-4 text-sm leading-[1.8] text-[#334155] sm:text-base">
                     <p className="editorial-dropcap">
-                      Following graduation in Mechanical Engineering and specialised Shipbuilding &amp;
-                      Naval Architecture training associated with IIT Madras, Senthilbalaji P.
-                      served as Design Engineer at <strong>Vik-Sandvik Ship Design Consultant</strong>{" "}
-                      (Wärtsilä) and as <strong>Owner&apos;s Representative</strong> for India&apos;s
-                      first indigenously built, full-ocean-depth oceanographic research vessel{" "}
-                      <em>RV Sindhu Sadhana</em> (IMO 9608855; 80m length, 4,154 GT, 10 scientific
-                      laboratories, dedicated July 2014).
+                      Long before launching diversified enterprises,{" "}
+                      <strong>P. SenthilBalaji</strong> built a rigorous engineering foundation as a
+                      Mechanical Engineering graduate with specialised Shipbuilding and Naval
+                      Architecture training associated with <strong>IIT Madras</strong>. Working as
+                      a Design Engineer with <strong>Vik-Sandvik Ship Design Consultant</strong>{" "}
+                      (part of <strong>Wärtsilä</strong>), he mastered hull structural analysis,
+                      hydrodynamic stability, classification standards (IRS &amp; DNV), and foreign
+                      marine OEM coordination.
                     </p>
                     <p>
-                      In 2017 he established <strong>CRM Business Solution &amp; Traders</strong>,
-                      delivering advisory coordination across Spirituality, Politics, Cinema, and
-                      Sports (Cricket), before incorporating{" "}
-                      <strong>{SCAVEX_SUMMARY.legalName}</strong> on December 16, 2020.
+                      He notably served as <strong>Owner&apos;s Representative</strong> for India&apos;s
+                      indigenous, full-ocean-depth multidisciplinary oceanographic research vessel{" "}
+                      <em>RV Sindhu Sadhana</em> (<strong>IMO 9608855</strong>) operated by the
+                      Government of India&apos;s{" "}
+                      <strong>CSIR–National Institute of Oceanography (NIO), Goa</strong>—spanning
+                      80 metres length, 4,154 GT, Dynamic Positioning, and ten scientific laboratories
+                      supporting Make in India marine engineering.
                     </p>
                   </div>
 
                   <div className="mt-6 grid gap-4 sm:grid-cols-3">
                     <div className="rounded-xl border border-[#E2E8F0] bg-[#F9FAFB] p-4">
                       <GraduationCap className="h-4 w-4 text-[#8A6D3B]" aria-hidden="true" />
-                      <p className="mt-2 text-xs font-bold text-[#0F172A]">Mechanical &amp; Naval</p>
-                      <p className="mt-0.5 text-[11px] text-[#64748B]">Analytical systems rigour</p>
+                      <h3 className="mt-2 text-xs font-bold text-[#0F172A]">IIT Madras</h3>
+                      <p className="mt-0.5 text-[11px] text-[#64748B]">
+                        Shipbuilding &amp; Naval Architecture
+                      </p>
+                    </div>
+                    <div className="rounded-xl border border-[#E2E8F0] bg-[#F9FAFB] p-4">
+                      <Compass className="h-4 w-4 text-[#8A6D3B]" aria-hidden="true" />
+                      <h3 className="mt-2 text-xs font-bold text-[#0F172A]">Vik-Sandvik / Wärtsilä</h3>
+                      <p className="mt-0.5 text-[11px] text-[#64748B]">
+                        Marine &amp; Hull Design Engineer
+                      </p>
                     </div>
                     <div className="rounded-xl border border-[#E2E8F0] bg-[#F9FAFB] p-4">
                       <Ship className="h-4 w-4 text-[#8A6D3B]" aria-hidden="true" />
-                      <p className="mt-2 text-xs font-bold text-[#0F172A]">RV Sindhu Sadhana</p>
-                      <p className="mt-0.5 text-[11px] text-[#64748B]">CSIR–NIO Goa (2014)</p>
-                    </div>
-                    <div className="rounded-xl border border-[#E2E8F0] bg-[#F9FAFB] p-4">
-                      <Sparkles className="h-4 w-4 text-[#8A6D3B]" aria-hidden="true" />
-                      <p className="mt-2 text-xs font-bold text-[#0F172A]">Josiyar.in Steward</p>
-                      <p className="mt-0.5 text-[11px] text-[#64748B]">Siddhar Boghar lineage</p>
+                      <h3 className="mt-2 text-xs font-bold text-[#0F172A]">RV Sindhu Sadhana</h3>
+                      <p className="mt-0.5 text-[11px] text-[#64748B]">
+                        IMO 9608855 · NIO Goa Owner&apos;s Rep
+                      </p>
                     </div>
                   </div>
                 </div>
               </EditorialReveal>
 
-              {/* Traditional Practice & Josiyar.in */}
+              {/* Pillar 3: Vedic Scientific Astrology (josiyar.in) */}
               <EditorialReveal delay={0.06}>
                 <div className="coral-card p-7 sm:p-9">
                   <div className="flex flex-wrap items-center justify-between gap-4">
                     <div>
-                      <span className="badge-pill">Vedic Astrology &amp; Cultural Guidance</span>
-                      <h3 className="font-editorial mt-2.5 text-2xl font-bold text-[#0F172A]">
-                        Josiyar.in Ecosystem · 19 Specialised Consultations
-                      </h3>
+                      <span className="badge-pill">Vedic Scientific Astrology</span>
+                      <h2 className="font-editorial mt-2.5 text-2xl font-extrabold text-[#0F172A]">
+                        Josiyar.in — The Guru of Kaliyuga (Siddhar Boghar Lineage)
+                      </h2>
                     </div>
                     <a
                       href={SITE_CONFIG.officialExternalLinks.josiyar}
@@ -321,14 +402,29 @@ export default function HomePage() {
                       rel="noopener noreferrer"
                       className="btn-light-secondary !min-h-[38px] !text-xs"
                     >
-                      <span>Visit Josiyar.in</span>
+                      <span>Visit Josiyar.in Official Site</span>
                       <ArrowUpRight className="h-3.5 w-3.5 text-[#8A6D3B]" aria-hidden="true" />
                     </a>
                   </div>
-                  <p className="mt-3 text-sm leading-relaxed text-[#475569]">
-                    Practising in the classical lineage of Siddhar Boghar (styled{" "}
-                    <em>Senthilbalaji.P</em> on Josiyar.in), providing structured horoscope reading,
-                    numerology, prashanam, and Vasthu counsel across 19 domains:
+                  <p className="mt-4 text-sm leading-relaxed text-[#475569]">
+                    As Principal Vedic Scientific Astrologer (styled <em>Senthilbalaji.P</em>) on{" "}
+                    <a
+                      href={SITE_CONFIG.officialExternalLinks.josiyarAbout}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-bold text-[#0F172A] underline decoration-[#B89860]"
+                    >
+                      josiyar.in/about
+                    </a>
+                    , <strong>SenthilBalaji P</strong> integrates logical analytical structure with
+                    the classical Tamil <strong>Siddhar Boghar</strong> lineage (honouring Palani
+                    Murugan Navapashana wisdom) and <strong>Sukrachariyar</strong> Sanjeevi Mantra
+                    insights harmonising Venus (Sukra) and Rahu influences. His private
+                    consultations serve corporate leaders, families, and the global NRI Tamil
+                    diaspora across <strong>Vedic Numerology</strong>,{" "}
+                    <strong>Prasanna Astrology</strong>, non-demolition{" "}
+                    <strong>Vasthu Shastra</strong>, <strong>Gemology</strong>, Jathagam, and
+                    Muhurtham timing:
                   </p>
                   <div className="mt-4 flex flex-wrap gap-2">
                     {JOSIYAR_SERVICES.map((svc) => (
@@ -346,7 +442,6 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Concise Executive Chapters 01–04 Highlight */}
           <div className="mt-10 grid gap-5 md:grid-cols-2">
             {EXECUTIVE_BIOGRAPHY_CHAPTERS.slice(0, 4).map((ch) => (
               <div key={ch.id} className="coral-card p-6 sm:p-7">
@@ -371,8 +466,8 @@ export default function HomePage() {
         <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
           <ExecutiveSectionHeader
             index="02 · Chronology"
-            title="Verified Career Milestones"
-            subtitle="Filter confirmed milestones across engineering training, maritime supervision, Vedic practice, and corporate formation."
+            title="Career Progression &amp; Verified Milestones"
+            subtitle="Filter documented milestones from IIT Madras Naval Architecture coursework and RV Sindhu Sadhana to CRM Business Solution (2017) and Scavex Ventures (2020)."
           />
           <div className="mt-8">
             <InteractiveMilestoneTimeline />
@@ -381,24 +476,23 @@ export default function HomePage() {
       </section>
 
       {/* =========================================================
-          04 · SCAVEX VENTURES INSTITUTIONAL OVERVIEW & 26 DIVISIONS
+          04 · SCAVEX VENTURES — 26 DIVISIONS & 11 GOVERNANCE PILLARS
           ========================================================= */}
       <section id="scavex" className="py-16 lg:py-22">
         <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
           <ExecutiveSectionHeader
-            index="03 · Enterprise"
+            index="03 · Scavex Ventures (26 Divisions)"
             title={SCAVEX_SUMMARY.legalName}
-            subtitle="Official corporate overview, statutory ownership clarification, associated initiatives, and searchable 26 commercial divisions."
+            subtitle="Incorporated December 16, 2020 under ROC Coimbatore (CIN: U24290TZ2020PTC035201) — following CRM Business Solution & Traders (2017) across Politics, Cinema, Cricket, and Business."
           />
 
-          {/* Corporate Identity & Mission/Vision Spread */}
           <div className="mt-10 grid gap-8 lg:grid-cols-12">
             <div className="lg:col-span-5">
               <div className="coral-card p-7">
                 <div className="flex items-center gap-4 border-b border-[#F1F5F9] pb-5">
                   <Image
                     src="/images/scavex-emblem.jpg"
-                    alt="Scavex official emblem"
+                    alt="Scavex Ventures India Private Limited corporate emblem — founded by P. SenthilBalaji"
                     width={64}
                     height={64}
                     className="h-14 w-14 rounded-xl border border-[#E2E8F0] object-cover"
@@ -406,7 +500,7 @@ export default function HomePage() {
                   <div>
                     <span className="inline-flex items-center gap-1 font-mono-tabular text-[0.62rem] font-bold uppercase tracking-wider text-[#15803D]">
                       <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
-                      ROC Coimbatore Registry
+                      ROC Coimbatore · Non-Government Pvt Ltd
                     </span>
                     <p className="font-editorial text-xl font-bold text-[#0F172A]">
                       Scavex Ventures
@@ -425,28 +519,36 @@ export default function HomePage() {
                     <dd className="font-medium text-[#0F172A]">{SCAVEX_SUMMARY.incorporatedOn}</dd>
                   </div>
                   <div className="flex justify-between gap-2 border-b border-[#F1F5F9] pb-2">
-                    <dt className="text-[#64748B]">Directors on Record</dt>
+                    <dt className="text-[#64748B]">Board of Directors</dt>
                     <dd className="text-right text-xs font-medium text-[#0F172A]">
                       P. SenthilBalaji (Founder &amp; MD) · Varadaraj Sinduja (MD, DIN 08997670)
                     </dd>
                   </div>
                   <div className="flex justify-between gap-2">
-                    <dt className="text-[#64748B]">Ownership Note</dt>
-                    <dd className="text-right text-xs text-[#475569]">
-                      Equity held per statutory MCA filings; verified executive roles are Founder,
-                      MD &amp; CEO.
+                    <dt className="text-[#64748B]">Preceding Firm</dt>
+                    <dd className="text-right text-xs font-medium text-[#475569]">
+                      CRM Business Solution &amp; Traders (Est. 2017)
                     </dd>
                   </div>
                 </dl>
-                <div className="mt-6">
+                <div className="mt-6 flex flex-col gap-2.5">
                   <a
-                    href={SITE_CONFIG.officialExternalLinks.scavexHome}
+                    href={SITE_CONFIG.officialExternalLinks.scavexFounder}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="btn-light-primary !w-full !text-xs"
                   >
-                    <span>Visit Official Scavex.in</span>
+                    <span>P. SenthilBalaji Profile on Scavex.in</span>
                     <ArrowUpRight className="h-3.5 w-3.5 text-[#D4BA8B]" aria-hidden="true" />
+                  </a>
+                  <a
+                    href={SITE_CONFIG.officialExternalLinks.scavexHome}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-light-secondary !w-full !text-xs"
+                  >
+                    <span>Scavex Ventures Corporate Homepage</span>
+                    <ArrowUpRight className="h-3.5 w-3.5 text-[#8A6D3B]" aria-hidden="true" />
                   </a>
                 </div>
               </div>
@@ -456,12 +558,15 @@ export default function HomePage() {
               <div className="rounded-3xl border border-[#E7DEC8] bg-gradient-to-br from-[#FAF7F2] via-white to-[#F3F4F6] p-8 shadow-sm">
                 <div className="flex items-center gap-3">
                   <MeridianEmblem className="h-10 w-10 shrink-0" />
-                  <span className="badge-pill">Stated Mission &amp; Vision</span>
+                  <span className="badge-pill">From Astrology to Artificial Intelligence</span>
                 </div>
-                <p className="font-editorial mt-4 text-xl leading-snug font-bold text-[#0F172A]">
+                <h3 className="font-editorial mt-3 text-xl font-bold text-[#0F172A]">
+                  Versatile Multi-Vision Mission &amp; Enterprise Strategy
+                </h3>
+                <p className="mt-2.5 text-base leading-relaxed text-[#334155]">
                   &ldquo;{SCAVEX_SUMMARY.mission}&rdquo;
                 </p>
-                <p className="mt-4 text-sm leading-relaxed text-[#475569]">
+                <p className="mt-3 text-sm leading-relaxed text-[#475569]">
                   <strong>Vision:</strong> {SCAVEX_SUMMARY.vision}
                 </p>
               </div>
@@ -498,7 +603,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* 3-Tier Architecture + 11 MOA Pillars Snapshot */}
+          {/* 3-Tier Architecture + 11 MOA Pillars */}
           <div className="mt-12 grid gap-8 lg:grid-cols-12">
             <div className="lg:col-span-6">
               <OrgArchitectureDiagram />
@@ -510,8 +615,8 @@ export default function HomePage() {
                 {SCAVEX_SUMMARY.governanceTopicsCount} Topics)
               </h3>
               <p className="mt-2 text-sm text-[#475569]">
-                Documented Memorandum of Association capabilities separated cleanly from commercial
-                service divisions:
+                Documented Memorandum of Association capabilities separating statutory treasury, IP,
+                international alliances, and employee welfare from commercial divisions:
               </p>
               <div className="mt-4 grid gap-2.5 sm:grid-cols-2">
                 {SCAVEX_GOVERNANCE_PILLARS.map((g) => (
@@ -532,10 +637,12 @@ export default function HomePage() {
           {/* Interactive 26 Commercial Divisions Explorer */}
           <div className="mt-14">
             <h3 className="font-editorial text-2xl font-extrabold text-[#0F172A]">
-              Explore All 26 Scavex Commercial Divisions ({SCAVEX_SUMMARY.servicesCount} Services)
+              All 26 Commercial Business Divisions ({SCAVEX_SUMMARY.servicesCount} Services)
             </h3>
             <p className="mt-1.5 mb-6 text-sm text-[#475569]">
-              Filter by industry cluster or keyword to inspect official service capabilities.
+              Filter Scavex Ventures divisions spanning Maritime &amp; Shipbuilding, Corporate
+              Management, Political &amp; Govt Liaison, Film &amp; Entertainment, Sports, Agri-Tech,
+              and Josiyar.in.
             </p>
             <InteractiveDivisionsDirectory />
           </div>
@@ -543,14 +650,14 @@ export default function HomePage() {
       </section>
 
       {/* =========================================================
-          05 · LEADERSHIP PHILOSOPHY & PROFESSIONAL PRINCIPLES
+          05 · LEADERSHIP PHILOSOPHY & OPERATING PRINCIPLES
           ========================================================= */}
       <section id="leadership" className="border-y border-[#E2E8F0] bg-white py-16 lg:py-22">
         <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
           <ExecutiveSectionHeader
             index="04 · Leadership"
             title="Leadership Philosophy &amp; Operating Principles"
-            subtitle="Interactive executive perspectives paired with seven core institutional principles."
+            subtitle="How naval architectural verification and disciplined Vedic advisory guide P. SenthilBalaji's executive stewardship."
           />
 
           <div className="mt-10">
@@ -559,10 +666,10 @@ export default function HomePage() {
 
           <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {[
-              { n: "01", t: "Integrity in Public Claims", d: "Only verified facts, registered filings, and real milestones are published." },
+              { n: "01", t: "Integrity in Public Identity", d: "Factual clarity distinguishing P. SenthilBalaji from unrelated public figures." },
               { n: "02", t: "Statutory Accountability", d: "Clean separation across commercial units, MOA treasury, and social welfare." },
               { n: "03", t: "Engineering Verification", d: "Applying naval classification discipline to commercial execution." },
-              { n: "04", t: "Long-Horizon Stewardship", d: "Durable multi-year institutional strength over short-term hype." },
+              { n: "04", t: "Ethical Counsel", d: "Confidential business, family, and Vasthu guidance built on long-term trust." },
             ].map((item) => (
               <div key={item.n} className="rounded-2xl border border-[#E2E8F0] bg-[#F9FAFB] p-5">
                 <span className="font-mono-tabular text-xs font-bold text-[#8A6D3B]">{item.n}</span>
@@ -581,8 +688,8 @@ export default function HomePage() {
         <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
           <ExecutiveSectionHeader
             index="05 · Gallery"
-            title="Executive Photo Gallery &amp; Visual Identity"
-            subtitle="Filter official portraits of Senthilbalaji P., Scavex Ventures institutional emblems, Josiyar.in identity, and domain heritage imagery."
+            title="P. SenthilBalaji Photo Gallery &amp; Corporate Identity"
+            subtitle="Verified executive portraits, Scavex Ventures institutional emblems, Josiyar.in branding, and maritime/heritage visuals."
           />
           <div className="mt-10">
             <ExecutiveGalleryShowcase />
@@ -591,14 +698,54 @@ export default function HomePage() {
       </section>
 
       {/* =========================================================
-          07 · MEDIA BIO KIT & EXECUTIVE CONTACT DESK
+          07 · VISIBLE FAQ SECTION (ALIGNED WITH FAQPAGE JSON-LD)
+          ========================================================= */}
+      <section id="faq" className="border-t border-[#E2E8F0] bg-[#F9FAFB] py-16 lg:py-20">
+        <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
+          <ExecutiveSectionHeader
+            index="06 · Entity Disambiguation FAQ"
+            title="Frequently Asked Questions About P. SenthilBalaji"
+            subtitle="Clear answers for searchers looking up P. SenthilBalaji, SenthilBalaji P, P Senthil Balaji, Senthil Balaji P, Scavex Ventures, or josiyar.in."
+          />
+
+          <div className="mt-8 space-y-4">
+            {ENTITY_FAQ_ITEMS.map((faq, idx) => (
+              <details
+                key={faq.question}
+                open={idx < 2}
+                className="coral-card group p-6 sm:p-7"
+              >
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-editorial text-lg font-bold text-[#0F172A] sm:text-xl">
+                  <span className="flex items-center gap-3">
+                    <HelpCircle
+                      className="h-5 w-5 shrink-0 text-[#8A6D3B]"
+                      aria-hidden="true"
+                    />
+                    <span>{faq.question}</span>
+                  </span>
+                  <ChevronDown
+                    className="h-5 w-5 shrink-0 text-[#64748B] transition-transform duration-200 group-open:rotate-180"
+                    aria-hidden="true"
+                  />
+                </summary>
+                <p className="mt-4 border-t border-[#F1F5F9] pt-4 text-sm leading-relaxed text-[#475569] sm:text-base">
+                  {faq.answer}
+                </p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* =========================================================
+          08 · MEDIA BIO KIT & EXECUTIVE CONTACT DESK
           ========================================================= */}
       <section id="contact" className="border-t border-[#E2E8F0] bg-white py-16 lg:py-22">
         <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
           <ExecutiveSectionHeader
-            index="06 · Media & Contact"
+            index="07 · Media & Contact"
             title="Press Biographies &amp; Official Contact Desk"
-            subtitle="Copy fact-checked executive bios for press/publications or compose correspondence directly to Scavex Ventures."
+            subtitle="Copy fact-checked biographies for P. SenthilBalaji or reach Scavex Ventures India Private Limited directly in Udumalpet, Tamil Nadu."
           />
 
           <div className="mt-10">
@@ -625,7 +772,7 @@ export default function HomePage() {
                   <li className="flex items-start gap-3">
                     <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#8A6D3B]" aria-hidden="true" />
                     <div>
-                      <p className="font-bold text-[#0F172A]">Executive Office Line</p>
+                      <p className="font-bold text-[#0F172A]">Direct Phone &amp; WhatsApp Desk</p>
                       <a
                         href={SITE_CONFIG.verifiedContact.phoneHref}
                         className="mt-0.5 inline-block text-sm font-semibold text-[#0F172A] hover:text-[#8A6D3B] hover:underline"
@@ -637,7 +784,7 @@ export default function HomePage() {
                   <li className="flex items-start gap-3">
                     <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#8A6D3B]" aria-hidden="true" />
                     <div>
-                      <p className="font-bold text-[#0F172A]">Verified Email</p>
+                      <p className="font-bold text-[#0F172A]">Verified Corporate Emails</p>
                       <p className="mt-0.5 text-sm">
                         <a
                           href={`mailto:${SITE_CONFIG.verifiedContact.primaryEmail}`}
@@ -668,8 +815,26 @@ export default function HomePage() {
               </div>
 
               <div className="rounded-2xl border border-[#E7DEC8] bg-[#FAF7F2] p-5 text-xs leading-relaxed text-[#475569]">
-                Note: For standalone deep-dive briefs or printed citations, use any direct section link
-                in the footer below. All navigation across this site is housed cleanly in the footer.
+                Verified Reference Portal: Access standalone thematic dossiers via the footer
+                directory below, or visit{" "}
+                <a
+                  href={SITE_CONFIG.officialExternalLinks.scavexFounder}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-bold text-[#0F172A] underline"
+                >
+                  scavex.in/founder
+                </a>{" "}
+                and{" "}
+                <a
+                  href={SITE_CONFIG.officialExternalLinks.josiyar}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-bold text-[#0F172A] underline"
+                >
+                  josiyar.in
+                </a>
+                .
               </div>
             </div>
 

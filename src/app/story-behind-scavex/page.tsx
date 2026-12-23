@@ -75,8 +75,8 @@ export default function StoryBehindScavexPage() {
               <div className="coral-card overflow-hidden p-3">
                 <div className="relative aspect-[16/9] overflow-hidden bg-[#F3F4F6]">
                   <Image
-                    src="/images/maritime-domain.jpg"
-                    alt="Deep-ocean oceanographic research vessel domain linked to Senthilbalaji P.'s Owner's Representative tenure on RV Sindhu Sadhana"
+                    src="/images/p-senthilbalaji-rv-sindhu-sadhana-maritime-engineering.jpg"
+                    alt="P. SenthilBalaji marine engineering and RV Sindhu Sadhana IMO 9608855 naval architecture tenure"
                     fill
                     sizes="(max-width: 1024px) 100vw, 48vw"
                     className="object-cover"
@@ -99,8 +99,8 @@ export default function StoryBehindScavexPage() {
               <div className="coral-card overflow-hidden p-3">
                 <div className="relative aspect-[5/4] overflow-hidden bg-[#F3F4F6]">
                   <Image
-                    src="/images/vedic-heritage.jpg"
-                    alt="White lotus emblem representing disciplined Indian Vedic advisory and ethical stewardship"
+                    src="/images/p-senthilbalaji-vedic-astrology-josiyar-heritage.jpg"
+                    alt="Classical Siddhar Boghar Vedic astrology, Numerology and Vasthu guidance by P. SenthilBalaji at josiyar.in"
                     fill
                     sizes="(max-width: 1024px) 100vw, 40vw"
                     className="object-cover"

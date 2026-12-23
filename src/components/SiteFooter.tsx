@@ -12,6 +12,7 @@ const SINGLE_PAGE_SECTIONS = [
   { label: "Scavex Ventures", href: "/#scavex" },
   { label: "Leadership & Principles", href: "/#leadership" },
   { label: "Photo Gallery", href: "/#gallery" },
+  { label: "FAQ", href: "/#faq" },
   { label: "Media & Contact", href: "/#contact" },
 ];
 

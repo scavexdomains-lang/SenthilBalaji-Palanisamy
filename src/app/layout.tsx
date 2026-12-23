@@ -8,6 +8,7 @@ import {
 } from "next/font/google";
 import "./globals.css";
 import { SITE_CONFIG, SITE_URL } from "@/content/site-config";
+import { buildRootHeadSchema } from "@/lib/seo";
 import { SiteFooter } from "@/components/SiteFooter";
 import {
   ExecutiveMotionProvider,
@@ -53,11 +54,11 @@ const gaMeasurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${SITE_CONFIG.brandName} | Official Website`,
+    default: "P. SenthilBalaji (SenthilBalaji P) | Scavex & Josiyar.in",
     template: "%s",
   },
   description: SITE_CONFIG.supportingStatement,
-  applicationName: `${SITE_CONFIG.brandName} Official Executive Portfolio`,
+  applicationName: "P. SenthilBalaji (SenthilBalaji P) Official Executive Portfolio",
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
@@ -74,6 +75,8 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const rootHeadSchema = buildRootHeadSchema();
+
   return (
     <html
       lang="en-IN"
@@ -84,6 +87,10 @@ export default function RootLayout({
         <link
           rel="stylesheet"
           href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap"
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(rootHeadSchema) }}
         />
       </head>
       <body className="flex min-h-dvh flex-col bg-[#F9FAFB] text-[#0F172A]">

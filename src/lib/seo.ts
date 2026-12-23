@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { SITE_CONFIG, SITE_URL } from "@/content/site-config";
+import { ENTITY_FAQ_ITEMS, SITE_CONFIG, SITE_URL } from "@/content/site-config";
 import { getPageEntry } from "@/content/pages-registry";
 
 export function buildCanonicalUrl(slug: string): string {
@@ -39,16 +39,23 @@ export function buildPageMetadata(slug: string): Metadata {
     },
     openGraph: {
       type: page.isArticle ? "article" : "profile",
+      ...(page.isArticle
+        ? {}
+        : {
+            firstName: "SenthilBalaji",
+            lastName: "Palanisamy",
+            username: "senthilbalajip",
+          }),
       locale: "en_IN",
       url: canonicalUrl,
-      siteName: `${SITE_CONFIG.brandName} | Official Executive Portfolio`,
+      siteName: "P. SenthilBalaji (SenthilBalaji P) | Official Executive Portfolio",
       title: page.seoTitle,
       description: page.metaDescription,
       images: [
         {
           url: ogImageUrl,
-          width: 907,
-          height: 920,
+          width: 1080,
+          height: 1096,
           alt: SITE_CONFIG.portraitAlt,
         },
       ],
@@ -62,11 +69,164 @@ export function buildPageMetadata(slug: string): Metadata {
   };
 }
 
+/**
+ * Global Entity Disambiguation & FAQPage Schema injected into <head>.
+ * Clearly distinguishes P. SenthilBalaji (Founder & MD of Scavex Ventures,
+ * Naval Architect associated with IIT Madras, and Principal Astrologer at josiyar.in)
+ * from politician V. Senthil Balaji.
+ */
+export function buildRootHeadSchema() {
+  const personId = `${SITE_URL}/#person`;
+  const orgId = "https://www.scavex.in/#organization";
+  const websiteId = `${SITE_URL}/#website`;
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": personId,
+        name: "P. SenthilBalaji",
+        givenName: "SenthilBalaji",
+        familyName: "Palanisamy",
+        alternateName: SITE_CONFIG.alternateNames,
+        jobTitle:
+          "Founder & Managing Director (CEO) · Naval Architect · Principal Vedic Astrologer",
+        description: SITE_CONFIG.supportingStatement,
+        disambiguatingDescription: SITE_CONFIG.disambiguatingDescription,
+        url: `${SITE_URL}/`,
+        mainEntityOfPage: `${SITE_URL}/`,
+        image: {
+          "@type": "ImageObject",
+          url: `${SITE_URL}${SITE_CONFIG.portraitPath}`,
+          width: 1080,
+          height: 1096,
+          caption: SITE_CONFIG.portraitAlt,
+        },
+        worksFor: { "@id": orgId },
+        affiliation: [
+          { "@id": orgId },
+          {
+            "@type": "Organization",
+            name: "Josiyar.in — The Guru of Kaliyuga",
+            url: SITE_CONFIG.officialExternalLinks.josiyar,
+          },
+          {
+            "@type": "Organization",
+            name: "Scavex Uplift India Foundation",
+            url: SITE_CONFIG.officialExternalLinks.scavexInitiatives,
+          },
+        ],
+        alumniOf: {
+          "@type": "CollegeOrUniversity",
+          name: "Indian Institute of Technology Madras (IIT Madras)",
+          sameAs: "https://www.iitm.ac.in/",
+        },
+        hasOccupation: [
+          {
+            "@type": "Occupation",
+            name: "Founder & Managing Director (CEO)",
+            occupationLocation: {
+              "@type": "City",
+              name: "Udumalpet, Tamil Nadu",
+            },
+          },
+          {
+            "@type": "Occupation",
+            name: "Naval Architect & Mechanical Engineer",
+          },
+          {
+            "@type": "Occupation",
+            name: "Principal Vedic Scientific Astrologer (josiyar.in)",
+          },
+        ],
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: "1/272 B, Vijaya Nagar, Erippalayam",
+          addressLocality: SITE_CONFIG.verifiedContact.locality,
+          addressRegion: SITE_CONFIG.verifiedContact.region,
+          postalCode: SITE_CONFIG.verifiedContact.postalCode,
+          addressCountry: SITE_CONFIG.verifiedContact.country,
+        },
+        sameAs: [
+          SITE_CONFIG.officialExternalLinks.scavexFounder,
+          SITE_CONFIG.officialExternalLinks.scavexHome,
+          SITE_CONFIG.officialExternalLinks.josiyarAbout,
+          SITE_CONFIG.officialExternalLinks.josiyar,
+          SITE_CONFIG.officialExternalLinks.scavexInitiatives,
+          SITE_CONFIG.officialExternalLinks.github,
+        ],
+        knowsAbout: [
+          "Scavex Ventures India Private Limited",
+          "Mechanical Engineering",
+          "Shipbuilding and Naval Architecture",
+          "IIT Madras Naval Architecture",
+          "Vik-Sandvik Ship Design (Wärtsilä)",
+          "RV Sindhu Sadhana (IMO 9608855)",
+          "CSIR–National Institute of Oceanography (NIO Goa)",
+          "Vedic Scientific Astrology (josiyar.in)",
+          "Siddhar Boghar & Sukrachariyar Lineage",
+          "Vedic Numerology, Prasanna Astrology, Vasthu Shastra & Gemology",
+        ],
+      },
+      {
+        "@type": "Organization",
+        "@id": orgId,
+        name: SITE_CONFIG.verifiedContact.corporateName,
+        legalName: SITE_CONFIG.verifiedContact.corporateName,
+        alternateName: ["Scavex", "Scavex Ventures", "Scavex Ventures India Pvt Ltd"],
+        identifier: SITE_CONFIG.corporateRecord.cin,
+        url: SITE_CONFIG.officialExternalLinks.scavexHome,
+        logo: `${SITE_URL}${SITE_CONFIG.scavexLogoPath}`,
+        foundingDate: SITE_CONFIG.corporateRecord.incorporationDate,
+        founder: { "@id": personId },
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: "1/272 B, Vijaya Nagar, Erippalayam",
+          addressLocality: SITE_CONFIG.verifiedContact.locality,
+          addressRegion: SITE_CONFIG.verifiedContact.region,
+          postalCode: SITE_CONFIG.verifiedContact.postalCode,
+          addressCountry: SITE_CONFIG.verifiedContact.country,
+        },
+        contactPoint: [
+          {
+            "@type": "ContactPoint",
+            telephone: SITE_CONFIG.verifiedContact.phoneDisplay,
+            email: SITE_CONFIG.verifiedContact.primaryEmail,
+            contactType: "corporate enquiries",
+          },
+        ],
+      },
+      {
+        "@type": "WebSite",
+        "@id": websiteId,
+        url: `${SITE_URL}/`,
+        name: "P. SenthilBalaji (SenthilBalaji P) | Official Website",
+        description: SITE_CONFIG.supportingStatement,
+        publisher: { "@id": personId },
+        inLanguage: "en-IN",
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${SITE_URL}/#faq`,
+        mainEntity: ENTITY_FAQ_ITEMS.map((item) => ({
+          "@type": "Question",
+          name: item.question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: item.answer,
+          },
+        })),
+      },
+    ],
+  };
+}
+
 export function buildStructuredData(slug: string) {
   const page = getPageEntry(slug);
   const canonicalUrl = buildCanonicalUrl(slug);
   const personId = `${SITE_URL}/#person`;
-  const orgId = "https://scavex.in/#organization";
+  const orgId = "https://www.scavex.in/#organization";
   const websiteId = `${SITE_URL}/#website`;
 
   const breadcrumbItems =
@@ -79,66 +239,6 @@ export function buildStructuredData(slug: string) {
         ];
 
   const graph: Record<string, unknown>[] = [
-    {
-      "@type": "Person",
-      "@id": personId,
-      name: SITE_CONFIG.brandName,
-      alternateName: [SITE_CONFIG.alternateOfficialName, SITE_CONFIG.expandedName],
-      jobTitle: "Founder & Chief Executive Officer (Managing Director)",
-      description: SITE_CONFIG.supportingStatement,
-      url: `${SITE_URL}/`,
-      image: `${SITE_URL}${SITE_CONFIG.portraitPath}`,
-      sameAs: [
-        SITE_CONFIG.officialExternalLinks.scavexHome,
-        SITE_CONFIG.officialExternalLinks.scavexFounder,
-        SITE_CONFIG.officialExternalLinks.josiyar,
-      ],
-      worksFor: { "@id": orgId },
-      affiliation: { "@id": orgId },
-      knowsAbout: [
-        "Corporate Leadership",
-        "Naval Architecture and Shipbuilding",
-        "Mechanical Engineering",
-        "Vedic Astrology",
-        "Enterprise Development",
-      ],
-    },
-    {
-      "@type": "Organization",
-      "@id": orgId,
-      name: SITE_CONFIG.verifiedContact.corporateName,
-      alternateName: "Scavex",
-      identifier: SITE_CONFIG.corporateRecord.cin,
-      url: SITE_CONFIG.officialExternalLinks.scavexHome,
-      logo: `${SITE_URL}${SITE_CONFIG.scavexLogoPath}`,
-      foundingDate: SITE_CONFIG.corporateRecord.incorporationDate,
-      founder: { "@id": personId },
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: "1/272 B, Vijaya Nagar, Erippalayam",
-        addressLocality: SITE_CONFIG.verifiedContact.locality,
-        addressRegion: SITE_CONFIG.verifiedContact.region,
-        postalCode: SITE_CONFIG.verifiedContact.postalCode,
-        addressCountry: SITE_CONFIG.verifiedContact.country,
-      },
-      contactPoint: [
-        {
-          "@type": "ContactPoint",
-          telephone: SITE_CONFIG.verifiedContact.phoneDisplay,
-          email: SITE_CONFIG.verifiedContact.primaryEmail,
-          contactType: "corporate enquiries",
-        },
-      ],
-    },
-    {
-      "@type": "WebSite",
-      "@id": websiteId,
-      url: `${SITE_URL}/`,
-      name: `${SITE_CONFIG.brandName} | Official Website`,
-      description: SITE_CONFIG.supportingStatement,
-      publisher: { "@id": personId },
-      inLanguage: "en-IN",
-    },
     {
       "@type": page.isProfilePage ? "ProfilePage" : "WebPage",
       "@id": `${canonicalUrl}#webpage`,

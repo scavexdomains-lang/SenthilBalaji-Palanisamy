@@ -61,8 +61,8 @@ export default function GalleryPage() {
                 <div className="coral-card overflow-hidden p-3.5">
                   <div className="relative aspect-[1080/1096] overflow-hidden rounded-xl bg-[#F3F4F6]">
                     <Image
-                      src="/images/senthilbalaji-josiyar-portrait.jpg"
-                      alt="High-resolution official portrait of Senthilbalaji P., Founder & CEO of Scavex Ventures India Private Limited"
+                      src="/images/p-senthilbalaji-founder-scavex-ventures-naval-architect.jpg"
+                      alt="P. SenthilBalaji (SenthilBalaji P) Founder of Scavex Ventures, Naval Architect, and Principal Astrologer at josiyar.in"
                       width={1080}
                       height={1096}
                       priority

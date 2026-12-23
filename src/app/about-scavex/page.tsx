@@ -144,8 +144,8 @@ export default function AboutScavexPage() {
               <div className="coral-card overflow-hidden p-3">
                 <div className="relative aspect-[3/2] overflow-hidden rounded-xl bg-[#F3F4F6]">
                   <Image
-                    src="/images/corporate-office.jpg"
-                    alt="Corporate office infrastructure of Scavex Ventures India Private Limited"
+                    src="/images/scavex-ventures-p-senthilbalaji-corporate-hq.jpg"
+                    alt="Scavex Ventures India Private Limited corporate headquarters led by P. SenthilBalaji in Udumalpet, Tamil Nadu"
                     fill
                     sizes="(max-width: 1024px) 100vw, 40vw"
                     className="object-cover"
