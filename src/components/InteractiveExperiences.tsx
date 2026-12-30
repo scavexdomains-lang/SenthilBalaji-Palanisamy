@@ -229,117 +229,27 @@ export function InteractiveMilestoneTimeline() {
 export interface GalleryPhotoItem {
   id: string;
   src: string;
-  category: "Founder Portrait" | "Corporate Identity" | "Domain Heritage";
-  title: string;
-  caption: string;
-  sourceLabel: string;
+  alt: string;
   width: number;
   height: number;
-  isPortrait?: boolean;
 }
 
 export const EXECUTIVE_GALLERY_ITEMS: GalleryPhotoItem[] = [
-  {
-    id: "portrait-highres",
-    src: "/images/p-senthilbalaji-founder-scavex-ventures-naval-architect.jpg",
-    category: "Founder Portrait",
-    title: "P. SenthilBalaji (SenthilBalaji P) — Official Executive Portrait",
-    caption:
-      "P. SenthilBalaji Founder of Scavex Ventures, Naval Architect (IIT Madras), and Principal Astrologer at josiyar.in",
-    sourceLabel: "Official Studio Release (1080×1096)",
-    width: 1080,
-    height: 1096,
-    isPortrait: true,
-  },
-  {
-    id: "portrait-scavex",
-    src: "/images/senthilbalaji-p-scavex-ceo-official-portrait.jpg",
-    category: "Founder Portrait",
-    title: "SenthilBalaji P (P Senthil Balaji) — Scavex Founder Portrait",
-    caption:
-      "SenthilBalaji P Managing Director and Founder of Scavex Ventures India Private Limited in Udumalpet",
-    sourceLabel: "Scavex Official Archive (907×920)",
-    width: 907,
-    height: 920,
-    isPortrait: true,
-  },
-  {
-    id: "scavex-emblem",
-    src: "/images/scavex-emblem.jpg",
-    category: "Corporate Identity",
-    title: "Scavex Ventures Corporate Emblem — P. SenthilBalaji",
-    caption:
-      "Scavex Ventures India Private Limited institutional emblem led by Founder & CEO P. SenthilBalaji",
-    sourceLabel: "Scavex Corporate Identity (920×920)",
-    width: 920,
-    height: 920,
-  },
-  {
-    id: "scavex-wordmark",
-    src: "/images/scavex-logo.png",
-    category: "Corporate Identity",
-    title: "Scavex Ventures India Pvt Ltd Official Wordmark",
-    caption:
-      "Scavex Ventures India Private Limited official brand mark (CIN U24290TZ2020PTC035201)",
-    sourceLabel: "Scavex Brand Registry (640×200)",
-    width: 640,
-    height: 200,
-  },
-  {
-    id: "josiyar-brand",
-    src: "/images/josiyar-logo.png",
-    category: "Corporate Identity",
-    title: "Josiyar.in — The Guru of Kaliyuga Ecosystem Identity",
-    caption:
-      "Josiyar.in digital Vedic Scientific Astrology logo led by Principal Astrologer Senthilbalaji.P",
-    sourceLabel: "Josiyar.in Official Identity (1703×667)",
-    width: 1703,
-    height: 667,
-  },
-  {
-    id: "corporate-hq",
-    src: "/images/scavex-ventures-p-senthilbalaji-corporate-hq.jpg",
-    category: "Corporate Identity",
-    title: "Scavex Ventures Corporate Administration — Udumalpet",
-    caption:
-      "Scavex Ventures multi-division corporate architecture guided by P. SenthilBalaji",
-    sourceLabel: "Corporate Visual Archive (920×612)",
-    width: 920,
-    height: 612,
-  },
-  {
-    id: "maritime-vessel",
-    src: "/images/p-senthilbalaji-rv-sindhu-sadhana-maritime-engineering.jpg",
-    category: "Domain Heritage",
-    title: "Naval Architecture — Vik-Sandvik & RV Sindhu Sadhana",
-    caption:
-      "P. SenthilBalaji marine engineering heritage: Vik-Sandvik (Wärtsilä) and CSIR–NIO RV Sindhu Sadhana (IMO 9608855)",
-    sourceLabel: "Domain Visual Reference (860×484)",
-    width: 860,
-    height: 484,
-  },
-  {
-    id: "executive-advisory",
-    src: "/images/senthilbalaji-p-executive-consulting-scavex.jpg",
-    category: "Domain Heritage",
-    title: "Executive Consulting & Corporate Structuring — Scavex",
-    caption:
-      "SenthilBalaji P strategic advisory across 26 commercial divisions and institutional planning",
-    sourceLabel: "Executive Visual Archive (860×574)",
-    width: 860,
-    height: 574,
-  },
-  {
-    id: "vedic-lotus",
-    src: "/images/p-senthilbalaji-vedic-astrology-josiyar-heritage.jpg",
-    category: "Domain Heritage",
-    title: "Siddhar Boghar Vedic Astrology & Vasthu Shastra",
-    caption:
-      "Classical Siddhar Boghar lineage Vedic Astrology, Numerology, Prasanna and Vasthu guidance by P. SenthilBalaji",
-    sourceLabel: "Traditional Visual Archive (860×688)",
-    width: 860,
-    height: 688,
-  },
+  { id: "g-01", src: "/images/gallery/p-senthilbalaji-gallery-01.jpg", alt: "P. SenthilBalaji (SenthilBalaji P) at literary and academic event", width: 1200, height: 799 },
+  { id: "g-02", src: "/images/gallery/p-senthilbalaji-gallery-02.jpg", alt: "P. SenthilBalaji at traditional temple gathering", width: 959, height: 1200 },
+  { id: "g-03", src: "/images/gallery/p-senthilbalaji-gallery-03.jpg", alt: "SenthilBalaji P attending formal conference", width: 960, height: 1200 },
+  { id: "g-04", src: "/images/gallery/p-senthilbalaji-gallery-04.jpg", alt: "P. SenthilBalaji with colleague at institutional meeting", width: 899, height: 1200 },
+  { id: "g-05", src: "/images/gallery/p-senthilbalaji-gallery-05.jpg", alt: "P. SenthilBalaji at public event in Tamil Nadu", width: 885, height: 1200 },
+  { id: "g-06", src: "/images/gallery/p-senthilbalaji-gallery-06.jpg", alt: "SenthilBalaji P during domestic flight travel", width: 1200, height: 900 },
+  { id: "g-07", src: "/images/gallery/p-senthilbalaji-gallery-07.jpg", alt: "P. SenthilBalaji in Vik-Sandvik marine engineering polo by the sea", width: 787, height: 1200 },
+  { id: "g-08", src: "/images/gallery/p-senthilbalaji-gallery-08.jpg", alt: "P. SenthilBalaji at cricket stadium", width: 1080, height: 1440 },
+  { id: "g-09", src: "/images/gallery/p-senthilbalaji-gallery-09.jpg", alt: "P. SenthilBalaji formal studio portrait", width: 1200, height: 800 },
+  { id: "g-10", src: "/images/gallery/p-senthilbalaji-gallery-10.jpg", alt: "P. SenthilBalaji at CAD ship design engineering workstation", width: 1200, height: 915 },
+  { id: "g-11", src: "/images/gallery/p-senthilbalaji-gallery-11.jpg", alt: "P. SenthilBalaji with industry colleagues", width: 1200, height: 675 },
+  { id: "g-12", src: "/images/gallery/p-senthilbalaji-gallery-12.jpg", alt: "SenthilBalaji P at evening event", width: 1080, height: 1440 },
+  { id: "g-13", src: "/images/gallery/p-senthilbalaji-gallery-13.jpg", alt: "P. SenthilBalaji with associate", width: 1200, height: 900 },
+  { id: "g-14", src: "/images/gallery/p-senthilbalaji-gallery-14.jpg", alt: "SenthilBalaji P with colleague", width: 1200, height: 900 },
+  { id: "g-15", src: "/images/gallery/p-senthilbalaji-gallery-15.jpg", alt: "P. SenthilBalaji at formal office meeting", width: 1080, height: 1440 },
 ];
 
 export function ExecutiveMediaGallery() {
@@ -347,21 +257,13 @@ export function ExecutiveMediaGallery() {
 }
 
 export function ExecutiveGalleryShowcase({ compact = false }: { compact?: boolean }) {
-  const [activeCategory, setActiveCategory] = useState<string>("All");
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
 
-  const categories = ["All", "Founder Portrait", "Corporate Identity", "Domain Heritage"];
+  const itemsToDisplay = compact ? EXECUTIVE_GALLERY_ITEMS.slice(0, 6) : EXECUTIVE_GALLERY_ITEMS;
 
-  const itemsToDisplay = useMemo(() => {
-    const base = compact ? EXECUTIVE_GALLERY_ITEMS.slice(0, 4) : EXECUTIVE_GALLERY_ITEMS;
-    if (activeCategory === "All") return base;
-    return base.filter((i) => i.category === activeCategory);
-  }, [activeCategory, compact]);
-
-  const openModal = (item: GalleryPhotoItem) => {
-    const idx = EXECUTIVE_GALLERY_ITEMS.findIndex((i) => i.id === item.id);
-    setSelectedIndex(idx >= 0 ? idx : 0);
+  const openModal = (idx: number) => {
+    setSelectedIndex(idx);
     dialogRef.current?.showModal();
   };
 
@@ -375,141 +277,89 @@ export function ExecutiveGalleryShowcase({ compact = false }: { compact?: boolea
 
   return (
     <div>
-      {!compact && (
-        <div
-          role="group"
-          aria-label="Filter gallery by category"
-          className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-[#E2E8F0] pb-5"
-        >
-          <div className="flex flex-wrap gap-2">
-            {categories.map((cat) => {
-              const active = activeCategory === cat;
-              return (
-                <button
-                  key={cat}
-                  type="button"
-                  aria-pressed={active}
-                  onClick={() => setActiveCategory(cat)}
-                  className={`min-h-[40px] rounded-full border px-4 py-1.5 text-xs font-bold transition-all ${
-                    active
-                      ? "border-[#0F172A] bg-[#0F172A] text-white shadow-sm"
-                      : "border-[#E2E8F0] bg-white text-[#475569] hover:border-[#B89860] hover:text-[#0F172A]"
-                  }`}
-                >
-                  {cat}
-                </button>
-              );
-            })}
-          </div>
-          <span className="font-mono-tabular text-xs font-semibold text-[#64748B]">
-            Showing {itemsToDisplay.length} of {EXECUTIVE_GALLERY_ITEMS.length} verified visuals
-          </span>
-        </div>
-      )}
-
-      <div className={`grid gap-6 ${compact ? "sm:grid-cols-2" : "sm:grid-cols-2 lg:grid-cols-3"}`}>
-        {itemsToDisplay.map((item) => (
-          <figure key={item.id} className="coral-card group overflow-hidden p-3">
-            <div
-              className={`relative overflow-hidden rounded-xl bg-[#F3F4F6] ${
-                item.isPortrait ? "aspect-[4/4.2]" : "aspect-[16/10]"
-              }`}
-            >
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {itemsToDisplay.map((item, idx) => (
+          <button
+            key={item.id}
+            type="button"
+            onClick={() => openModal(idx)}
+            aria-label={`View ${item.alt} in full screen`}
+            className="coral-card group block w-full cursor-pointer overflow-hidden p-2.5 text-left"
+          >
+            <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-[#F3F4F6]">
               <Image
                 src={item.src}
-                alt={item.caption}
+                alt={item.alt}
                 width={item.width}
                 height={item.height}
                 loading="lazy"
-                className={`h-full w-full transition-transform duration-500 group-hover:scale-[1.03] ${
-                  item.src.endsWith(".png") ? "object-contain p-6 bg-white" : "object-cover object-top"
-                }`}
+                className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
               />
-              <button
-                type="button"
-                onClick={() => openModal(item)}
-                aria-label={`Inspect ${item.title}`}
-                className="absolute right-3 bottom-3 flex h-10 w-10 items-center justify-center rounded-xl border border-[#E2E8F0] bg-white/95 text-[#0F172A] shadow-md transition-colors hover:bg-[#0F172A] hover:text-white"
+              <span
+                aria-hidden="true"
+                className="absolute right-2.5 bottom-2.5 flex h-9 w-9 items-center justify-center rounded-xl border border-[#E2E8F0] bg-white/90 text-[#0F172A] opacity-0 shadow-md transition-opacity group-hover:opacity-100"
               >
-                <Maximize2 className="h-4 w-4" aria-hidden="true" />
-              </button>
+                <Maximize2 className="h-4 w-4" />
+              </span>
             </div>
-            <figcaption className="mt-3.5 px-2 pb-1">
-              <div className="flex items-center justify-between gap-2">
-                <span className="badge-pill !px-2.5 !py-0.5 !text-[0.62rem]">
-                  {item.category}
-                </span>
-                <span className="font-mono-tabular text-[0.62rem] text-[#64748B]">
-                  {item.width}×{item.height}
-                </span>
-              </div>
-              <p className="font-editorial mt-2 text-lg font-bold text-[#0F172A]">
-                {item.title}
-              </p>
-              <p className="mt-1 text-xs leading-relaxed text-[#64748B]">{item.caption}</p>
-            </figcaption>
-          </figure>
+          </button>
         ))}
       </div>
 
-      {/* Interactive Lightbox Dialog with Prev/Next */}
+      {/* Full-Screen Lightbox (Mobile & Desktop) */}
       <dialog
         ref={dialogRef}
-        aria-label={selected?.title || "Image Preview"}
+        aria-label="Full screen photo viewer"
         onClick={(e) => {
           if (e.target === dialogRef.current) dialogRef.current.close();
         }}
-        className="mx-auto my-auto w-[min(900px,calc(100dvw-2rem))] rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-2xl backdrop:bg-[#0F172A]/65"
+        className="fixed inset-0 m-0 h-dvh w-dvw max-h-none max-w-none border-0 bg-[#0F172A]/95 p-0 text-white backdrop:bg-[#0F172A]/95"
       >
         {selected && (
-          <div>
-            <div className="mb-4 flex items-center justify-between gap-4 border-b border-[#F1F5F9] pb-3">
-              <div>
-                <span className="badge-pill !text-[0.62rem]">{selected.sourceLabel}</span>
-                <p className="font-editorial mt-1.5 text-lg font-bold text-[#0F172A]">
-                  {selected.title}
-                </p>
-              </div>
+          <div className="flex h-full w-full flex-col justify-between p-3 sm:p-6">
+            <div className="flex items-center justify-between">
+              <span className="font-mono-tabular text-xs font-semibold text-[#CBD5E1]">
+                {(selectedIndex ?? 0) + 1} / {EXECUTIVE_GALLERY_ITEMS.length}
+              </span>
               <button
                 type="button"
                 onClick={() => dialogRef.current?.close()}
-                aria-label="Close image preview"
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#E2E8F0] bg-[#F9FAFB] text-[#0F172A] hover:bg-[#0F172A] hover:text-white"
+                aria-label="Close full screen viewer"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white transition-colors hover:bg-white hover:text-[#0F172A]"
               >
-                <X className="h-4 w-4" aria-hidden="true" />
+                <X className="h-5 w-5" aria-hidden="true" />
               </button>
             </div>
-            <div className="relative flex items-center justify-center rounded-xl bg-[#F3F4F6] p-2">
+
+            <div className="relative flex min-h-0 flex-1 items-center justify-center py-3">
               <Image
                 src={selected.src}
-                alt={selected.caption}
+                alt={selected.alt}
                 width={selected.width}
                 height={selected.height}
-                className="max-h-[65dvh] w-full rounded-lg object-contain"
+                className="max-h-full max-w-full rounded-lg object-contain"
               />
             </div>
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
-              <p className="max-w-lg text-xs text-[#475569]">{selected.caption}</p>
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => stepImage(-1)}
-                  aria-label="Previous image"
-                  className="btn-light-secondary !min-h-[38px] !rounded-full !px-4 !py-1.5 !text-xs"
-                >
-                  <ArrowLeft className="h-3.5 w-3.5 text-[#8A6D3B]" aria-hidden="true" />
-                  <span>Prev</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => stepImage(1)}
-                  aria-label="Next image"
-                  className="btn-light-primary !min-h-[38px] !rounded-full !px-4 !py-1.5 !text-xs"
-                >
-                  <span>Next</span>
-                  <ArrowRight className="h-3.5 w-3.5 text-[#D4BA8B]" aria-hidden="true" />
-                </button>
-              </div>
+
+            <div className="flex items-center justify-center gap-4 pb-2">
+              <button
+                type="button"
+                onClick={() => stepImage(-1)}
+                aria-label="Previous image"
+                className="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-white/25 bg-white/10 px-5 py-2 text-xs font-bold text-white transition-colors hover:bg-white hover:text-[#0F172A]"
+              >
+                <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                <span>Prev</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => stepImage(1)}
+                aria-label="Next image"
+                className="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-white/25 bg-white/10 px-5 py-2 text-xs font-bold text-white transition-colors hover:bg-white hover:text-[#0F172A]"
+              >
+                <span>Next</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </button>
             </div>
           </div>
         )}
