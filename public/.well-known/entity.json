@@ -26,6 +26,42 @@
     "@type": "CollegeOrUniversity",
     "name": "Indian Institute of Technology Madras (IIT Madras)"
   },
+  "image": [
+    {
+      "@type": "ImageObject",
+      "url": "https://www.senthilbalajip.com/images/p-senthilbalaji-founder-scavex-ventures-naval-architect.jpg",
+      "width": 1080,
+      "height": 1096,
+      "caption": "P. SenthilBalaji (SenthilBalaji P) — Founder & MD of Scavex Ventures, Naval Architect (IIT Madras), and Principal Astrologer at josiyar.in"
+    },
+    {
+      "@type": "ImageObject",
+      "url": "https://www.senthilbalajip.com/images/senthilbalaji-p-scavex-ceo-official-portrait.jpg",
+      "width": 907,
+      "height": 920,
+      "caption": "SenthilBalaji P (P. SenthilBalaji) — Scavex Ventures Chief Executive Officer and Managing Director official portrait"
+    },
+    {
+      "@type": "ImageObject",
+      "url": "https://www.senthilbalajip.com/images/p-senthilbalaji-rv-sindhu-sadhana-maritime-engineering.jpg",
+      "width": 860,
+      "height": 484,
+      "caption": "P. SenthilBalaji marine engineering and RV Sindhu Sadhana (IMO 9608855) CSIR-NIO Goa naval architecture tenure"
+    },
+    {
+      "@type": "ImageObject",
+      "url": "https://www.senthilbalajip.com/images/p-senthilbalaji-vedic-astrology-josiyar-heritage.jpg",
+      "width": 860,
+      "height": 688,
+      "caption": "Classical Siddhar Boghar Vedic astrology, Numerology and Vasthu guidance by P. SenthilBalaji at josiyar.in"
+    }
+  ],
+  "mainEntityOfPage": "https://www.senthilbalajip.com/",
+  "subjectOf": [
+    "https://www.senthilbalajip.com/gallery",
+    "https://www.senthilbalajip.com/image-sitemap.xml",
+    "https://www.senthilbalajip.com/llms-images.txt"
+  ],
   "sameAs": [
     "https://www.scavex.in/founder",
     "https://www.scavex.in/",

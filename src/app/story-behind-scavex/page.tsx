@@ -12,6 +12,8 @@ import {
 import { ArchitecturalDivider } from "@/components/ArchitecturalGraphics";
 import { EditorialReveal, HeroStagger, RuleReveal } from "@/components/ExecutiveMotion";
 
+export const dynamic = "force-static";
+
 export const metadata = buildPageMetadata("/story-behind-scavex");
 
 export default function StoryBehindScavexPage() {
@@ -77,7 +79,9 @@ export default function StoryBehindScavexPage() {
                   <Image
                     src="/images/p-senthilbalaji-rv-sindhu-sadhana-maritime-engineering.jpg"
                     alt="P. SenthilBalaji marine engineering and RV Sindhu Sadhana IMO 9608855 naval architecture tenure"
+                    title="P. SenthilBalaji — RV Sindhu Sadhana (IMO 9608855) & Naval Architecture"
                     fill
+                    unoptimized
                     sizes="(max-width: 1024px) 100vw, 48vw"
                     className="object-cover"
                   />
@@ -101,7 +105,9 @@ export default function StoryBehindScavexPage() {
                   <Image
                     src="/images/p-senthilbalaji-vedic-astrology-josiyar-heritage.jpg"
                     alt="Classical Siddhar Boghar Vedic astrology, Numerology and Vasthu guidance by P. SenthilBalaji at josiyar.in"
+                    title="P. SenthilBalaji — Josiyar.in Vedic Scientific Astrology & Siddhar Boghar Lineage"
                     fill
+                    unoptimized
                     sizes="(max-width: 1024px) 100vw, 40vw"
                     className="object-cover"
                   />

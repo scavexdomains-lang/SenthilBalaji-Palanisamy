@@ -1,9 +1,11 @@
 import React from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronRight, Layers } from "lucide-react";
 import { SITE_CONFIG } from "@/content/site-config";
 import { getPageEntry, getRelatedPages, PAGES_REGISTRY } from "@/content/pages-registry";
+import { EntityImage } from "@/components/EntityImage";
+import { RelatedDossiers } from "@/components/RelatedDossiers";
+import { WikiInfobox } from "@/components/WikiInfobox";
 
 export function Breadcrumbs({ slug }: { slug: string }) {
   const page = getPageEntry(slug);
@@ -73,24 +75,24 @@ export function ExecutivePortrait({
   aspect?: "portrait" | "tall";
 }) {
   return (
-    <figure className="relative rounded-2xl border border-[#E2E8F0] bg-white p-3 shadow-[0_18px_46px_-14px_rgba(15,23,42,0.12)]">
-      <div
-        className={`relative w-full overflow-hidden rounded-xl bg-[#F3F4F6] ${
+    <div className="relative rounded-2xl border border-[#E2E8F0] bg-white p-3 shadow-[0_18px_46px_-14px_rgba(15,23,42,0.12)]">
+      <EntityImage
+        src={SITE_CONFIG.portraitPath}
+        alt={SITE_CONFIG.portraitAlt}
+        title={SITE_CONFIG.portraitAlt}
+        caption={SITE_CONFIG.disambiguatingDescription}
+        width={1080}
+        height={1096}
+        representativeOfPage
+        priority={priority}
+        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 42vw, 460px"
+        wrapperClassName={`relative w-full overflow-hidden rounded-xl bg-[#F3F4F6] ${
           aspect === "tall" ? "aspect-[4/4.35]" : "aspect-[1080/1096]"
         }`}
-      >
-        <Image
-          src={SITE_CONFIG.portraitPath}
-          alt={SITE_CONFIG.portraitAlt}
-          width={1080}
-          height={1096}
-          priority={priority}
-          fetchPriority={priority ? "high" : undefined}
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 42vw, 460px"
-          className="h-full w-full object-cover object-top transition-transform duration-700 hover:scale-[1.02]"
-        />
-      </div>
-      <figcaption className="mt-3 flex items-center justify-between gap-3 px-1.5 pt-1 pb-0.5">
+        className="h-full w-full object-cover object-top transition-transform duration-700 hover:scale-[1.02]"
+        captionClassName="sr-only"
+      />
+      <div className="mt-3 flex items-center justify-between gap-3 px-1.5 pt-1 pb-0.5">
         <div>
           <p className="font-editorial text-lg font-bold text-[#0F172A]">
             {SITE_CONFIG.brandName}
@@ -103,8 +105,8 @@ export function ExecutivePortrait({
           <span className="h-1.5 w-1.5 rounded-full bg-[#15803D]" aria-hidden="true" />
           Verified
         </span>
-      </figcaption>
-    </figure>
+      </div>
+    </div>
   );
 }
 
@@ -128,7 +130,9 @@ export function PageTailCrossLinks({ slug }: { slug: string }) {
       className="mt-12 border-t border-[#E2E8F0] bg-white py-12"
     >
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#F1F5F9] pb-5">
+        <WikiInfobox />
+
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-b border-[#F1F5F9] pb-5">
           <div>
             <span className="font-mono-tabular text-[0.68rem] font-bold uppercase tracking-wider text-[#8A6D3B]">
               Related Sections
@@ -172,6 +176,8 @@ export function PageTailCrossLinks({ slug }: { slug: string }) {
             </Link>
           )}
         </div>
+
+        <RelatedDossiers currentSlug={slug} />
       </div>
     </section>
   );

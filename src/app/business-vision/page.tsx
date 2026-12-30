@@ -11,6 +11,8 @@ import {
 import { SystemsSchematicGraphic } from "@/components/ArchitecturalGraphics";
 import { EditorialReveal, HeroStagger, RuleReveal } from "@/components/ExecutiveMotion";
 
+export const dynamic = "force-static";
+
 export const metadata = buildPageMetadata("/business-vision");
 
 export default function BusinessVisionPage() {

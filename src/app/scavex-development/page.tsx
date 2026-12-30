@@ -11,6 +11,8 @@ import {
 import { OrgArchitectureDiagram } from "@/components/ArchitecturalGraphics";
 import { EditorialReveal, HeroStagger, RuleReveal } from "@/components/ExecutiveMotion";
 
+export const dynamic = "force-static";
+
 export const metadata = buildPageMetadata("/scavex-development");
 
 export default function ScavexDevelopmentPage() {

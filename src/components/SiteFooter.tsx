@@ -30,9 +30,11 @@ export function SiteFooter() {
             <div className="inline-flex items-center gap-2.5">
               <Image
                 src="/images/scavex-icon.png"
-                alt="Scavex Icon"
+                alt="Scavex Ventures India Private Limited icon — founded by P. SenthilBalaji"
+                title="Scavex Ventures Icon — P. SenthilBalaji"
                 width={28}
                 height={28}
+                unoptimized
                 className="h-7 w-7 rounded-md bg-white p-0.5 object-contain shadow-xs"
               />
               <span className="badge-pill">Official Executive Portfolio</span>

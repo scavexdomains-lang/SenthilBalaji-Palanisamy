@@ -12,6 +12,8 @@ import {
 } from "@/components/EditorialPrimitives";
 import { HeroStagger, RuleReveal } from "@/components/ExecutiveMotion";
 
+export const dynamic = "force-static";
+
 export const metadata = buildPageMetadata("/scavex-company-association");
 
 const ENTITY_RELATIONS = [
@@ -78,8 +80,10 @@ export default function ScavexCompanyAssociationPage() {
                 <Image
                   src={SITE_CONFIG.scavexLogoPath}
                   alt={SITE_CONFIG.scavexLogoAlt}
+                  title={SITE_CONFIG.scavexLogoAlt}
                   width={56}
                   height={56}
+                  unoptimized
                   className="h-14 w-14 shrink-0 object-contain"
                 />
                 <div>

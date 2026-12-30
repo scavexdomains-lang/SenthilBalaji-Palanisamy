@@ -48,6 +48,10 @@ import {
   InteractiveMilestoneTimeline,
   PressBioCopyKit,
 } from "@/components/InteractiveExperiences";
+import { RelatedDossiers } from "@/components/RelatedDossiers";
+import { WikiInfobox } from "@/components/WikiInfobox";
+
+export const dynamic = "force-static";
 
 export const metadata = buildPageMetadata("/");
 
@@ -73,8 +77,10 @@ export default function HomePage() {
                 <Image
                   src="/images/scavex-icon.png"
                   alt="P. SenthilBalaji Scavex Ventures official corporate mark"
+                  title="P. SenthilBalaji Scavex Ventures official corporate mark"
                   width={34}
                   height={34}
+                  unoptimized
                   priority
                   className="h-8 w-8 rounded-lg border border-[#E2E8F0] bg-white p-0.5 object-contain shadow-xs"
                 />
@@ -493,8 +499,10 @@ export default function HomePage() {
                   <Image
                     src="/images/scavex-emblem.jpg"
                     alt="Scavex Ventures India Private Limited corporate emblem — founded by P. SenthilBalaji"
+                    title="Scavex Ventures India Private Limited corporate emblem — founded by P. SenthilBalaji"
                     width={64}
                     height={64}
+                    unoptimized
                     className="h-14 w-14 rounded-xl border border-[#E2E8F0] object-cover"
                   />
                   <div>
@@ -692,7 +700,7 @@ export default function HomePage() {
             subtitle="Verified executive portraits, Scavex Ventures institutional emblems, Josiyar.in branding, and maritime/heritage visuals."
           />
           <div className="mt-10">
-            <ExecutiveGalleryShowcase />
+            <ExecutiveGalleryShowcase compact />
           </div>
         </div>
       </section>
@@ -841,6 +849,11 @@ export default function HomePage() {
             <div className="lg:col-span-7">
               <ExecutiveContactForm />
             </div>
+          </div>
+
+          <div className="mt-14">
+            <WikiInfobox />
+            <RelatedDossiers currentSlug="/" />
           </div>
         </div>
       </section>

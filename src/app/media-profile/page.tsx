@@ -13,6 +13,8 @@ import {
   SocialShareAndPrintBar,
 } from "@/components/InteractiveExperiences";
 
+export const dynamic = "force-static";
+
 export const metadata = buildPageMetadata("/media-profile");
 
 export default function MediaProfilePage() {

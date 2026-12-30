@@ -12,6 +12,8 @@ import {
 import { EditorialReveal, HeroStagger, RuleReveal } from "@/components/ExecutiveMotion";
 import { InteractiveMilestoneTimeline } from "@/components/InteractiveExperiences";
 
+export const dynamic = "force-static";
+
 export const metadata = buildPageMetadata("/scavex-founder");
 
 export default function ScavexFounderPage() {

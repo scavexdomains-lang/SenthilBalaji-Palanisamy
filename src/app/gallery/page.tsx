@@ -15,6 +15,8 @@ import {
   SocialShareAndPrintBar,
 } from "@/components/InteractiveExperiences";
 
+export const dynamic = "force-static";
+
 export const metadata = buildPageMetadata("/gallery");
 
 export default function GalleryPage() {
@@ -62,9 +64,11 @@ export default function GalleryPage() {
                   <div className="relative aspect-[1080/1096] overflow-hidden rounded-xl bg-[#F3F4F6]">
                     <Image
                       src="/images/p-senthilbalaji-founder-scavex-ventures-naval-architect.jpg"
-                      alt="P. SenthilBalaji (SenthilBalaji P) Founder of Scavex Ventures, Naval Architect, and Principal Astrologer at josiyar.in"
+                      alt="P. SenthilBalaji (SenthilBalaji P / P Senthil Balaji) Founder of Scavex Ventures, Naval Architect, and Principal Astrologer at josiyar.in"
+                      title="P. SenthilBalaji (SenthilBalaji P) — Official Executive Portrait | Scavex Ventures & Josiyar.in"
                       width={1080}
                       height={1096}
+                      unoptimized
                       priority
                       className="h-full w-full object-cover object-top"
                     />
@@ -100,7 +104,7 @@ export default function GalleryPage() {
           />
 
           <div className="mt-10">
-            <ExecutiveGalleryShowcase />
+            <ExecutiveGalleryShowcase includeCore />
           </div>
 
           <div className="mt-12 rounded-2xl border border-[#E7DEC8] bg-[#FAF7F2] p-6 sm:p-8">

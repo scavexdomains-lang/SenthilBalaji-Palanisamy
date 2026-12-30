@@ -8,6 +8,8 @@ import {
 } from "@/components/EditorialPrimitives";
 import { EditorialReveal, HeroStagger, RuleReveal } from "@/components/ExecutiveMotion";
 
+export const dynamic = "force-static";
+
 export const metadata = buildPageMetadata("/professional-principles");
 
 const PRINCIPLES = [

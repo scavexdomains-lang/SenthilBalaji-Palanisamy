@@ -9,6 +9,8 @@ import {
 import { HeroStagger, RuleReveal } from "@/components/ExecutiveMotion";
 import { ExecutiveContactForm } from "@/components/InteractiveExperiences";
 
+export const dynamic = "force-static";
+
 export const metadata = buildPageMetadata("/contact-senthilbalaji");
 
 export default function ContactSenthilbalajiPage() {

@@ -18,8 +18,14 @@ import {
   X,
 } from "lucide-react";
 import { PRESS_BIOS, VERIFIED_MILESTONES } from "@/content/biography";
+import {
+  ALL_MEDIA_ASSETS,
+  EXECUTIVE_GALLERY_ITEMS,
+  type MediaAsset,
+} from "@/content/media-registry";
 import { SCAVEX_DIVISIONS, type ScavexDivision } from "@/content/scavex-facts";
 import { SITE_CONFIG } from "@/content/site-config";
+import { EntityImage } from "@/components/EntityImage";
 
 const PERSPECTIVES = [
   {
@@ -226,85 +232,109 @@ export function InteractiveMilestoneTimeline() {
   );
 }
 
-export interface GalleryPhotoItem {
-  id: string;
-  src: string;
-  alt: string;
-  width: number;
-  height: number;
-}
-
-export const EXECUTIVE_GALLERY_ITEMS: GalleryPhotoItem[] = [
-  { id: "g-01", src: "/images/gallery/p-senthilbalaji-gallery-01.jpg", alt: "P. SenthilBalaji (SenthilBalaji P) at literary and academic event", width: 1200, height: 799 },
-  { id: "g-02", src: "/images/gallery/p-senthilbalaji-gallery-02.jpg", alt: "P. SenthilBalaji at traditional temple gathering", width: 959, height: 1200 },
-  { id: "g-03", src: "/images/gallery/p-senthilbalaji-gallery-03.jpg", alt: "SenthilBalaji P attending formal conference", width: 960, height: 1200 },
-  { id: "g-04", src: "/images/gallery/p-senthilbalaji-gallery-04.jpg", alt: "P. SenthilBalaji with colleague at institutional meeting", width: 899, height: 1200 },
-  { id: "g-05", src: "/images/gallery/p-senthilbalaji-gallery-05.jpg", alt: "P. SenthilBalaji at public event in Tamil Nadu", width: 885, height: 1200 },
-  { id: "g-06", src: "/images/gallery/p-senthilbalaji-gallery-06.jpg", alt: "SenthilBalaji P during domestic flight travel", width: 1200, height: 900 },
-  { id: "g-07", src: "/images/gallery/p-senthilbalaji-gallery-07.jpg", alt: "P. SenthilBalaji in Vik-Sandvik marine engineering polo by the sea", width: 787, height: 1200 },
-  { id: "g-08", src: "/images/gallery/p-senthilbalaji-gallery-08.jpg", alt: "P. SenthilBalaji at cricket stadium", width: 1080, height: 1440 },
-  { id: "g-09", src: "/images/gallery/p-senthilbalaji-gallery-09.jpg", alt: "P. SenthilBalaji formal studio portrait", width: 1200, height: 800 },
-  { id: "g-10", src: "/images/gallery/p-senthilbalaji-gallery-10.jpg", alt: "P. SenthilBalaji at CAD ship design engineering workstation", width: 1200, height: 915 },
-  { id: "g-11", src: "/images/gallery/p-senthilbalaji-gallery-11.jpg", alt: "P. SenthilBalaji with industry colleagues", width: 1200, height: 675 },
-  { id: "g-12", src: "/images/gallery/p-senthilbalaji-gallery-12.jpg", alt: "SenthilBalaji P at evening event", width: 1080, height: 1440 },
-  { id: "g-13", src: "/images/gallery/p-senthilbalaji-gallery-13.jpg", alt: "P. SenthilBalaji with associate", width: 1200, height: 900 },
-  { id: "g-14", src: "/images/gallery/p-senthilbalaji-gallery-14.jpg", alt: "SenthilBalaji P with colleague", width: 1200, height: 900 },
-  { id: "g-15", src: "/images/gallery/p-senthilbalaji-gallery-15.jpg", alt: "P. SenthilBalaji at formal office meeting", width: 1080, height: 1440 },
-];
-
 export function ExecutiveMediaGallery() {
   return <ExecutiveGalleryShowcase compact />;
 }
 
-export function ExecutiveGalleryShowcase({ compact = false }: { compact?: boolean }) {
+export function ExecutiveGalleryShowcase({
+  compact = false,
+  includeCore = false,
+}: {
+  compact?: boolean;
+  includeCore?: boolean;
+}) {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+  const [showAll, setShowAll] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
 
-  const itemsToDisplay = compact ? EXECUTIVE_GALLERY_ITEMS.slice(0, 6) : EXECUTIVE_GALLERY_ITEMS;
+  const sourceItems: MediaAsset[] = includeCore ? ALL_MEDIA_ASSETS : EXECUTIVE_GALLERY_ITEMS;
+  const itemsToDisplay = compact && !showAll ? sourceItems.slice(0, 6) : sourceItems;
 
   const openModal = (idx: number) => {
     setSelectedIndex(idx);
     dialogRef.current?.showModal();
   };
 
-  const selected = selectedIndex !== null ? EXECUTIVE_GALLERY_ITEMS[selectedIndex] : null;
+  const selected = selectedIndex !== null ? sourceItems[selectedIndex] : null;
 
   const stepImage = (delta: number) => {
     if (selectedIndex === null) return;
-    const len = EXECUTIVE_GALLERY_ITEMS.length;
+    const len = sourceItems.length;
     setSelectedIndex((selectedIndex + delta + len) % len);
   };
 
   return (
     <div>
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
         {itemsToDisplay.map((item, idx) => (
-          <button
-            key={item.id}
-            type="button"
-            onClick={() => openModal(idx)}
-            aria-label={`View ${item.alt} in full screen`}
-            className="coral-card group block w-full cursor-pointer overflow-hidden p-2.5 text-left"
-          >
-            <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-[#F3F4F6]">
-              <Image
+          <div key={item.id} className="coral-card group overflow-hidden p-1.5 sm:p-2.5">
+            <button
+              type="button"
+              onClick={() => openModal(idx)}
+              aria-label={`View ${item.alt} in full screen`}
+              className="block w-full cursor-pointer text-left"
+            >
+              <EntityImage
                 src={item.src}
                 alt={item.alt}
+                title={item.title}
+                caption={item.caption}
                 width={item.width}
                 height={item.height}
+                keywords={item.keywords}
+                representativeOfPage={Boolean(item.representativeOfPage)}
                 loading="lazy"
+                sizes="(max-width: 1024px) 50vw, 33vw"
+                wrapperClassName="relative aspect-[4/3] overflow-hidden rounded-xl bg-[#F3F4F6]"
                 className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
-              />
-              <span
-                aria-hidden="true"
-                className="absolute right-2.5 bottom-2.5 flex h-9 w-9 items-center justify-center rounded-xl border border-[#E2E8F0] bg-white/90 text-[#0F172A] opacity-0 shadow-md transition-opacity group-hover:opacity-100"
+                captionClassName="sr-only"
               >
-                <Maximize2 className="h-4 w-4" />
-              </span>
-            </div>
-          </button>
+                <span
+                  aria-hidden="true"
+                  className="absolute right-2.5 bottom-2.5 flex h-9 w-9 items-center justify-center rounded-xl border border-[#E2E8F0] bg-white/90 text-[#0F172A] opacity-0 shadow-md transition-opacity group-hover:opacity-100"
+                >
+                  <Maximize2 className="h-4 w-4" />
+                </span>
+              </EntityImage>
+            </button>
+            <Link href={`/gallery/${item.slug}`} className="sr-only">
+              {item.alt}
+            </Link>
+          </div>
         ))}
       </div>
+
+      {compact && !showAll && sourceItems.length > 6 && (
+        <div className="mt-8 flex flex-col items-center gap-4">
+          <button
+            type="button"
+            onClick={() => setShowAll(true)}
+            className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#CBD5E1] bg-white px-6 py-3 text-sm font-semibold text-[#0F172A] shadow-sm transition-colors hover:border-[#8A6D3B] hover:bg-[#F8FAFC]"
+          >
+            See More ({sourceItems.length - 6} more photos)
+          </button>
+
+          <details className="w-full max-w-3xl text-center">
+            <summary className="cursor-pointer list-none font-mono-tabular text-[11px] font-semibold tracking-wider text-[#64748B] uppercase hover:text-[#0F172A]">
+              Visual Archive Directory ({ALL_MEDIA_ASSETS.length} Indexed Photo Pages)
+            </summary>
+            <nav
+              aria-label="Complete Photo Archive Links"
+              className="mt-3 flex flex-wrap justify-center gap-1.5 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-4 text-left"
+            >
+              {ALL_MEDIA_ASSETS.map((asset) => (
+                <Link
+                  key={asset.id}
+                  href={`/gallery/${asset.slug}`}
+                  className="rounded-md border border-[#E2E8F0] bg-white px-2 py-1 text-[11px] text-[#334155] hover:border-[#8A6D3B] hover:text-[#0F172A]"
+                >
+                  {asset.slug.replace(/-/g, " ")}
+                </Link>
+              ))}
+            </nav>
+          </details>
+        </div>
+      )}
 
       {/* Full-Screen Lightbox (Mobile & Desktop) */}
       <dialog
@@ -319,7 +349,7 @@ export function ExecutiveGalleryShowcase({ compact = false }: { compact?: boolea
           <div className="flex h-full w-full flex-col justify-between p-3 sm:p-6">
             <div className="flex items-center justify-between">
               <span className="font-mono-tabular text-xs font-semibold text-[#CBD5E1]">
-                {(selectedIndex ?? 0) + 1} / {EXECUTIVE_GALLERY_ITEMS.length}
+                {(selectedIndex ?? 0) + 1} / {sourceItems.length}
               </span>
               <button
                 type="button"
@@ -335,8 +365,10 @@ export function ExecutiveGalleryShowcase({ compact = false }: { compact?: boolea
               <Image
                 src={selected.src}
                 alt={selected.alt}
+                title={selected.title}
                 width={selected.width}
                 height={selected.height}
+                unoptimized
                 className="max-h-full max-w-full rounded-lg object-contain"
               />
             </div>

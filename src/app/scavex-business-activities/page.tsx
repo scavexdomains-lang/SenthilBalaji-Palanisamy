@@ -12,6 +12,8 @@ import {
 import { HeroStagger, RuleReveal } from "@/components/ExecutiveMotion";
 import { InteractiveDivisionsDirectory } from "@/components/InteractiveExperiences";
 
+export const dynamic = "force-static";
+
 export const metadata = buildPageMetadata("/scavex-business-activities");
 
 export default function ScavexBusinessActivitiesPage() {

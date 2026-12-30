@@ -1,6 +1,35 @@
 import type { Metadata } from "next";
+import { ALL_MEDIA_ASSETS, CORE_IDENTITY_IMAGES, type MediaAsset } from "@/content/media-registry";
 import { ENTITY_FAQ_ITEMS, SITE_CONFIG, SITE_URL } from "@/content/site-config";
 import { getPageEntry } from "@/content/pages-registry";
+
+function toImageObjectSchema(asset: MediaAsset, representative?: boolean) {
+  const personId = `${SITE_URL}/#person`;
+  return {
+    "@type": "ImageObject",
+    "@id": `${SITE_URL}${asset.src}#image`,
+    url: `${SITE_URL}${asset.src}`,
+    contentUrl: `${SITE_URL}${asset.src}`,
+    thumbnailUrl: `${SITE_URL}${asset.src}`,
+    name: asset.title,
+    caption: asset.caption,
+    description: asset.alt,
+    keywords: asset.keywords.join(", "),
+    width: asset.width,
+    height: asset.height,
+    encodingFormat: asset.src.endsWith(".png") ? "image/png" : "image/jpeg",
+    representativeOfPage: representative ?? Boolean(asset.representativeOfPage),
+    creator: { "@id": personId },
+    copyrightHolder: { "@id": personId },
+    about: { "@id": personId },
+    contentLocation: {
+      "@type": "Place",
+      name: "Udumalpet, Tiruppur District, Tamil Nadu, India",
+    },
+    acquireLicensePage: `${SITE_URL}/media-profile`,
+    creditText: "P. SenthilBalaji (SenthilBalaji P) — Scavex Ventures India Private Limited",
+  };
+}
 
 export function buildCanonicalUrl(slug: string): string {
   if (slug === "/") return `${SITE_URL}/`;
@@ -51,20 +80,31 @@ export function buildPageMetadata(slug: string): Metadata {
       siteName: "P. SenthilBalaji (SenthilBalaji P) | Official Executive Portfolio",
       title: page.seoTitle,
       description: page.metaDescription,
-      images: [
-        {
-          url: ogImageUrl,
-          width: 1080,
-          height: 1096,
-          alt: SITE_CONFIG.portraitAlt,
-        },
-      ],
+      images:
+        slug === "/gallery" || slug === "/"
+          ? CORE_IDENTITY_IMAGES.slice(0, 5).map((img) => ({
+              url: `${SITE_URL}${img.src}`,
+              width: img.width,
+              height: img.height,
+              alt: img.alt,
+            }))
+          : [
+              {
+                url: ogImageUrl,
+                width: 1080,
+                height: 1096,
+                alt: SITE_CONFIG.portraitAlt,
+              },
+            ],
     },
     twitter: {
       card: "summary_large_image",
       title: page.seoTitle,
       description: page.metaDescription,
-      images: [ogImageUrl],
+      images:
+        slug === "/gallery" || slug === "/"
+          ? CORE_IDENTITY_IMAGES.slice(0, 4).map((img) => `${SITE_URL}${img.src}`)
+          : [ogImageUrl],
     },
   };
 }
@@ -96,13 +136,7 @@ export function buildRootHeadSchema() {
         disambiguatingDescription: SITE_CONFIG.disambiguatingDescription,
         url: `${SITE_URL}/`,
         mainEntityOfPage: `${SITE_URL}/`,
-        image: {
-          "@type": "ImageObject",
-          url: `${SITE_URL}${SITE_CONFIG.portraitPath}`,
-          width: 1080,
-          height: 1096,
-          caption: SITE_CONFIG.portraitAlt,
-        },
+        image: CORE_IDENTITY_IMAGES.slice(0, 5).map((img) => toImageObjectSchema(img)),
         worksFor: { "@id": orgId },
         affiliation: [
           { "@id": orgId },
@@ -248,6 +282,10 @@ export function buildStructuredData(slug: string) {
       isPartOf: { "@id": websiteId },
       about: { "@id": personId },
       mainEntity: { "@id": personId },
+      primaryImageOfPage: { "@id": `${SITE_URL}${SITE_CONFIG.portraitPath}#image` },
+      ...(slug === "/" || slug === "/gallery"
+        ? { hasPart: { "@id": `${canonicalUrl}#image-gallery` } }
+        : {}),
       inLanguage: "en-IN",
     },
     {
@@ -255,6 +293,29 @@ export function buildStructuredData(slug: string) {
       itemListElement: breadcrumbItems,
     },
   ];
+
+  if (slug === "/" || slug === "/gallery") {
+    graph.push({
+      "@type": "ImageGallery",
+      "@id": `${canonicalUrl}#image-gallery`,
+      name:
+        slug === "/gallery"
+          ? "P. SenthilBalaji (SenthilBalaji P) Official Photo Gallery & Visual Archive"
+          : "P. SenthilBalaji (SenthilBalaji P) Executive Photo Showcase",
+      description:
+        "Verified photographs of P. SenthilBalaji (SenthilBalaji P / P Senthil Balaji), Founder & Managing Director of Scavex Ventures India Private Limited, Naval Architect (IIT Madras), and Principal Astrologer at josiyar.in.",
+      url: canonicalUrl,
+      about: { "@id": personId },
+      author: { "@id": personId },
+      publisher: { "@id": orgId },
+      inLanguage: "en-IN",
+      associatedMedia: ALL_MEDIA_ASSETS.map((asset, idx) =>
+        toImageObjectSchema(asset, slug === "/gallery" ? true : idx < 10)
+      ),
+    });
+  } else {
+    graph.push(toImageObjectSchema(CORE_IDENTITY_IMAGES[0], true));
+  }
 
   if (page.isArticle) {
     graph.push({

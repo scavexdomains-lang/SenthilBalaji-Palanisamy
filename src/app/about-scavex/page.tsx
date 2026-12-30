@@ -12,6 +12,8 @@ import {
 } from "@/components/EditorialPrimitives";
 import { EditorialReveal } from "@/components/ExecutiveMotion";
 
+export const dynamic = "force-static";
+
 export const metadata = buildPageMetadata("/about-scavex");
 
 export default function AboutScavexPage() {
@@ -64,9 +66,11 @@ export default function AboutScavexPage() {
                 <div className="flex items-center gap-4 border-b border-[#F1F5F9] pb-5">
                   <Image
                     src="/images/scavex-emblem.jpg"
-                    alt="Scavex corporate emblem"
+                    alt="Scavex Ventures India Private Limited official corporate emblem founded by P. SenthilBalaji (SenthilBalaji P)"
+                    title="Scavex Ventures Official Corporate Emblem — Founded by P. SenthilBalaji"
                     width={64}
                     height={64}
+                    unoptimized
                     className="h-14 w-14 rounded-xl border border-[#E2E8F0] object-cover"
                   />
                   <div>
@@ -146,7 +150,9 @@ export default function AboutScavexPage() {
                   <Image
                     src="/images/scavex-ventures-p-senthilbalaji-corporate-hq.jpg"
                     alt="Scavex Ventures India Private Limited corporate headquarters led by P. SenthilBalaji in Udumalpet, Tamil Nadu"
+                    title="Scavex Ventures Corporate Headquarters — Udumalpet, Tamil Nadu"
                     fill
+                    unoptimized
                     sizes="(max-width: 1024px) 100vw, 40vw"
                     className="object-cover"
                   />

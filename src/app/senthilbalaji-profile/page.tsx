@@ -16,6 +16,8 @@ import {
 import { EditorialReveal, HeroStagger, RuleReveal } from "@/components/ExecutiveMotion";
 import { SocialShareAndPrintBar } from "@/components/InteractiveExperiences";
 
+export const dynamic = "force-static";
+
 export const metadata = buildPageMetadata("/senthilbalaji-profile");
 
 export default function SenthilbalajiProfilePage() {

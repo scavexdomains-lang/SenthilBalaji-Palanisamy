@@ -38,5 +38,8 @@
 - [20 · Comprehensive Founder Biography](https://www.senthilbalajip.com/senthilbalaji-profile)
 - [Gallery · Official Portraits & Visuals](https://www.senthilbalajip.com/gallery)
 
-## Full Grounded Reference
+## Full Grounded Reference & Visual Index
 - [Complete Fact-Grounded Dossier](https://www.senthilbalajip.com/llms-full.txt)
+- [Complete Verified Visual & Image Index (210 Assets)](https://www.senthilbalajip.com/llms-images.txt)
+- [Google Image Sitemap](https://www.senthilbalajip.com/image-sitemap.xml)
+- [Entity Disambiguation JSON](https://www.senthilbalajip.com/.well-known/entity.json)

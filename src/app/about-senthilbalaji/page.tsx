@@ -13,6 +13,8 @@ import {
 } from "@/components/EditorialPrimitives";
 import { EditorialReveal } from "@/components/ExecutiveMotion";
 
+export const dynamic = "force-static";
+
 export const metadata = buildPageMetadata("/about-senthilbalaji");
 
 export default function AboutSenthilbalajiPage() {

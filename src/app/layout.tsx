@@ -8,7 +8,7 @@ import {
 } from "next/font/google";
 import "./globals.css";
 import { SITE_CONFIG, SITE_URL } from "@/content/site-config";
-import { buildRootHeadSchema } from "@/lib/seo";
+import { EntitySchema } from "@/components/EntitySchema";
 import { SiteFooter } from "@/components/SiteFooter";
 import {
   ExecutiveMotionProvider,
@@ -75,8 +75,6 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const rootHeadSchema = buildRootHeadSchema();
-
   return (
     <html
       lang="en-IN"
@@ -88,10 +86,15 @@ export default function RootLayout({
           rel="stylesheet"
           href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap"
         />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(rootHeadSchema) }}
+        <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
+        <link rel="sitemap" type="application/xml" title="Image Sitemap" href="/image-sitemap.xml" />
+        <link
+          rel="alternate"
+          type="application/rss+xml"
+          title="P. SenthilBalaji Media RSS Feed"
+          href="/media-feed.xml"
         />
+        <EntitySchema />
       </head>
       <body className="flex min-h-dvh flex-col bg-[#F9FAFB] text-[#0F172A]">
         {gaMeasurementId && (

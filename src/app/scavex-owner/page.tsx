@@ -10,6 +10,8 @@ import {
 } from "@/components/EditorialPrimitives";
 import { HeroStagger, RuleReveal } from "@/components/ExecutiveMotion";
 
+export const dynamic = "force-static";
+
 export const metadata = buildPageMetadata("/scavex-owner");
 
 export default function ScavexOwnerPage() {
