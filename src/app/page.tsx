@@ -117,7 +117,8 @@ export default function HomePage() {
                 </p>
                 <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#475569] sm:text-[1.0625rem]">
                   Welcome to the official digital headquarters of{" "}
-                  <strong className="text-[#0F172A]">P. SenthilBalaji</strong> (also written{" "}
+                  <strong className="text-[#0F172A]">P. SenthilBalaji</strong> —{" "}
+                  <strong className="text-[#0F172A]">SenthilBalaji Palanisamy</strong> (also written{" "}
                   <strong className="text-[#0F172A]">SenthilBalaji P</strong>,{" "}
                   <strong className="text-[#0F172A]">P Senthil Balaji</strong>, and{" "}
                   <strong className="text-[#0F172A]">Senthil Balaji P</strong>). Trained in
@@ -217,7 +218,7 @@ export default function HomePage() {
                 <ExecutivePortrait
                   priority
                   aspect="tall"
-                  caption="P. SenthilBalaji · Founder & MD, Scavex Ventures"
+                  caption="SenthilBalaji Palanisamy · Founder & MD, Scavex Ventures"
                 />
               </ParallaxPortraitFrame>
             </div>

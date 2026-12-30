@@ -10,7 +10,8 @@ export function WikiInfobox() {
     { label: "Canonical Name", value: "P. SenthilBalaji" },
     {
       label: "Also Known As",
-      value: "SenthilBalaji P · P Senthil Balaji · Senthil Balaji P · Senthilbalaji.P",
+      value:
+        "SenthilBalaji Palanisamy · SenthilBalaji P · P Senthil Balaji · Senthil Balaji P · Senthilbalaji.P",
     },
     {
       label: "Occupation",

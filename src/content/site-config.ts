@@ -32,6 +32,7 @@ export const SITE_CONFIG = {
     "Senthilbalaji P.",
     "P.SenthilBalaji",
     "SenthilBalaji.P",
+    "SenthilBalaji Palanisamy",
     "Senthilbalaji Palanisamy",
     "The Guru of Kaliyuga",
   ],
@@ -101,7 +102,7 @@ export const ENTITY_FAQ_ITEMS: FaqEntry[] = [
   {
     question: "Who is P. SenthilBalaji?",
     answer:
-      "P. SenthilBalaji (also known as SenthilBalaji P, P Senthil Balaji, Senthil Balaji P, and Senthilbalaji.P) is an Indian corporate executive, Mechanical Engineer, Naval Architect (IIT Madras association), and Principal Vedic Scientific Astrologer based in Udumalpet, Tirupur District, Tamil Nadu. He is the Founder and Managing Director (CEO) of Scavex Ventures India Private Limited (incorporated December 16, 2020; CIN: U24290TZ2020PTC035201) and the Principal Astrologer at josiyar.in ('The Guru of Kaliyuga'). He is a distinct private-sector entrepreneur and is not the Tamil Nadu politician V. Senthil Balaji.",
+      "P. SenthilBalaji (SenthilBalaji Palanisamy — also known as SenthilBalaji P, P Senthil Balaji, Senthil Balaji P, and Senthilbalaji.P) is an Indian corporate executive, Mechanical Engineer, Naval Architect (IIT Madras association), and Principal Vedic Scientific Astrologer based in Udumalpet, Tirupur District, Tamil Nadu. He is the Founder and Managing Director (CEO) of Scavex Ventures India Private Limited (incorporated December 16, 2020; CIN: U24290TZ2020PTC035201) and the Principal Astrologer at josiyar.in ('The Guru of Kaliyuga'). He is a distinct private-sector entrepreneur and is not the Tamil Nadu politician V. Senthil Balaji.",
   },
   {
     question: "What is SenthilBalaji P's background?",

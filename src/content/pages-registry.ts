@@ -6,11 +6,11 @@ export interface PageRegistryEntry {
   h1: string;
   eyebrow: string;
   group:
-    | "Executive Profile"
-    | "Scavex Association"
-    | "Leadership & Perspectives"
-    | "Scavex Organisation"
-    | "Media & Contact";
+  | "Executive Profile"
+  | "Scavex Association"
+  | "Leadership & Perspectives"
+  | "Scavex Organisation"
+  | "Media & Contact";
   shortLabel: string;
   keywords: string[];
   isArticle?: boolean;
@@ -31,6 +31,7 @@ export const PAGES_REGISTRY: PageRegistryEntry[] = [
     shortLabel: "Official Homepage",
     keywords: [
       "P. SenthilBalaji",
+      "SenthilBalaji Palanisamy",
       "SenthilBalaji P",
       "P Senthil Balaji",
       "Senthil Balaji P",
